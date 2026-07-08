@@ -50,8 +50,15 @@ export default function App() {
   };
 
   // Active page routing state
-  const [currentPage, setCurrentPage] = useState<string>(getPageFromHash);
+  const [currentPage, setCurrentPage] = useState<string>('home');
   const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
+
+  // Clear hash on initial mount to guarantee we stay on the Home page initially
+  useEffect(() => {
+    if (window.location.hash) {
+      window.location.hash = '';
+    }
+  }, []);
 
   useEffect(() => {
     // Instantiate Lenis for smooth scroll inertia
@@ -170,10 +177,10 @@ export default function App() {
       <AnimatePresence mode="wait">
         <motion.main
           key={currentPage}
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -15 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.6, ease: "easeInOut" }}
           className="relative z-10"
         >
           {currentPage === 'home' && (
@@ -184,66 +191,71 @@ export default function App() {
                 photos={photos} 
               />
 
-              {/* 2. About Section Profile block */}
-              <AboutSection 
-                config={config} 
-                onNavigate={handleNavigate}
-              />
+              {/* 2. About Section Profile block wrapped in high-z-index overlapping layout */}
+              <div className="relative z-20 -mt-[100vh]">
+                <AboutSection 
+                  config={config} 
+                  onNavigate={handleNavigate}
+                />
+              </div>
               
-              {/* Premium Space Separator Chapter 1 */}
-              <SectionDivider 
-                category="CURATED PORTFOLIO"
-                title="RESONANCE OF LOVE"
-                subtitle="Honest stories told through cinematic frames"
-                config={config}
-              />
-              
-              {/* 3. Filterable Signature Gallery block (Curated for Home) */}
-              <GallerySection 
-                config={config} 
-                photos={photos} 
-                onSelectPhoto={handleOpenLightbox}
-                featuredOnly={true}
-                onNavigate={handleNavigate}
-              />
+              {/* Wrapper to ensure all subsequent sections scroll cleanly on top of the sticky cinematic video */}
+              <div className={`relative z-30 ${mainBgClass} space-y-0 -mt-[60vh]`}>
+                {/* Premium Space Separator Chapter 1 */}
+                <SectionDivider 
+                  category="CURATED PORTFOLIO"
+                  title="RESONANCE OF LOVE"
+                  subtitle="Honest stories told through cinematic frames"
+                  config={config}
+                />
+                
+                {/* 3. Filterable Signature Gallery block (Curated for Home) */}
+                <GallerySection 
+                  config={config} 
+                  photos={photos} 
+                  onSelectPhoto={handleOpenLightbox}
+                  featuredOnly={true}
+                  onNavigate={handleNavigate}
+                />
 
-              {/* Cinematic Video/Film Option Glance */}
-              {config.showFilms && (
-                <>
-                  <SectionDivider 
-                    category="CINEMATIC REEL"
-                    title="MOTION PORTRAITS"
-                    subtitle="The rhythm of luxury films and organic visual motion"
-                    config={config}
-                  />
-                  <FilmGlance 
-                    config={config} 
-                    films={films} 
-                    onNavigate={handleNavigate} 
-                  />
-                </>
-              )}
+                {/* Cinematic Video/Film Option Glance */}
+                {config.showFilms && (
+                  <>
+                    <SectionDivider 
+                      category="CINEMATIC REEL"
+                      title="MOTION PORTRAITS"
+                      subtitle="The rhythm of luxury films and organic visual motion"
+                      config={config}
+                    />
+                    <FilmGlance 
+                      config={config} 
+                      films={films} 
+                      onNavigate={handleNavigate} 
+                    />
+                  </>
+                )}
 
-              {/* 4. Optional Testimonial Carousel block */}
-              {config.showReviews && (
-                <>
-                  <SectionDivider 
-                    category="THE CREATOR & WORDS"
-                    title="BEHIND THE LENS"
-                    subtitle="Sourav Gupta — crafting fine-art memories for rare souls"
-                    config={config}
-                  />
-                  <Testimonials 
-                    config={config} 
-                    reviews={reviews} 
-                  />
-                </>
-              )}
+                {/* 4. Optional Testimonial Carousel block */}
+                {config.showReviews && (
+                  <>
+                    <SectionDivider 
+                      category="THE CREATOR & WORDS"
+                      title="BEHIND THE LENS"
+                      subtitle="Sourav Gupta — crafting fine-art memories for rare souls"
+                      config={config}
+                    />
+                    <Testimonials 
+                      config={config} 
+                      reviews={reviews} 
+                    />
+                  </>
+                )}
 
-              {/* 5. Minimalist Booking Form landing teaser block */}
-              <ContactSection 
-                config={config} 
-              />
+                {/* 5. Minimalist Booking Form landing teaser block */}
+                <ContactSection 
+                  config={config} 
+                />
+              </div>
             </div>
           )}
 

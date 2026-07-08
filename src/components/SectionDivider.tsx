@@ -16,7 +16,7 @@ export default function SectionDivider({ category, title, subtitle, id, config }
   return (
     <div 
       id={id}
-      className={`w-full py-20 md:py-28 lg:py-32 border-y relative z-10 overflow-hidden transition-colors duration-500 ${
+      className={`w-full py-20 md:py-28 lg:py-32 border-y relative z-20 overflow-hidden transition-colors duration-500 ${
         isDarkMode 
           ? 'bg-[#060709] border-zinc-900/40 text-white' 
           : 'bg-[#E4E3DE] border-zinc-300/60 text-zinc-900'

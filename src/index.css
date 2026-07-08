@@ -22,9 +22,11 @@
   --color-amber-950: #3a2a1b;
 }
 
-/* Custom smooth scrolling */
-html {
+/* Custom smooth scrolling and layout overflow protection */
+html, body {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 /* Elegant scrollbar styling */

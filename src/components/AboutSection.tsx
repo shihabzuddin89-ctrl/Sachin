@@ -1,8 +1,7 @@
-import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Camera, Film, Heart, Smile, Play, Volume2, VolumeX, Maximize2, X } from 'lucide-react';
+import { useRef, useEffect } from 'react';
+import { motion, useScroll, useTransform, useSpring } from 'motion/react';
 import { ThemeConfig } from '../types';
-import { FadeUpReveal, StaggerContainer, StaggerItem, TextLineReveal, ScrollScaleContainer } from './ScrollReveal';
+import { FadeUpReveal, StaggerContainer, StaggerItem } from './ScrollReveal';
 
 interface AboutSectionProps {
   config: ThemeConfig;
@@ -10,11 +9,21 @@ interface AboutSectionProps {
 }
 
 export default function AboutSection({ config, onNavigate }: AboutSectionProps) {
-  const [isTheaterMode, setIsTheaterMode] = useState(false);
-  const [theaterMuted, setTheaterMuted] = useState(true);
-  const [videoPlaying, setVideoPlaying] = useState(true);
   const bgVideoRef = useRef<HTMLVideoElement>(null);
-  const theaterVideoRef = useRef<HTMLVideoElement>(null);
+  const stickyContainerRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: stickyContainerRef,
+    offset: ["start end", "end start"]
+  });
+
+  // Elegantly translate the text to create a floating parallax effect as we scroll
+  const textY = useTransform(scrollYProgress, [0, 0.5, 1], ["160px", "0px", "-160px"]);
+  const smoothTextY = useSpring(textY, { stiffness: 35, damping: 24, mass: 1.0 });
+  
+  // Fade in as it scrolls into the viewport and fade out before it leaves
+  const textOpacity = useTransform(scrollYProgress, [0, 0.25, 0.45, 0.75, 0.95], [0, 0, 1, 1, 0]);
+  const smoothTextOpacity = useSpring(textOpacity, { stiffness: 50, damping: 25 });
 
   useEffect(() => {
     const bgVideo = bgVideoRef.current;
@@ -29,64 +38,20 @@ export default function AboutSection({ config, onNavigate }: AboutSectionProps) 
         });
       }
     }
-
-    const video = theaterVideoRef.current;
-    if (video && isTheaterMode) {
-      video.muted = theaterMuted;
-      video.playsInline = true;
-      video.loop = true;
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise.catch((err) => {
-          console.warn("Autoplay block averted programmatically:", err);
-        });
-      }
-    }
-  }, [isTheaterMode, theaterMuted]);
-
-  const handleTogglePlay = () => {
-    if (theaterVideoRef.current) {
-      if (videoPlaying) {
-        theaterVideoRef.current.pause();
-      } else {
-        theaterVideoRef.current.play().catch(() => {});
-      }
-      setVideoPlaying(!videoPlaying);
-    }
-  };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 1,
-        ease: [0.16, 1, 0.3, 1]
-      }
-    }
-  };
+  }, []);
 
   const isDarkMode = config.themeMode === 'dark';
+  const fontPreset = config.fontPreset;
+  const serifFont = fontPreset === 'modern-mono' ? 'font-mono uppercase tracking-[0.2em]' : 'font-serif';
 
   return (
     <section
       id="about"
-      className={`pt-24 pb-0 md:pt-32 md:pb-0 px-6 md:px-12 transition-colors duration-500 overflow-hidden ${
+      className={`pt-24 pb-0 md:pt-32 transition-colors duration-500 overflow-visible relative z-10 ${
         isDarkMode ? 'bg-[#060709] text-white' : 'bg-[#E4E3DE] text-zinc-900'
       }`}
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* Dynamic Explore Navigation with 4 options */}
         <div id="home-explore-navigation" className="mb-24 text-center">
           <div className="flex flex-col items-center">
@@ -179,11 +144,14 @@ export default function AboutSection({ config, onNavigate }: AboutSectionProps) 
             </StaggerContainer>
           </div>
         </div>
+      </div>
 
-        {/* Cinematic Running Video Showcase Block (Full Viewport Width Bleed) */}
-        <ScrollScaleContainer className="w-screen relative left-1/2 -translate-x-1/2 bg-zinc-950 h-[50vh] sm:h-[65vh] md:h-[80vh] lg:h-[85vh] shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
-          {/* Autoplaying Loop Video */}
+      {/* Cinematic Video Section with Parallax Sticky Background */}
+      <div ref={stickyContainerRef} id="cinematic-video-track" className="relative w-full h-[160vh] mt-16 md:mt-24 overflow-visible bg-black">
+        {/* Sticky background video container */}
+        <div id="sticky-video-container" className="sticky top-0 h-screen w-full overflow-hidden z-10 bg-black pointer-events-none">
           <video
+            id="about-sticky-video"
             ref={bgVideoRef}
             src="https://vjs.zencdn.net/v/oceans.mp4"
             poster="https://images.unsplash.com/photo-1519225495810-7512c696505a?q=80&w=1200&auto=format&fit=crop"
@@ -191,126 +159,31 @@ export default function AboutSection({ config, onNavigate }: AboutSectionProps) 
             loop
             muted
             playsInline
-            className="absolute inset-0 w-full h-full object-cover select-none"
+            className="absolute inset-0 w-full h-full object-cover select-none opacity-45 pointer-events-none"
           />
-        </ScrollScaleContainer>
-      </div>
+          {/* Subtle dark gradient overlay for letters contrast */}
+          <div id="sticky-video-vignette" className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black/60 z-10 pointer-events-none" />
 
-      {/* Cinematic Immersive Theater Overlay Modal - Full Screen */}
-      <AnimatePresence>
-        {isTheaterMode && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
-            className="fixed inset-0 bg-black z-50 flex flex-col justify-between p-6 md:p-12 select-none"
+          {/* Text Layer that is styled and beautifully parallax animated based on scroll progress */}
+          <motion.div 
+            id="about-sticky-text"
+            style={{ y: smoothTextY, opacity: smoothTextOpacity }}
+            className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center px-6"
           >
-            {/* Ambient Background blur overlay */}
-            <div className="absolute inset-0 bg-radial-to-t from-zinc-950 via-zinc-950/80 to-zinc-900 pointer-events-none" />
-
-            {/* Immersive Cinematic Video player - covers full area */}
-            <div className="absolute inset-0 w-full h-full z-0 overflow-hidden">
-              <video
-                ref={theaterVideoRef}
-                src="https://vjs.zencdn.net/v/oceans.mp4"
-                poster="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1200&auto=format&fit=crop"
-                autoPlay
-                loop
-                muted={theaterMuted}
-                playsInline
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-black/45 md:bg-black/30 transition-all duration-300 pointer-events-none" />
-            </div>
-
-            {/* Header portion of Fullscreen Theater */}
-            <div className="relative z-10 flex items-center justify-between pointer-events-auto">
-              <div className="flex flex-col">
-                <span className="text-[0.62rem] md:text-[0.7rem] font-mono tracking-[0.45em] text-amber-400 font-bold uppercase drop-shadow-[0_1.5px_3px_rgba(0,0,0,0.85)]">
-                  // CINEMATIC REEL
-                </span>
-                <span className="text-xl md:text-2xl font-light font-serif tracking-widest text-white mt-1 uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
-                  {config.studioName} SHOWCASE
-                </span>
-              </div>
-
-              {/* Close Button */}
-              <button
-                onClick={() => setIsTheaterMode(false)}
-                className="p-3 rounded-full bg-white/15 hover:bg-amber-500 hover:text-black hover:scale-105 border border-white/20 transition-all duration-300 cursor-pointer text-white shadow-xl"
-                title="Close Theater"
-              >
-                <X className="w-5 h-5 md:w-6 md:h-6" />
-              </button>
-            </div>
-
-            {/* Center Play/Pause HUD overlay trigger on click */}
-            <div 
-              className="absolute inset-0 z-10 flex items-center justify-center cursor-pointer pointer-events-auto"
-              onClick={handleTogglePlay}
-            >
-              {!videoPlaying && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="w-20 h-20 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white"
-                >
-                  <Play className="w-8 h-8 fill-white ml-1" />
-                </motion.div>
-              )}
-            </div>
-
-            {/* Footer Control Bar & Audio Toggle */}
-            <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-0 pointer-events-auto bg-black/40 backdrop-blur-md p-4 sm:p-6 rounded-2xl border border-white/10 max-w-4xl mx-auto w-full shadow-2xl">
-              <div className="flex items-center gap-4">
-                {/* Play/Pause Button */}
-                <button
-                  onClick={handleTogglePlay}
-                  className="px-4 py-2 text-[0.68rem] tracking-widest uppercase font-mono border border-white/20 hover:border-amber-400 text-white hover:text-amber-400 rounded-md transition-all duration-300"
-                >
-                  {videoPlaying ? 'PAUSE FILM' : 'PLAY FILM'}
-                </button>
-
-                {/* Direct Instruction tooltip */}
-                <span className="text-[0.62rem] md:text-[0.68rem] text-zinc-300 font-sans tracking-wide">
-                  Double click to exit cinema, or toggle sound configuration
-                </span>
-              </div>
-
-              <div className="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end">
-                {/* Mute toggle option */}
-                <button
-                  onClick={() => setTheaterMuted(!theaterMuted)}
-                  className="flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/10 transition-all duration-300 text-white pointer-events-auto cursor-pointer"
-                >
-                  {theaterMuted ? (
-                    <>
-                      <VolumeX className="w-4 h-4 text-amber-400" />
-                      <span className="text-[0.62rem] font-mono tracking-wider uppercase">Unmute Audio</span>
-                    </>
-                  ) : (
-                    <>
-                      <Volume2 className="w-4 h-4 text-emerald-400" />
-                      <span className="text-[0.62rem] font-mono tracking-wider uppercase">Audio Active</span>
-                    </>
-                  )}
-                </button>
-
-                {/* Indicator info for developers */}
-                <div className="hidden sm:block text-right">
-                  <p className="text-[0.55rem] font-mono text-zinc-400 tracking-widest uppercase">
-                    SHOWCASE ACTIVE
-                  </p>
-                  <p className="text-[0.68rem] font-sans text-zinc-300 tracking-wider">
-                    Ready for your custom link
-                  </p>
-                </div>
-              </div>
+            <div id="about-sticky-sentence" className="max-w-4xl text-center flex flex-col items-center">
+              <span className="text-[0.62rem] md:text-[0.68rem] font-mono tracking-[0.45em] text-amber-400 font-bold uppercase block mb-5 drop-shadow-md">
+                // CINEMATIC REEL
+              </span>
+              <h3 className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extralight tracking-[0.22em] text-white uppercase leading-relaxed max-w-3xl drop-shadow-lg ${serifFont}`}>
+                We tell stories that resonate
+              </h3>
+              <p className="text-[0.75rem] sm:text-[0.82rem] tracking-[0.18em] font-sans text-zinc-300 uppercase mt-6 max-w-lg drop-shadow-md">
+                A symphony of natural light, movement, and honest human connection.
+              </p>
             </div>
           </motion.div>
-        )}
-      </AnimatePresence>
+        </div>
+      </div>
     </section>
   );
 }

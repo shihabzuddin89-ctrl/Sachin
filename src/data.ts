@@ -165,7 +165,7 @@ export const DEFAULT_THEME_CONFIG: ThemeConfig = {
   aboutText2: "With over a decade of capturing luxury love stories across Toronto, Ontario, and worldwide destinations, my quest is to archive the soft gazes, the dynamic celebrations, and the deep undercurrents of your connection in a style that stays forever current, elegant, and effortlessly yours.",
   aboutQuote: "Most couples tell me: “We felt so comfortable with you.”",
   accentColor: 'champagne',
-  themeMode: 'cream',
+  themeMode: 'dark',
   animationSpeed: 'normal',
   fontPreset: 'editorial',
   showTips: true,

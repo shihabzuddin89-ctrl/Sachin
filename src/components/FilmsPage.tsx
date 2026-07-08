@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { FilmItem, ThemeConfig } from '../types';
-import { Play, Film, MapPin, Sparkles, Volume2, VolumeX, Music, Maximize } from 'lucide-react';
+import { Play, Film, MapPin, Sparkles, Volume2, VolumeX, Music, Maximize, X } from 'lucide-react';
 
 interface FilmsPageProps {
   config: ThemeConfig;
@@ -30,6 +30,71 @@ export default function FilmsPage({ config, films }: FilmsPageProps) {
     { name: 'Midnight Sparkle Dust', genre: 'Dream Pop / Cinematic Synth', bpm: '80 bpm', vibe: 'Modern, Pulsing, Emotional' }
   ];
 
+  // Render a real embedded player for YouTube, Vimeo, or HTML5 direct MP4 URLs
+  const renderVideoPlayer = () => {
+    const url = selectedFilm.videoUrl;
+    
+    if (url.includes('vimeo.com')) {
+      const vimeoId = url.split('/').pop()?.split('?')[0];
+      return (
+        <iframe
+          src={`https://player.vimeo.com/video/${vimeoId}?autoplay=1&muted=${isMuted ? 1 : 0}`}
+          className="absolute inset-0 w-full h-full border-0 rounded-3xl"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowFullScreen
+          title={selectedFilm.title}
+        />
+      );
+    }
+    
+    const isYouTubeId = !url.includes('/') && !url.includes('.') && url.length === 11;
+    const isYouTubeUrl = url.includes('youtube.com') || url.includes('youtu.be');
+    
+    if (isYouTubeId || isYouTubeUrl) {
+      let ytId = url;
+      if (isYouTubeUrl) {
+        if (url.includes('youtu.be')) {
+          ytId = url.split('/').pop()?.split('?')[0] || '';
+        } else {
+          ytId = new URLSearchParams(new URL(url).search).get('v') || '';
+        }
+      }
+      return (
+        <iframe
+          src={`https://www.youtube.com/embed/${ytId}?autoplay=1&mute=${isMuted ? 1 : 0}&rel=0`}
+          className="absolute inset-0 w-full h-full border-0 rounded-3xl"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          title={selectedFilm.title}
+        />
+      );
+    }
+    
+    if (url.includes('.mp4') || url.includes('.webm') || url.includes('.ogg') || url.includes('mixkit.co')) {
+      return (
+        <video
+          src={url}
+          className="absolute inset-0 w-full h-full object-cover rounded-3xl"
+          controls
+          autoPlay
+          muted={isMuted}
+          playsInline
+        />
+      );
+    }
+    
+    // Fallback: If it's a YouTube-like ID or anything else, try as embed
+    return (
+      <iframe
+        src={`https://www.youtube.com/embed/${url}?autoplay=1&mute=${isMuted ? 1 : 0}&rel=0`}
+        className="absolute inset-0 w-full h-full border-0 rounded-3xl"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+        title={selectedFilm.title}
+      />
+    );
+  };
+
   return (
     <div className="pt-28 pb-20 px-6 md:px-12">
       <div className="max-w-7xl mx-auto">
@@ -39,43 +104,18 @@ export default function FilmsPage({ config, films }: FilmsPageProps) {
           {/* Main Visual Screen Player (8 columns) */}
           <div className="lg:col-span-8 relative aspect-[16/9] bg-zinc-950 overflow-hidden rounded-3xl border border-zinc-900 shadow-2xl flex items-center justify-center group">
             {isPlaying ? (
-              <div className="absolute inset-0 z-10 bg-zinc-950 flex flex-col items-center justify-center p-8 text-center space-y-6">
-                {/* Simulated high-fidelity player stream with retro scanner line */}
-                <div className="absolute inset-0 bg-radial-to-r from-[#C5A880]/5 to-transparent pointer-events-none" />
-                <div className="absolute h-[1px] w-full bg-white/5 top-1/2 left-0 animate-pulse pointer-events-none" />
+              <div className="absolute inset-0 z-20 bg-black flex items-center justify-center">
+                {renderVideoPlayer()}
                 
-                <span className="p-4 rounded-full border border-[#C5A880]/30 text-[#C5A880]/80 animate-ping">
-                  <Play className="w-6 h-6 fill-[#C5A880]" />
-                </span>
-                
-                <div className="space-y-2 max-w-sm">
-                  <span className="text-[0.62rem] font-mono text-zinc-400 tracking-[0.25em] uppercase block">
-                    NOW STREAMING IN 4K CINEMA
-                  </span>
-                  <h3 className="text-xl text-white font-medium font-serif">
-                     {selectedFilm.title}
-                  </h3>
-                  <p className="text-xs text-zinc-500 uppercase tracking-wider font-mono">
-                     Atmospheric audio active: {soundscapes[activeSoundtrackIndex].name}
-                  </p>
-                </div>
-
-                <div className="flex gap-4 pt-4">
-                  <button
-                    id="film-sim-mute"
-                    onClick={() => setIsMuted(!isMuted)}
-                    className="px-4 py-2 border border-white/20 rounded-lg text-[0.65rem] font-mono tracking-widest text-zinc-400 hover:text-white hover:border-white transition-colors"
-                  >
-                    {isMuted ? 'UNMUTE AUDIO' : 'MUTE AUDIO'}
-                  </button>
-                  <button
-                    id="film-sim-stop"
-                    onClick={() => setIsPlaying(false)}
-                    className="px-4 py-2 bg-[#C5A880] text-[#060709] font-semibold rounded-lg text-[0.65rem] font-mono tracking-widest hover:bg-[#D4B48F] transition-colors"
-                  >
-                    STOP FEED
-                  </button>
-                </div>
+                {/* Clean Close/Stop Button overlay */}
+                <button
+                  id="close-player-btn-films"
+                  onClick={() => setIsPlaying(false)}
+                  className="absolute top-4 right-4 z-30 p-2.5 rounded-full bg-black/70 hover:bg-black/95 border border-white/10 text-white/90 hover:text-white transition-all cursor-pointer shadow-xl flex items-center justify-center"
+                  title="Close Video"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
             ) : null}
 

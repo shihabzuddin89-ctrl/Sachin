@@ -71,6 +71,7 @@ export default function FilmGlance({ config, onNavigate }: FilmGlanceProps) {
 
   return (
     <section 
+      ref={containerRef}
       id="film-glance-section"
       className="pt-0 pb-20 md:pb-28 px-6 md:px-12 transition-colors duration-500 overflow-hidden relative bg-[#0E0F12] text-white"
     >

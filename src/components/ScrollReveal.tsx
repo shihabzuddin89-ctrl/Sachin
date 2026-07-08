@@ -227,11 +227,13 @@ export function ScrollScaleContainer({
   className = '',
   scaleRange = [1.18, 1],
   opacityRange = [0.8, 1],
+  onClick,
 }: {
   children: ReactNode;
   className?: string;
   scaleRange?: [number, number];
   opacityRange?: [number, number];
+  onClick?: () => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -245,7 +247,11 @@ export function ScrollScaleContainer({
   const smoothOpacity = useSpring(opacity, { stiffness: 70, damping: 25, mass: 0.3 });
 
   return (
-    <div ref={containerRef} className={`relative overflow-hidden ${className}`}>
+    <div 
+      ref={containerRef} 
+      className={`relative overflow-hidden ${className}`}
+      onClick={onClick}
+    >
       <motion.div
         style={{ scale: smoothScale, opacity: smoothOpacity }}
         className="w-full h-full"
