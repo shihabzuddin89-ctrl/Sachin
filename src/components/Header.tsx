@@ -63,7 +63,7 @@ export default function Header({ config, currentPage, onNavigate, onThemeToggle 
         isScrolled
           ? isDarkMode
             ? 'bg-[#060709]/85 backdrop-blur-md shadow-lg border-b border-[#C5A880]/10'
-            : 'bg-[#E4E3DE]/85 backdrop-blur-md shadow-md border-b border-[#C5A880]/10'
+            : 'bg-[#EAE9E4]/85 backdrop-blur-md shadow-md border-b border-[#C5A880]/10'
           : 'bg-transparent border-b border-transparent'
       } h-[52px] lg:h-[68px] flex items-center`}
     >
@@ -98,7 +98,7 @@ export default function Header({ config, currentPage, onNavigate, onThemeToggle 
                 id={`nav-link-${item.id}`}
                 key={item.id}
                 onClick={() => handleNavLinkClick(item.id)}
-                className={`text-[0.64rem] font-sans tracking-[0.22em] font-semibold transition-colors cursor-pointer relative py-0.5 hover:text-[#C5A880] ${
+                className={`text-[0.64rem] font-sans tracking-[0.22em] font-semibold transition-colors cursor-pointer relative py-1 hover:text-[#C5A880] ${
                   currentPage === item.id
                     ? 'text-[#C5A880]'
                     : isDarkMode
@@ -108,7 +108,11 @@ export default function Header({ config, currentPage, onNavigate, onThemeToggle 
               >
                 {item.label}
                 {currentPage === item.id && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#C5A880] rounded" />
+                  <motion.span
+                    layoutId="activeNavIndicator"
+                    className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#C5A880] rounded"
+                    transition={{ type: 'spring', stiffness: 350, damping: 28 }}
+                  />
                 )}
               </button>
             ))}
@@ -209,7 +213,7 @@ export default function Header({ config, currentPage, onNavigate, onThemeToggle 
             exit={{ opacity: 0, y: -15 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className={`fixed inset-0 z-50 flex flex-col justify-between py-6 px-6 md:px-12 min-h-screen transition-colors duration-500 ${
-              isDarkMode ? 'bg-[#060709] text-white' : 'bg-[#E4E3DE] text-zinc-900'
+              isDarkMode ? 'bg-[#060709] text-white' : 'bg-[#EAE9E4] text-zinc-900'
             }`}
           >
             {/* Ambient luxury subtle glow for dark mode */}

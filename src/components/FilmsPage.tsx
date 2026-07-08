@@ -173,7 +173,7 @@ export default function FilmsPage({ config, films }: FilmsPageProps) {
           {/* Interactive Music Soundscape controller (4 columns) */}
           <div className="lg:col-span-4 flex flex-col justify-between">
             <div className={`p-8 border rounded-3xl ${
-              config.themeMode === 'dark' ? 'bg-zinc-900/40 border-zinc-800' : 'bg-white border-zinc-200 shadow-xs'
+              config.themeMode === 'dark' ? 'bg-zinc-900/40 border-zinc-800 text-white' : 'bg-[#F5F4F0] border-[#D2CFBE]/60 text-zinc-900 shadow-xs'
             } space-y-6 h-full flex flex-col justify-between`}>
               <div className="space-y-3">
                 <span className="text-[0.6rem] font-mono text-[#C5A880] tracking-[0.3em] uppercase block">
@@ -182,7 +182,7 @@ export default function FilmsPage({ config, films }: FilmsPageProps) {
                 <h3 className={`text-xl font-light tracking-tight ${config.fontPreset === 'modern-mono' ? 'font-mono' : 'font-serif'}`}>
                   Select Atmospheric Mood
                 </h3>
-                <p className="text-xs text-zinc-800 dark:text-zinc-200 leading-relaxed font-sans font-medium">
+                <p className={`text-xs leading-relaxed font-sans font-medium ${config.themeMode === 'dark' ? 'text-zinc-200' : 'text-zinc-700'}`}>
                   We license bespoke instrumental compositions for each film. Toggle the preset soundscapes to experience different atmospheric editing curves.
                 </p>
               </div>

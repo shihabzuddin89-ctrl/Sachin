@@ -148,7 +148,7 @@ export default function FaqPage({ config, onNavigate }: FaqPageProps) {
                   className={`pl-9 pr-3 py-2 w-full md:w-52 border rounded-xl text-xs font-sans focus:outline-hidden focus:border-[#C5A880]/50 ${
                     isDarkMode 
                       ? 'border-white/10 bg-[#141519] text-white placeholder-zinc-500' 
-                      : 'border-zinc-300 bg-white text-zinc-900 placeholder-zinc-400'
+                      : 'border-[#D2CFBE] bg-[#FFFFFF] text-zinc-900 placeholder-zinc-400'
                   }`}
                 />
               </div>
@@ -213,7 +213,7 @@ export default function FaqPage({ config, onNavigate }: FaqPageProps) {
             <div className={`p-8 border rounded-3xl space-y-6 ${
               isDarkMode 
                 ? 'bg-[#0E0F12] border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] text-white' 
-                : 'bg-[#EBEAE6] border-zinc-300 shadow-[0_20px_50px_rgba(0,0,0,0.08)] text-zinc-900'
+                : 'bg-[#F5F4F0] border-[#D2CFBE]/60 shadow-[0_20px_50px_rgba(0,0,0,0.08)] text-zinc-900'
             }`}>
               <div className="space-y-2">
                 <span className="p-3 bg-[#C5A880]/10 text-[#C5A880] rounded-2xl inline-block">
@@ -222,7 +222,7 @@ export default function FaqPage({ config, onNavigate }: FaqPageProps) {
                 <h3 className={`text-lg font-light tracking-tight ${config.fontPreset === 'modern-mono' ? 'font-mono' : 'font-serif'}`}>
                   Still have unanswered questions?
                 </h3>
-                <p className={`text-xs leading-relaxed font-medium ${isDarkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>
+                <p className={`text-xs leading-relaxed font-medium ${isDarkMode ? 'text-zinc-300' : 'text-zinc-600'}`}>
                   Write directly to our studio desk. Our administrative team will reach back with tailored replies within 12 hours.
                 </p>
               </div>
@@ -239,7 +239,7 @@ export default function FaqPage({ config, onNavigate }: FaqPageProps) {
                     className={`w-full text-xs font-sans tracking-wide p-3.5 border rounded-xl focus:outline-hidden focus:border-[#C5A880] focus:ring-1 focus:ring-[#C5A880]/50 transition-all duration-300 ${
                       isDarkMode 
                         ? 'border-white/10 bg-[#141519] text-white placeholder-zinc-500' 
-                        : 'border-zinc-300 bg-white text-zinc-900 placeholder-zinc-400'
+                        : 'border-[#D2CFBE] bg-[#FFFFFF] text-zinc-900 placeholder-zinc-400'
                     }`}
                   />
                 </div>
@@ -257,7 +257,7 @@ export default function FaqPage({ config, onNavigate }: FaqPageProps) {
                     className={`w-full text-xs font-sans tracking-wide p-3.5 border rounded-xl focus:outline-hidden focus:border-[#C5A880] focus:ring-1 focus:ring-[#C5A880]/50 resize-none leading-relaxed transition-all duration-300 ${
                       isDarkMode 
                         ? 'border-white/10 bg-[#141519] text-white placeholder-zinc-500' 
-                        : 'border-zinc-300 bg-white text-zinc-900 placeholder-zinc-400'
+                        : 'border-[#D2CFBE] bg-[#FFFFFF] text-zinc-900 placeholder-zinc-400'
                     }`}
                   />
                 </div>

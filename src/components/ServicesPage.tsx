@@ -156,7 +156,7 @@ export default function ServicesPage({ config, onNavigate }: ServicesPageProps) 
                 className={`relative h-full flex flex-col justify-between border p-8 md:p-10 transition-all duration-500 group rounded-2xl ${
                   config.themeMode === 'dark'
                     ? 'bg-zinc-900/55 border-zinc-800 hover:border-amber-500/35'
-                    : 'bg-white border-zinc-200 hover:border-amber-500/35 shadow-xs'
+                    : 'bg-[#F5F4F0] border-[#D2CFBE]/60 hover:border-amber-500/35 shadow-xs text-zinc-900'
                 }`}
               >
                 <div>
@@ -229,7 +229,7 @@ export default function ServicesPage({ config, onNavigate }: ServicesPageProps) 
           </div>
 
           <div className={`grid grid-cols-1 lg:grid-cols-12 gap-12 p-8 md:p-12 border rounded-3xl ${
-            config.themeMode === 'dark' ? 'bg-zinc-900/40 border-zinc-800' : 'bg-white border-zinc-200 shadow-xl'
+            config.themeMode === 'dark' ? 'bg-zinc-900/40 border-zinc-800' : 'bg-[#F5F4F0] border-[#D2CFBE]/60 shadow-xl text-zinc-900'
           }`}>
             {/* Customizer Columns */}
             <div className="lg:col-span-8 space-y-10">

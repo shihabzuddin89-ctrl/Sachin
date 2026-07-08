@@ -160,7 +160,7 @@ export default function App() {
 
   // Typography Class compilation
   const isDarkMode = config.themeMode === 'dark';
-  const mainBgClass = isDarkMode ? 'bg-[#060709] text-zinc-100' : 'bg-[#E4E3DE] text-zinc-900';
+  const mainBgClass = isDarkMode ? 'bg-[#060709] text-zinc-100' : 'bg-[#EAE9E4] text-zinc-900';
   const fontPresetClassName = `font-sans antialiased leading-relaxed font-normal ${mainBgClass}`;
 
   return (
@@ -173,14 +173,14 @@ export default function App() {
         onThemeToggle={handleToggleTheme}
       />
 
-      {/* Main Pages Router with luxury fade animations */}
+      {/* Main Pages Router with luxury slide-and-fade animations */}
       <AnimatePresence mode="wait">
         <motion.main
           key={currentPage}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.6, ease: "easeInOut" }}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           className="relative z-10"
         >
           {currentPage === 'home' && (

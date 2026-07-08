@@ -47,16 +47,16 @@ export default function AboutSection({ config, onNavigate }: AboutSectionProps) 
   return (
     <section
       id="about"
-      className={`pt-24 pb-0 md:pt-32 transition-colors duration-500 overflow-visible relative z-10 ${
-        isDarkMode ? 'bg-[#060709] text-white' : 'bg-[#E4E3DE] text-zinc-900'
+      className={`pt-12 pb-0 md:pt-16 transition-colors duration-500 overflow-visible relative z-10 ${
+        isDarkMode ? 'bg-[#060709] text-white' : 'bg-[#EAE9E4] text-zinc-900'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* Dynamic Explore Navigation with 4 options */}
-        <div id="home-explore-navigation" className="mb-24 text-center">
+        <div id="home-explore-navigation" className="mb-12 text-center">
           <div className="flex flex-col items-center">
             <FadeUpReveal>
-              <h2 className={`text-3xl md:text-5xl font-light tracking-[0.4em] uppercase font-serif mb-16 ${
+              <h2 className={`text-3xl md:text-5xl font-light tracking-[0.4em] uppercase font-serif mb-8 ${
                 isDarkMode ? 'text-white' : 'text-zinc-900'
               }`}>
                 EXPLORE

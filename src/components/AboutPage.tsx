@@ -57,11 +57,11 @@ export default function AboutPage({ config, onNavigate }: AboutPageProps) {
                 MAIN CREATIVE KIT
               </span>
               <div className="grid grid-cols-2 gap-4 text-xs">
-                <div className={`p-4 border rounded-xl ${isDarkMode ? 'border-white/10 bg-white/5' : 'border-zinc-200 bg-zinc-50'}`}>
+                <div className={`p-4 border rounded-xl ${isDarkMode ? 'border-white/10 bg-white/5' : 'border-[#D2CFBE] bg-[#F5F4F0]'}`}>
                   <span className={`font-bold block ${isDarkMode ? 'text-white' : 'text-zinc-900'}`}>Leica SL2 Duo</span>
                   <span className={`text-[0.65rem] font-mono font-medium ${isDarkMode ? 'text-zinc-300' : 'text-zinc-600'}`}>50mm f/1.4 &middot; 35mm f/2.0</span>
                 </div>
-                <div className={`p-4 border rounded-xl ${isDarkMode ? 'border-white/10 bg-white/5' : 'border-zinc-200 bg-zinc-50'}`}>
+                <div className={`p-4 border rounded-xl ${isDarkMode ? 'border-white/10 bg-white/5' : 'border-[#D2CFBE] bg-[#F5F4F0]'}`}>
                   <span className={`font-bold block ${isDarkMode ? 'text-white' : 'text-zinc-900'}`}>Pentax 67 Film</span>
                   <span className={`text-[0.65rem] font-mono font-medium ${isDarkMode ? 'text-zinc-300' : 'text-zinc-600'}`}>105mm f/2.4 &middot; Portra 400</span>
                 </div>
@@ -146,13 +146,13 @@ export default function AboutPage({ config, onNavigate }: AboutPageProps) {
               <StaggerItem key={index}>
                 <div
                   className={`p-6 h-full border rounded-2xl hover:border-[#C5A880]/40 duration-300 transition-all space-y-4 ${
-                    isDarkMode ? 'border-white/10 bg-white/5' : 'border-zinc-200 bg-zinc-50'
+                    isDarkMode ? 'border-white/10 bg-white/5' : 'border-[#D2CFBE] bg-[#F5F4F0]'
                   }`}
                 >
                   <div className="flex justify-between items-baseline">
                     <span className="text-4xl font-light text-[#C5A880] font-sans">{y.year}</span>
                     <span className={`text-[0.55rem] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full font-semibold ${
-                      isDarkMode ? 'text-white bg-white/10' : 'text-zinc-800 bg-zinc-100'
+                      isDarkMode ? 'text-white bg-white/10' : 'text-zinc-700 bg-[#E8E6DC]'
                     }`}>
                       {y.tag}
                     </span>
@@ -178,7 +178,7 @@ export default function AboutPage({ config, onNavigate }: AboutPageProps) {
         {/* Global Travel Map section or prompt */}
         <FadeUpReveal>
           <div className={`p-8 md:p-12 border rounded-3xl text-center relative overflow-hidden flex flex-col items-center justify-center space-y-6 ${
-            isDarkMode ? 'bg-zinc-900 border-zinc-800 text-white' : 'bg-zinc-50 border-zinc-200 text-zinc-900'
+            isDarkMode ? 'bg-zinc-900 border-zinc-800 text-white' : 'bg-[#F5F4F0] border-[#D2CFBE]/60 text-zinc-900'
           }`}>
             {/* Subtle decoration map graphics layout */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom,rgba(197,168,128,0.06),transparent_75%)] pointer-events-none" />

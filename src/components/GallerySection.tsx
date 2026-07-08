@@ -119,7 +119,7 @@ export default function GallerySection({ config, onNavigate }: GallerySectionPro
     <section
       id="portfolio"
       className={`relative w-full overflow-hidden transition-colors duration-500 ${
-        isDarkMode ? 'bg-zinc-950 text-white' : 'bg-white text-zinc-900'
+        isDarkMode ? 'bg-zinc-950 text-white' : 'bg-[#EAE9E4] text-zinc-900'
       }`}
     >
       {/* Absolute fullscreen slider with zero gaps */}

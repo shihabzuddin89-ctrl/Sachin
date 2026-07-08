@@ -16,17 +16,17 @@ export default function SectionDivider({ category, title, subtitle, id, config }
   return (
     <div 
       id={id}
-      className={`w-full py-20 md:py-28 lg:py-32 border-y relative z-20 overflow-hidden transition-colors duration-500 ${
+      className={`w-full py-14 md:py-18 lg:py-20 border-y relative z-20 overflow-hidden transition-colors duration-500 ${
         isDarkMode 
           ? 'bg-[#060709] border-zinc-900/40 text-white' 
-          : 'bg-[#E4E3DE] border-zinc-300/60 text-zinc-900'
+          : 'bg-[#EAE9E4] border-[#D2CFBE]/60 text-zinc-900'
       }`}
     >
       {/* Decorative ultra-subtle pattern block */}
       <div className={`absolute inset-0 pointer-events-none ${
         isDarkMode 
           ? 'bg-radial-to-b from-zinc-950/20 via-transparent to-transparent' 
-          : 'bg-radial-to-b from-zinc-100/40 via-transparent to-transparent'
+          : 'bg-radial-to-b from-zinc-100/45 via-transparent to-transparent'
       }`} />
       
       <div className="max-w-4xl mx-auto px-6 text-center relative z-20">

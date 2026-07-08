@@ -12,23 +12,23 @@ export default function ContactPage({ config }: ContactPageProps) {
 
   const formBgClass = isDarkMode 
     ? 'bg-[#0E0F12] border-white/10 text-white shadow-[0_20px_50px_rgba(0,0,0,0.5)]' 
-    : 'bg-[#EBEAE6] border-zinc-300 text-zinc-900 shadow-[0_20px_50px_rgba(0,0,0,0.08)]';
+    : 'bg-[#F5F4F0] border-[#D2CFBE]/60 text-zinc-900 shadow-[0_20px_50px_rgba(0,0,0,0.08)]';
     
   const inputClass = `w-full text-xs font-sans tracking-wide p-3.5 border rounded-xl focus:outline-hidden focus:border-[#C5A880] focus:ring-1 focus:ring-[#C5A880]/50 transition-all duration-300 ${
     isDarkMode 
       ? 'border-white/10 bg-[#141519] text-white placeholder-zinc-500' 
-      : 'border-zinc-300 bg-white text-zinc-900 placeholder-zinc-400'
+      : 'border-[#D2CFBE] bg-[#FFFFFF] text-zinc-900 placeholder-zinc-400'
   }`;
 
   const selectClass = `w-full text-xs font-sans p-4 border rounded-xl focus:outline-hidden focus:border-[#C5A880] transition-all duration-300 cursor-pointer ${
     isDarkMode 
       ? 'border-white/10 bg-[#141519] text-white' 
-      : 'border-zinc-300 bg-white text-zinc-900'
+      : 'border-[#D2CFBE] bg-[#FFFFFF] text-zinc-900'
   }`;
 
   const textTitleClass = isDarkMode ? 'text-white' : 'text-zinc-900';
-  const textSubClass = isDarkMode ? 'text-zinc-300' : 'text-zinc-700';
-  const borderClass = isDarkMode ? 'border-white/10' : 'border-zinc-300';
+  const textSubClass = isDarkMode ? 'text-zinc-300' : 'text-zinc-600';
+  const borderClass = isDarkMode ? 'border-white/10' : 'border-[#D2CFBE]';
 
   // Form states
   const [formStep, setFormStep] = useState<number>(1);
@@ -323,7 +323,7 @@ export default function ContactPage({ config }: ContactPageProps) {
                                   ? 'border-[#C5A880] bg-[#C5A880]/10 text-[#C5A880] font-semibold'
                                   : isDarkMode
                                     ? 'border-white/10 bg-[#141519] text-zinc-300 hover:border-[#C5A880]/30'
-                                    : 'border-zinc-300 bg-white text-zinc-700 hover:border-[#C5A880]/40'
+                                    : 'border-[#D2CFBE] bg-[#FFFFFF] text-zinc-700 hover:border-[#C5A880]/40'
                               }`}
                             >
                               {opt}
