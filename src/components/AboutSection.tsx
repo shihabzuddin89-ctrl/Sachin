@@ -17,13 +17,9 @@ export default function AboutSection({ config, onNavigate }: AboutSectionProps) 
     offset: ["start end", "end start"]
   });
 
-  // Elegantly translate the text to create a floating parallax effect as we scroll
-  const textY = useTransform(scrollYProgress, [0, 0.5, 1], ["160px", "0px", "-160px"]);
-  const smoothTextY = useSpring(textY, { stiffness: 35, damping: 24, mass: 1.0 });
-  
-  // Fade in as it scrolls into the viewport and fade out before it leaves
-  const textOpacity = useTransform(scrollYProgress, [0, 0.25, 0.45, 0.75, 0.95], [0, 0, 1, 1, 0]);
-  const smoothTextOpacity = useSpring(textOpacity, { stiffness: 50, damping: 25 });
+  // Subtle parallax effect on scroll without fading to black
+  const textY = useTransform(scrollYProgress, [0, 1], ["24px", "-24px"]);
+  const smoothTextY = useSpring(textY, { stiffness: 60, damping: 20 });
 
   useEffect(() => {
     const bgVideo = bgVideoRef.current;
@@ -64,7 +60,7 @@ export default function AboutSection({ config, onNavigate }: AboutSectionProps) 
             </FadeUpReveal>
             
             <StaggerContainer className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:gap-8 w-full">
-              {[
+              {([
                 { 
                   label: 'Wedding', 
                   id: 'portfolio', 
@@ -72,17 +68,16 @@ export default function AboutSection({ config, onNavigate }: AboutSectionProps) 
                   image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=800'
                 },
                 { 
-                  label: 'Films', 
-                  id: 'films', 
-                  desc: 'Cinematic Cinema',
-                  video: 'https://vjs.zencdn.net/v/oceans.mp4',
+                  label: 'Contact', 
+                  id: 'contact', 
+                  desc: 'Inquire & Connect',
                   image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=800'
                 },
                 { 
                   label: 'About', 
                   id: 'about', 
                   desc: 'Story & Ethos',
-                  image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=800'
+                  image: '/images/SS209775.jpg'
                 },
                 { 
                   label: 'Services', 
@@ -90,7 +85,7 @@ export default function AboutSection({ config, onNavigate }: AboutSectionProps) 
                   desc: 'Offering & Rates',
                   image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800'
                 },
-              ].map((opt) => (
+              ] as { label: string; id: string; desc: string; image: string; video?: string }[]).map((opt) => (
                 <StaggerItem
                   key={opt.id}
                   className="w-full h-full"
@@ -119,6 +114,15 @@ export default function AboutSection({ config, onNavigate }: AboutSectionProps) 
                           src={opt.image}
                           alt={opt.label}
                           referrerPolicy="no-referrer"
+                          onError={(e) => {
+                            const target = e.currentTarget;
+                            if (!target.dataset.fallbackApplied) {
+                              target.dataset.fallbackApplied = 'true';
+                              target.src = opt.id === 'about' 
+                                ? 'https://images.unsplash.com/photo-1554048612-b6a482bc67e5?q=80&w=800&sat=-100'
+                                : 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=800';
+                            }
+                          }}
                           className="absolute inset-0 w-full h-full object-cover scale-[1.05] group-hover:scale-110 transition-transform duration-[1200ms] ease-out opacity-85"
                         />
                       </div>
@@ -146,10 +150,10 @@ export default function AboutSection({ config, onNavigate }: AboutSectionProps) 
         </div>
       </div>
 
-      {/* Cinematic Video Section with Parallax Sticky Background */}
-      <div ref={stickyContainerRef} id="cinematic-video-track" className="relative w-full h-[160vh] mt-16 md:mt-24 overflow-visible bg-black">
-        {/* Sticky background video container */}
-        <div id="sticky-video-container" className="sticky top-0 h-screen w-full overflow-hidden z-10 bg-black pointer-events-none">
+      {/* Cinematic Video Section with Clean Responsive Bounds (No Dead Black Space) */}
+      <div ref={stickyContainerRef} id="cinematic-video-track" className="relative w-full h-[460px] sm:h-[540px] md:h-[620px] mt-12 md:mt-16 overflow-hidden bg-zinc-950">
+        {/* Background video container */}
+        <div id="sticky-video-container" className="relative w-full h-full overflow-hidden flex items-center justify-center">
           <video
             id="about-sticky-video"
             ref={bgVideoRef}
@@ -159,25 +163,25 @@ export default function AboutSection({ config, onNavigate }: AboutSectionProps) 
             loop
             muted
             playsInline
-            className="absolute inset-0 w-full h-full object-cover select-none opacity-45 pointer-events-none"
+            className="absolute inset-0 w-full h-full object-cover select-none opacity-65 pointer-events-none"
           />
           {/* Subtle dark gradient overlay for letters contrast */}
-          <div id="sticky-video-vignette" className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black/60 z-10 pointer-events-none" />
+          <div id="sticky-video-vignette" className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/60 z-10 pointer-events-none" />
 
           {/* Text Layer that is styled and beautifully parallax animated based on scroll progress */}
           <motion.div 
             id="about-sticky-text"
-            style={{ y: smoothTextY, opacity: smoothTextOpacity }}
-            className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center px-6"
+            style={{ y: smoothTextY }}
+            className="relative z-20 pointer-events-none flex items-center justify-center px-6 w-full text-center"
           >
             <div id="about-sticky-sentence" className="max-w-4xl text-center flex flex-col items-center">
-              <span className="text-[0.62rem] md:text-[0.68rem] font-mono tracking-[0.45em] text-amber-400 font-bold uppercase block mb-5 drop-shadow-md">
+              <span className="text-[0.62rem] md:text-[0.68rem] font-mono tracking-[0.45em] text-amber-400 font-bold uppercase block mb-4 drop-shadow-md">
                 // CINEMATIC REEL
               </span>
               <h3 className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extralight tracking-[0.22em] text-white uppercase leading-relaxed max-w-3xl drop-shadow-lg ${serifFont}`}>
                 We tell stories that resonate
               </h3>
-              <p className="text-[0.75rem] sm:text-[0.82rem] tracking-[0.18em] font-sans text-zinc-300 uppercase mt-6 max-w-lg drop-shadow-md">
+              <p className="text-[0.75rem] sm:text-[0.82rem] tracking-[0.18em] font-sans text-zinc-200 uppercase mt-5 max-w-lg drop-shadow-md">
                 A symphony of natural light, movement, and honest human connection.
               </p>
             </div>

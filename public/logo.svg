@@ -1,0 +1,27 @@
+<svg viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Top Ring (Upper circle with gap on lower-left for intertwining) -->
+  <path
+    d="M 68 110 A 48 48 0 1 1 133 110 A 48 48 0 0 1 95 123"
+    stroke="currentColor"
+    stroke-width="12"
+    stroke-linecap="round"
+  />
+
+  <!-- Diamond Gemstone mounted on upper-right of top ring -->
+  <path
+    d="M 137 50 L 148 30 L 168 38 L 168 58 L 149 68 Z"
+    stroke="currentColor"
+    stroke-width="12"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+    fill="none"
+  />
+
+  <!-- Bottom Ring (Lower circle with gap on upper-right for intertwining) -->
+  <path
+    d="M 133 110 A 48 48 0 1 1 68 110 A 48 48 0 0 1 105 97"
+    stroke="currentColor"
+    stroke-width="12"
+    stroke-linecap="round"
+  />
+</svg>

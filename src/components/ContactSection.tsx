@@ -83,7 +83,7 @@ export default function ContactSection({ config }: ContactSectionProps) {
           <img
             src="https://images.unsplash.com/photo-1544078751-58fed2b84d57?q=80&w=1600"
             alt="Wedding silhouette"
-            className="w-full h-full object-cover object-center grayscale contrast-125 brightness-[0.45] transition-all duration-[1500ms]"
+            className="w-full h-full object-cover object-center brightness-[0.65] transition-all duration-[1500ms]"
             referrerPolicy="no-referrer"
           />
           

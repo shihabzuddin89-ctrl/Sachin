@@ -1,4 +1,5 @@
 import { ThemeConfig } from '../types';
+import LogoIcon from './LogoIcon';
 
 interface FooterProps {
   config: ThemeConfig;
@@ -10,13 +11,11 @@ export default function Footer({ config, onNavigate }: FooterProps) {
 
   const findYourWayLinks = [
     { label: 'HOME', id: 'home' },
-    { label: 'ABOUT', id: 'about' },
-    { label: 'FILMS', id: 'films' },
-    { label: 'SERVICES', id: 'services' },
     { label: 'PORTFOLIO', id: 'portfolio' },
-    { label: 'CONTACT', id: 'contact' },
+    { label: 'ABOUT', id: 'about' },
+    { label: 'SERVICES', id: 'services' },
     { label: 'FAQ', id: 'faq' },
-    { label: 'JOURNAL', id: 'journal' },
+    { label: 'CONTACT', id: 'contact' },
   ];
 
   const elsewhereLinks = [
@@ -37,22 +36,18 @@ export default function Footer({ config, onNavigate }: FooterProps) {
           
           {/* Left Column: Monogram Logo and tagline */}
           <div className="md:col-span-5 space-y-6">
-            {/* Custom crafted modular logo SG */}
-            <div className="flex flex-col items-start space-y-2">
-              <div className="flex items-baseline relative">
-                {/* Visual "SG" logo built with beautiful serif typography like PR */}
-                <span className="text-6xl md:text-7xl font-light tracking-tighter leading-none font-serif text-white select-none">
-                  S<span className="italic text-[#C5A880] font-normal">G</span>
-                </span>
-                <span className="text-[#C5A880] text-[10px] absolute -bottom-1 right-2 animate-pulse">&bull;</span>
-              </div>
-              <div className="pt-2">
-                <span className="block text-xs sm:text-[0.72rem] font-bold tracking-[0.4em] text-white uppercase font-sans">
-                  SOURAV GUPTA
-                </span>
-                <span className="block text-[0.55rem] font-mono tracking-[0.45em] text-zinc-400 dark:text-zinc-500 uppercase mt-0.5">
-                  PHOTO + FILM
-                </span>
+            {/* Brand Logo and tagline */}
+            <div className="flex flex-col items-start space-y-3">
+              <div className="flex items-center gap-3">
+                <LogoIcon className="w-8 h-10 sm:w-9 sm:h-11" color="#000000" strokeWidth={14} />
+                <div className="flex flex-col">
+                  <span className="block text-sm sm:text-base font-bold tracking-[0.3em] text-white uppercase font-sans">
+                    SOURAV GUPTA
+                  </span>
+                  <span className="block text-[0.55rem] font-mono tracking-[0.45em] text-[#C5A880] uppercase mt-0.5 font-semibold">
+                    PHOTO + FILM
+                  </span>
+                </div>
               </div>
             </div>
 

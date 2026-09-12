@@ -3,6 +3,7 @@ import { Menu, X, ArrowRight, Sun, Moon } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ThemeConfig } from '../types';
 import { COLOR_PALETTES } from '../data';
+import LogoIcon from './LogoIcon';
 
 interface HeaderProps {
   config: ThemeConfig;
@@ -30,8 +31,6 @@ export default function Header({ config, currentPage, onNavigate, onThemeToggle 
   const menuItems = [
     { label: 'HOME', id: 'home' },
     { label: 'PORTFOLIO', id: 'portfolio' },
-    { label: 'FILMS', id: 'films' },
-    { label: 'JOURNAL', id: 'journal' },
     { label: 'ABOUT', id: 'about' },
     { label: 'CONTACT', id: 'contact' },
   ];
@@ -59,12 +58,10 @@ export default function Header({ config, currentPage, onNavigate, onThemeToggle 
   return (
     <header
       id="main-header"
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
-        isScrolled
-          ? isDarkMode
-            ? 'bg-[#060709]/85 backdrop-blur-md shadow-lg border-b border-[#C5A880]/10'
-            : 'bg-[#EAE9E4]/85 backdrop-blur-md shadow-md border-b border-[#C5A880]/10'
-          : 'bg-transparent border-b border-transparent'
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        isDarkMode
+          ? 'bg-[#060709]/95 backdrop-blur-md shadow-md border-b border-white/10'
+          : 'bg-[#FAF9F6]/95 backdrop-blur-md shadow-xs border-b border-[#C5A880]/25'
       } h-[52px] lg:h-[68px] flex items-center`}
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
@@ -78,16 +75,19 @@ export default function Header({ config, currentPage, onNavigate, onThemeToggle 
                 e.preventDefault();
                 handleNavLinkClick('home');
               }}
-              className="flex flex-col items-start transition-opacity duration-300 hover:opacity-80 shrink-0"
+              className="flex items-center gap-3.5 transition-opacity duration-300 hover:opacity-80 shrink-0"
             >
-              <span className={`text-[1.12rem] lg:text-[1.22rem] font-light tracking-[0.22em] ${logoFontClass} text-[#C5A880]`}>
-                {config.studioName.toUpperCase()}
-              </span>
-              <span className={`text-[0.5rem] tracking-[0.45em] -mt-1 font-sans pl-0.5 font-medium ${
-                isDarkMode ? 'text-white/95' : 'text-zinc-800'
-              }`}>
-                PHOTO + FILM
-              </span>
+              <LogoIcon className="w-9 h-11 lg:w-11 lg:h-13" color={isDarkMode ? '#FFFFFF' : '#000000'} strokeWidth={14} />
+              <div className="flex flex-col items-start">
+                <span className={`text-[1.12rem] lg:text-[1.28rem] font-light tracking-[0.22em] ${logoFontClass} text-[#C5A880]`}>
+                  SOURAV GUPTA
+                </span>
+                <span className={`text-[0.52rem] tracking-[0.45em] -mt-0.5 font-sans pl-0.5 font-semibold ${
+                  isDarkMode ? 'text-zinc-300' : 'text-zinc-700'
+                }`}>
+                  PHOTO + FILM
+                </span>
+              </div>
             </a>
           </div>
 
@@ -102,7 +102,7 @@ export default function Header({ config, currentPage, onNavigate, onThemeToggle 
                   currentPage === item.id
                     ? 'text-[#C5A880]'
                     : isDarkMode
-                    ? 'text-white'
+                    ? 'text-zinc-200'
                     : 'text-zinc-800'
                 }`}
               >
@@ -126,7 +126,7 @@ export default function Header({ config, currentPage, onNavigate, onThemeToggle 
                 className={`cursor-pointer p-2 rounded-full transition-all duration-300 ${
                   isDarkMode 
                     ? 'text-zinc-400 hover:text-amber-400 hover:bg-white/5' 
-                    : 'text-zinc-500 hover:text-amber-600 hover:bg-black/5'
+                    : 'text-zinc-600 hover:text-amber-700 hover:bg-black/5'
                 }`}
                 title={`Switch to ${isDarkMode ? 'Light' : 'Dark'} Mode`}
                 aria-label="Toggle Theme"
@@ -141,7 +141,7 @@ export default function Header({ config, currentPage, onNavigate, onThemeToggle 
             <button
               id="header-cta-button"
               onClick={() => handleNavLinkClick('contact')}
-              className="cursor-pointer px-4 py-2 text-[0.64rem] tracking-[0.22em] font-sans font-semibold border border-[#C5A880]/40 text-[#C5A880] rounded-full transition-all duration-300 flex items-center gap-1.5 hover:-translate-y-[1px] hover:shadow-xs hover:bg-[#C5A880] hover:text-[#060709] hover:border-[#C5A880]"
+              className="cursor-pointer px-4 py-2 text-[0.64rem] tracking-[0.22em] font-sans font-semibold border border-[#C5A880]/50 text-[#C5A880] rounded-full transition-all duration-300 flex items-center gap-1.5 hover:-translate-y-[1px] hover:shadow-xs hover:bg-[#C5A880] hover:text-[#060709] hover:border-[#C5A880]"
             >
               INQUIRE
               <ArrowRight className="w-3 h-3" />
@@ -158,16 +158,19 @@ export default function Header({ config, currentPage, onNavigate, onThemeToggle 
               e.preventDefault();
               handleNavLinkClick('home');
             }}
-            className="flex flex-col items-start transition-opacity duration-300 hover:opacity-80"
+            className="flex items-center gap-3 transition-opacity duration-300 hover:opacity-80"
           >
-            <span className={`text-[1.02rem] font-light tracking-[0.22em] ${logoFontClass} text-[#C5A880]`}>
-              {config.studioName.toUpperCase()}
-            </span>
-            <span className={`text-[0.48rem] tracking-[0.45em] -mt-1 font-sans pl-0.5 font-medium ${
-              isDarkMode ? 'text-white/95' : 'text-zinc-800'
-            }`}>
-              PHOTO + FILM
-            </span>
+            <LogoIcon className="w-8 h-10 sm:w-9 sm:h-11" color={isDarkMode ? '#FFFFFF' : '#000000'} strokeWidth={14} />
+            <div className="flex flex-col items-start">
+              <span className={`text-[1.05rem] sm:text-[1.15rem] font-light tracking-[0.22em] ${logoFontClass} text-[#C5A880]`}>
+                SOURAV GUPTA
+              </span>
+              <span className={`text-[0.48rem] tracking-[0.45em] -mt-0.5 font-sans pl-0.5 font-semibold ${
+                isDarkMode ? 'text-zinc-300' : 'text-zinc-700'
+              }`}>
+                PHOTO + FILM
+              </span>
+            </div>
           </a>
 
           <div className="flex items-center gap-2">
@@ -221,15 +224,18 @@ export default function Header({ config, currentPage, onNavigate, onThemeToggle 
 
             {/* Header row inside mobile menu */}
             <div className="flex items-center justify-between relative z-10">
-              <div className="flex flex-col text-left">
-                <span className="text-[0.62rem] font-mono tracking-[0.35em] font-bold text-[#C5A880] uppercase">
-                  {config.studioName.toUpperCase()}
-                </span>
-                <span className={`text-[0.45rem] font-sans tracking-[0.4em] uppercase mt-0.5 font-medium ${
-                  isDarkMode ? 'text-zinc-300' : 'text-zinc-600'
-                }`}>
-                  REVEL IN TIMELESS STORIES
-                </span>
+              <div className="flex items-center gap-3 text-left">
+                <LogoIcon className="w-8 h-10" color="#000000" strokeWidth={14} />
+                <div className="flex flex-col">
+                  <span className="text-[0.68rem] font-mono tracking-[0.35em] font-bold text-[#C5A880] uppercase">
+                    {config.studioName.toUpperCase()}
+                  </span>
+                  <span className={`text-[0.45rem] font-sans tracking-[0.4em] uppercase mt-0.5 font-medium ${
+                    isDarkMode ? 'text-zinc-300' : 'text-zinc-600'
+                  }`}>
+                    REVEL IN TIMELESS STORIES
+                  </span>
+                </div>
               </div>
               <button
                 id="close-mobile-menu-btn"

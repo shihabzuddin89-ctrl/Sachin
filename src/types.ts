@@ -5,6 +5,25 @@ export interface PhotoItem {
   category: 'wedding' | 'editorial' | 'film' | 'lifestyle';
   location: string;
   year: string;
+  folderId?: string;
+  folderName?: string;
+  aspectRatio?: string;
+  cameraSpec?: string;
+}
+
+export interface AlbumFolder {
+  id: string;
+  name: string;
+  slug: string;
+  subtitle: string;
+  category: 'wedding' | 'editorial' | 'film' | 'lifestyle';
+  location: string;
+  date: string;
+  year: string;
+  coverImage: string;
+  description: string;
+  photoIds: string[];
+  tags: string[];
 }
 
 export interface FilmItem {

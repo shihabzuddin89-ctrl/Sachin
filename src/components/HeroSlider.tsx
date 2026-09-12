@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowLeft, ArrowRight, MousePointerClick } from 'lucide-react';
 import { ThemeConfig, PhotoItem } from '../types';
+import LogoIcon from './LogoIcon';
 
 interface HeroSliderProps {
   config: ThemeConfig;
@@ -96,8 +97,16 @@ export default function HeroSlider({ config, photos }: HeroSliderProps) {
             initial="hidden"
             animate="visible"
             key={`hero-text-${currentIndex}`} // Re-trigger smooth reveal on slide change
-            className="space-y-6"
+            className="space-y-6 flex flex-col items-center"
           >
+            <motion.div variants={textItemVariants} className="flex items-center justify-center mb-1">
+              <LogoIcon 
+                className="w-10 h-12 sm:w-12 sm:h-14 drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]" 
+                color="#000000" 
+                strokeWidth={14} 
+              />
+            </motion.div>
+
             <motion.p
               variants={textItemVariants}
               className="text-[0.68rem] md:text-[0.78rem] tracking-[0.55em] text-amber-300 font-sans font-semibold uppercase pl-2"

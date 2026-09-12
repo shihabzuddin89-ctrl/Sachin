@@ -25,23 +25,23 @@ export default function JournalPage({ config }: JournalPageProps) {
   const posts: BlogPost[] = [
     {
       id: 'post-1',
-      title: 'A Parisian Autumn Romance: Clara & Julian at Villa Ephrussi',
-      slug: 'parisian-autumn-romance-clara-julian',
-      date: 'October 14, 2025',
-      location: 'PARIS, FRANCE',
+      title: 'Timeless Romance: Anisha & Vidhush in Toronto',
+      slug: 'timeless-romance-anisha-vidhush',
+      date: 'October 12, 2025',
+      location: 'TORONTO, ON',
       category: 'Weddings',
-      excerpt: 'Stunning editorial frames capturing natural light, custom couture, and high-fashion romance in the gardens of Southern France.',
+      excerpt: 'Stunning editorial frames capturing raw emotions, couture details, and heartfelt joy during an unforgettable celebration.',
       readTime: '5 min read',
-      coverImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200',
+      coverImage: '/images/anisha-vidhush/SDG07085.jpg',
       paragraphs: [
-        'There is something deeply poetic about Paris in the autumn. The gold-hued light dancing along limestone arches, the faint scent of rain, and an unspoken stillness in the air. For Clara and Julian, Paris was not just a destination; it was the scenery of their childhood dreams.',
-        'We started the day at dawn on the balconies overlooking the Seine. The soft lavender clouds provided a pristine, painting-like backdrop for Clara’s custom Elie Saab silk gown. Choosing to shoot in both digital medium format and classic black-and-white cinematic film allowed us to register the luxurious texture of raw textiles and emotional weight with absolute fidelity.',
-        'The intimate ceremony took place in the grand gardens of Villa Ephrussi. Backed by delicate strings and twenty of their closest companions, they exchanged handwritten vows. Every frame in this gallery represents our signature commitment: where editorial styling marries candid romance.',
+        'There is something deeply poetic about authentic emotions unfolding naturally. For Anisha and Vidhush, every chapter of their celebration was infused with radiant smiles, thoughtful moments, and unhurried elegance.',
+        'We documented their day using high-fidelity medium format digital and timeless film lenses, capturing the intricate details of their attire, the warmth of their families, and spontaneous moments of laughter.',
+        'Every frame represents our signature philosophy: editorial styling that never overshadows candid, honest connection.'
       ],
       gallery: [
-        'https://images.unsplash.com/photo-1519225495810-7517c52086e3?auto=format&fit=crop&q=80&w=600',
-        'https://images.unsplash.com/photo-1505944270255-72b8c68c6a70?auto=format&fit=crop&q=80&w=600',
-        'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&q=80&w=600'
+        '/images/anisha-vidhush/SDG06996.jpg',
+        '/images/anisha-vidhush/SDG07238.jpg',
+        '/images/anisha-vidhush/SDG07681.jpg'
       ]
     },
     {
@@ -189,7 +189,7 @@ export default function JournalPage({ config }: JournalPageProps) {
                         <img
                           src={post.coverImage}
                           alt={post.title}
-                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-[1200ms] ease-out grayscale group-hover:grayscale-0"
+                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-[1200ms] ease-out"
                           referrerPolicy="no-referrer"
                         />
                         <div className="absolute top-4 left-4 bg-zinc-950/70 backdrop-blur-xs text-white text-[0.55rem] font-mono tracking-[0.25em] uppercase px-3 py-1.5 rounded-md">

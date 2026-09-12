@@ -123,7 +123,7 @@ export default function FilmsPage({ config, films }: FilmsPageProps) {
             <img
               src={selectedFilm.thumbnail}
               alt={selectedFilm.title}
-              className="absolute inset-0 w-full h-full object-cover object-center grayscale opacity-80 group-hover:scale-101 transition-all duration-[1000ms] group-hover:opacity-100 group-hover:grayscale-0"
+              className="absolute inset-0 w-full h-full object-cover object-center opacity-90 group-hover:scale-101 transition-all duration-[1000ms] group-hover:opacity-100"
               referrerPolicy="no-referrer"
             />
             
@@ -258,7 +258,7 @@ export default function FilmsPage({ config, films }: FilmsPageProps) {
                     <img
                       src={film.thumbnail}
                       alt={film.title}
-                      className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-[800ms] grayscale group-hover:grayscale-0"
+                      className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-[800ms]"
                       referrerPolicy="no-referrer"
                     />
                     <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-70 group-hover:opacity-100 transition-opacity">

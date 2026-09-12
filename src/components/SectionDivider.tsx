@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { FadeUpReveal } from './ScrollReveal';
 import { ThemeConfig } from '../types';
+import LogoIcon from './LogoIcon';
 
 interface SectionDividerProps {
   category: string;
@@ -53,8 +54,12 @@ export default function SectionDivider({ category, title, subtitle, id, config }
               </p>
             )}
             
-            {/* Minimalist Divider Line */}
-            <div className="w-16 h-[1px] bg-amber-500/30 mt-8 sm:mt-10" />
+            {/* Minimalist Divider with Logo */}
+            <div className="flex items-center gap-3 mt-8 sm:mt-10">
+              <div className="w-12 sm:w-16 h-[1px] bg-amber-500/30" />
+              <LogoIcon className="w-6 h-7 sm:w-7 sm:h-8" color="#000000" strokeWidth={14} />
+              <div className="w-12 sm:w-16 h-[1px] bg-amber-500/30" />
+            </div>
           </div>
         </FadeUpReveal>
       </div>

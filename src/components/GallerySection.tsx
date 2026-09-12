@@ -23,12 +23,21 @@ interface ClientReview {
 
 const PRESET_CLIENT_REVIEWS: ClientReview[] = [
   {
+    id: 'cr-aa',
+    quote: "Every single photograph from our Casa Loma gallery feels like an editorial masterpiece out of Italian Vogue. Angelica and I cannot stop looking at them. Sourav is truly visionary.",
+    author: "Angelica & Alexis",
+    location: "Casa Loma & Glass Pavilion, Toronto",
+    date: "September 2025",
+    imageUrl: "/images/angelica-alexis/0002.jpg",
+    rating: 5
+  },
+  {
     id: 'cr-1',
     quote: "Sourav has this absolute magic to capture raw, authentic emotions in a way that feels incredibly cinematic yet fully comfortable. We are forever in awe of our photos.",
-    author: "Eleanor & James",
-    location: "Royal York Toronto",
-    date: "September 2025",
-    imageUrl: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800",
+    author: "Anisha & Vidhush",
+    location: "Toronto, ON",
+    date: "October 2025",
+    imageUrl: "/images/anisha-vidhush/SDG07085.jpg",
     rating: 5
   },
   {

@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { ThemeConfig } from '../types';
+import LogoIcon from './LogoIcon';
 
 interface MarqueeBannerProps {
   config: ThemeConfig;
@@ -43,10 +44,13 @@ export default function MarqueeBanner({ config }: MarqueeBannerProps) {
                 item === '·'
                   ? 'text-amber-500 font-bold'
                   : item === config.studioName.toUpperCase()
-                  ? 'font-serif text-[0.85rem] italic text-white tracking-widest'
+                  ? 'inline-flex items-center gap-2 font-serif text-[0.85rem] italic text-white tracking-widest'
                   : ''
               }
             >
+              {item === config.studioName.toUpperCase() && (
+                <LogoIcon className="w-3.5 h-4 inline-block -mt-0.5" color="#000000" strokeWidth={14} />
+              )}
               {item}
             </span>
           ))}
@@ -69,10 +73,13 @@ export default function MarqueeBanner({ config }: MarqueeBannerProps) {
                 item === '·'
                   ? 'text-amber-500 font-bold'
                   : item === config.studioName.toUpperCase()
-                  ? 'font-serif text-[0.85rem] italic text-white tracking-widest'
+                  ? 'inline-flex items-center gap-2 font-serif text-[0.85rem] italic text-white tracking-widest'
                   : ''
               }
             >
+              {item === config.studioName.toUpperCase() && (
+                <LogoIcon className="w-3.5 h-4 inline-block -mt-0.5" color="#000000" strokeWidth={14} />
+              )}
               {item}
             </span>
           ))}
@@ -81,3 +88,4 @@ export default function MarqueeBanner({ config }: MarqueeBannerProps) {
     </div>
   );
 }
+

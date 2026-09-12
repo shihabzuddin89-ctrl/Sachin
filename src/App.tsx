@@ -43,22 +43,32 @@ export default function App() {
 
   // Active page routing state helper
   const getPageFromHash = () => {
-    const hash = window.location.hash.replace('#', '');
-    if (!hash) return 'home';
-    const validPages = ['home', 'about', 'portfolio', 'services', 'films', 'journal', 'faq', 'contact'];
-    return validPages.includes(hash) ? hash : 'home';
+    const raw = window.location.hash.replace('#', '');
+    if (!raw) return { page: 'home', folderId: null as string | null };
+
+    const clean = raw.startsWith('/') ? raw.slice(1) : raw;
+    const parts = clean.split('/');
+    const page = parts[0].split('?')[0];
+
+    let folderId: string | null = null;
+    if (parts.length > 1 && parts[1]) {
+      folderId = decodeURIComponent(parts[1].split('?')[0]);
+    } else if (clean.includes('folder=')) {
+      const match = clean.match(/folder=([^&]+)/);
+      if (match) folderId = decodeURIComponent(match[1]);
+    }
+
+    const validPages = ['home', 'about', 'portfolio', 'services', 'faq', 'contact'];
+    return {
+      page: validPages.includes(page) ? page : 'home',
+      folderId: folderId,
+    };
   };
 
   // Active page routing state
   const [currentPage, setCurrentPage] = useState<string>('home');
+  const [activeFolderId, setActiveFolderId] = useState<string | null>(null);
   const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
-
-  // Clear hash on initial mount to guarantee we stay on the Home page initially
-  useEffect(() => {
-    if (window.location.hash) {
-      window.location.hash = '';
-    }
-  }, []);
 
   useEffect(() => {
     // Instantiate Lenis for smooth scroll inertia
@@ -83,11 +93,12 @@ export default function App() {
     };
   }, []);
 
-  // Listen to hash change for browser back/forward buttons
+  // Listen to hash change for browser back/forward buttons and deep linking
   useEffect(() => {
     const handleHashChange = () => {
-      const page = getPageFromHash();
+      const { page, folderId } = getPageFromHash();
       setCurrentPage(page);
+      setActiveFolderId(folderId);
       if (lenisInstance) {
         lenisInstance.scrollTo(0, { immediate: true });
       } else {
@@ -96,20 +107,32 @@ export default function App() {
     };
 
     window.addEventListener('hashchange', handleHashChange);
+    // Sync initial state if loaded with a hash
+    const initial = getPageFromHash();
+    if (initial.page !== 'home' || initial.folderId) {
+      setCurrentPage(initial.page);
+      setActiveFolderId(initial.folderId);
+    }
+
     return () => {
       window.removeEventListener('hashchange', handleHashChange);
     };
   }, [lenisInstance]);
 
-  // Lighthouse Lightbox indices
+  // Lighthouse Lightbox indices and active photo list
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
+  const [modalPhotos, setModalPhotos] = useState<PhotoItem[]>(photos);
 
   // Scroll to top on page switches and sync with browser hash
-  const handleNavigate = (pageId: string) => {
-    const targetHash = pageId === 'home' ? '' : `#${pageId}`;
+  const handleNavigate = (pageId: string, folderId?: string | null) => {
+    let targetHash = '';
+    if (pageId !== 'home') {
+      targetHash = folderId ? `#${pageId}/${folderId}` : `#${pageId}`;
+    }
     
     if (window.location.hash === targetHash || (window.location.hash === '' && targetHash === '')) {
       setCurrentPage(pageId);
+      setActiveFolderId(folderId || null);
       if (lenisInstance) {
         lenisInstance.scrollTo(0, { immediate: true });
       } else {
@@ -120,8 +143,14 @@ export default function App() {
     }
   };
 
-  // Keyboard and modal helpers
-  const handleOpenLightbox = (index: number) => {
+  const handleSelectFolder = (folderId: string) => {
+    setActiveFolderId(folderId);
+    handleNavigate('portfolio', folderId);
+  };
+
+  // Keyboard and modal helpers with subset photos support
+  const handleOpenLightbox = (index: number, subsetPhotos?: PhotoItem[]) => {
+    setModalPhotos(subsetPhotos && subsetPhotos.length > 0 ? subsetPhotos : photos);
     setSelectedPhotoIndex(index);
   };
 
@@ -130,13 +159,13 @@ export default function App() {
   };
 
   const handlePrevLightbox = () => {
-    if (selectedPhotoIndex === null) return;
-    setSelectedPhotoIndex((prev) => (prev === null ? 0 : (prev - 1 + photos.length) % photos.length));
+    if (selectedPhotoIndex === null || modalPhotos.length === 0) return;
+    setSelectedPhotoIndex((prev) => (prev === null ? 0 : (prev - 1 + modalPhotos.length) % modalPhotos.length));
   };
 
   const handleNextLightbox = () => {
-    if (selectedPhotoIndex === null) return;
-    setSelectedPhotoIndex((prev) => (prev === null ? 0 : (prev + 1) % photos.length));
+    if (selectedPhotoIndex === null || modalPhotos.length === 0) return;
+    setSelectedPhotoIndex((prev) => (prev === null ? 0 : (prev + 1) % modalPhotos.length));
   };
 
   // Handle resetting Visual Studio configs
@@ -189,18 +218,26 @@ export default function App() {
               <DoublePhotoSplit 
                 config={config} 
                 photos={photos} 
+                onPhotoClick={(photo, index) => {
+                  if (typeof index === 'number') {
+                    setSelectedPhotoIndex(index);
+                  } else {
+                    const idx = photos.findIndex(p => p.id === photo.id || p.url === photo.url);
+                    setSelectedPhotoIndex(idx !== -1 ? idx : 0);
+                  }
+                }}
               />
 
               {/* 2. About Section Profile block wrapped in high-z-index overlapping layout */}
-              <div className="relative z-20 -mt-[100vh]">
+              <div className="relative z-20 mt-0 md:-mt-[100vh]">
                 <AboutSection 
                   config={config} 
                   onNavigate={handleNavigate}
                 />
               </div>
               
-              {/* Wrapper to ensure all subsequent sections scroll cleanly on top of the sticky cinematic video */}
-              <div className={`relative z-30 ${mainBgClass} space-y-0 -mt-[60vh]`}>
+              {/* Clean transition into Curated Portfolio Gallery */}
+              <div className={`relative z-30 ${mainBgClass} space-y-0 mt-0`}>
                 {/* Premium Space Separator Chapter 1 */}
                 <SectionDivider 
                   category="CURATED PORTFOLIO"
@@ -218,19 +255,19 @@ export default function App() {
                   onNavigate={handleNavigate}
                 />
 
-                {/* Cinematic Video/Film Option Glance */}
+                {/* Curated Portfolio Folders Glance */}
                 {config.showFilms && (
                   <>
                     <SectionDivider 
-                      category="CINEMATIC REEL"
-                      title="MOTION PORTRAITS"
-                      subtitle="The rhythm of luxury films and organic visual motion"
+                      category="CURATED PORTFOLIO"
+                      title="FEATURED WEDDINGS"
+                      subtitle="Three signature editorial celebrations captured with timeless romance"
                       config={config}
                     />
                     <FilmGlance 
                       config={config} 
-                      films={films} 
                       onNavigate={handleNavigate} 
+                      onSelectFolder={handleSelectFolder}
                     />
                   </>
                 )}
@@ -241,7 +278,7 @@ export default function App() {
                     <SectionDivider 
                       category="THE CREATOR & WORDS"
                       title="BEHIND THE LENS"
-                      subtitle="Sourav Gupta — crafting fine-art memories for rare souls"
+                      subtitle="Sourav Sachin — crafting fine-art memories for rare souls"
                       config={config}
                     />
                     <Testimonials 
@@ -272,6 +309,10 @@ export default function App() {
               config={config} 
               photos={photos} 
               onSelectPhoto={handleOpenLightbox}
+              initialFolderId={activeFolderId}
+              onFolderChange={(folderId) => {
+                setActiveFolderId(folderId);
+              }}
             />
           )}
 
@@ -282,6 +323,8 @@ export default function App() {
             />
           )}
 
+          {/* Films and Journal temporarily hidden per request - preserved to add back later */}
+          {/*
           {currentPage === 'films' && (
             <FilmsPage 
               config={config} 
@@ -294,6 +337,7 @@ export default function App() {
               config={config} 
             />
           )}
+          */}
 
           {currentPage === 'faq' && (
             <FaqPage 
@@ -317,7 +361,7 @@ export default function App() {
 
       {/* 10. Lightbox Lighthouse Modal overlay */}
       <ImageModal
-        photos={photos}
+        photos={modalPhotos}
         selectedIndex={selectedPhotoIndex}
         onClose={handleCloseLightbox}
         onPrev={handlePrevLightbox}

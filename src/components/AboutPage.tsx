@@ -2,6 +2,8 @@ import { motion } from 'motion/react';
 import { Camera, Film, Award, Heart, ShieldAlert, Sparkles, Compass } from 'lucide-react';
 import { ThemeConfig } from '../types';
 import { FadeUpReveal, StaggerContainer, StaggerItem } from './ScrollReveal';
+import PortraitCard from './PortraitCard';
+import LogoIcon from './LogoIcon';
 
 interface AboutPageProps {
   config: ThemeConfig;
@@ -12,16 +14,40 @@ export default function AboutPage({ config, onNavigate }: AboutPageProps) {
   const isDarkMode = config.themeMode === 'dark';
 
   const years = [
-    { year: '2015', tag: 'The Inception', title: 'Aperture Foundations', desc: 'Commenced professional fine-art documentation in Toronto, experimenting with raw shadows and historical architecture.' },
-    { year: '2018', tag: 'The Awakening', title: 'Analog Rediscovery', desc: 'Incorporated vintage medium-format cameras (Hasselblad & Pentax 67) into wedding collections, creating our signature luxury aesthetic.' },
-    { year: '2021', tag: 'The Prestige', title: 'Cap commission limit', desc: 'Enforced our strict limit of 20 couples annually to secure unprecedented artistic and personal dedication for every commission.' },
-    { year: '2025', tag: 'The Present', title: 'Global Archives', desc: 'Now traveling globally to capture destination legacies across Paris, Tuscany, California, and beyond.' }
+    {
+      year: '2009',
+      tag: 'The Heritage',
+      location: 'Chattogram, Bangladesh',
+      title: 'FnF Photography Founded',
+      desc: 'Established in Chattogram, Bangladesh, in 2009, FnF has spent years documenting stories of love, family, and celebration. Over time, it became an important part of my own story too.'
+    },
+    {
+      year: '2017',
+      tag: 'The Awakening',
+      location: 'Wedding Second Shooter',
+      title: 'Unscripted Moments',
+      desc: 'In 2017, I began photographing weddings alongside my elder brother and mentor as a second shooter. What started as an opportunity to learn soon became something much more. I fell in love with documenting the unscripted moments of a wedding day — the anticipation, the laughter, the nervous glances, the embraces, and all the little moments in between.'
+    },
+    {
+      year: '2019',
+      tag: 'The Association',
+      location: 'FnF Photography Associate',
+      title: 'Associate Photographer',
+      desc: 'In 2019, I joined FnF Photography as an associate photographer. Observing real life unfold through hundreds of unique cultural celebrations deepened my commitment to honest emotions, natural light, and quiet memories that deserve to be remembered.'
+    },
+    {
+      year: '2025',
+      tag: 'A New Chapter',
+      location: 'United Kingdom & Worldwide',
+      title: 'United Kingdom Chapter',
+      desc: 'In 2025, I moved to the United Kingdom and began a new chapter, bringing the spirit and storytelling of FnF Photography with me to couples celebrating across the UK and international destination legacies.'
+    }
   ];
 
   const corePhilosophy = [
-    { title: 'Organic Spontaneity', desc: 'No stiff postures, no robotic expressions. We curate micro-moments of comfort so that your true self breathes within the frame.' },
-    { title: 'The Cinematic Edge', desc: 'We pair high-contrast noir shadow curves with warm golden hour tones, resulting in timeless visuals that never fall victim to trends.' },
-    { title: 'Archival Obsession', desc: 'From Italian-bound leathers to secure cloud backups, we treat your imagery and filmmaking with strict archival precision.' }
+    { title: 'Natural Spontaneity', desc: 'Observing people, light, movement, and the beauty hidden within ordinary moments. The most meaningful images happen naturally.' },
+    { title: 'Emotional & Unscripted', desc: 'The anticipation, the laughter, the nervous glances, the embraces, and all the little moments in between.' },
+    { title: 'Timeless & Editorial', desc: 'Photographs that do not merely show how your day looked, but remind you forever of how it truly felt.' }
   ];
 
   return (
@@ -32,25 +58,12 @@ export default function AboutPage({ config, onNavigate }: AboutPageProps) {
           
           {/* Portrait Sidebar (5 columns) */}
           <FadeUpReveal className="lg:col-span-5 relative">
-            <div className={`relative aspect-[3/4] w-full overflow-hidden rounded-3xl ${
-              isDarkMode ? 'bg-zinc-900 border-zinc-200/10' : 'bg-zinc-100 border-zinc-200'
-            } border shadow-2xl`}>
-              <img
-                src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=600"
-                alt="Portrait of Sourav Sachin"
-                className="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-[1200ms]"
-                referrerPolicy="no-referrer"
-              />
-              {/* Slide block reveal curve */}
-              <motion.div
-                initial={{ scaleY: 1 }}
-                whileInView={{ scaleY: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-                style={{ originY: 0 }}
-                className="absolute inset-0 bg-[#C5A880] z-10 pointer-events-none"
-              />
-            </div>
+            <PortraitCard
+              studioName={config.studioName}
+              isDarkMode={isDarkMode}
+              aspectRatio="3/4"
+              showMetadata={false}
+            />
 
             <div className="mt-8 space-y-4">
               <span className="text-[0.62rem] font-mono tracking-[0.3em] text-[#C5A880] uppercase block">
@@ -73,35 +86,73 @@ export default function AboutPage({ config, onNavigate }: AboutPageProps) {
           <div className="lg:col-span-7 space-y-8">
             <FadeUpReveal className="space-y-4">
               <span className="text-[#C5A880] text-[0.62rem] tracking-[0.45em] uppercase font-sans font-semibold block">
-                 ARTIST MINDSET
+                 THE STORY BEHIND THE LENS
               </span>
               <h1 className={`text-4xl md:text-5xl font-light tracking-tight ${
                 isDarkMode ? 'text-white' : 'text-zinc-900'
               } ${config.fontPreset === 'modern-mono' ? 'font-mono' : 'font-serif'}`}>
-                Candid frames, <span className="italic font-serif text-[#C5A880]">masterly</span> art directed.
+                The Story <span className="italic font-serif text-[#C5A880]">Behind the Lens</span>
               </h1>
               <div className="w-16 h-[1.5px] bg-[#C5A880]/80 my-4" />
             </FadeUpReveal>
 
             <FadeUpReveal delay={0.15}>
-              <div className={`prose text-sm leading-relaxed font-normal space-y-6 ${
+              <div className={`prose text-base leading-relaxed font-normal space-y-6 ${
                 isDarkMode ? 'text-zinc-200' : 'text-zinc-700'
               }`}>
-                <p>
-                   Hello there, I'm <span className="font-semibold text-[#C5A880]">{config.studioName}</span>. Most couples who step before my lens start by telling me: 
-                  <span className="italic"> "We have never done this, we feel so clumsy in front of cameras."</span> My complete mission is to erase that fear entirely.
+                <p className={`text-lg sm:text-xl font-serif italic leading-relaxed ${
+                  isDarkMode ? 'text-[#F5F2EB]' : 'text-zinc-900'
+                }`}>
+                  "I’m <strong className="font-semibold text-[#C5A880]">Sourav Das Gupta</strong>, a photographer drawn to honest emotions, quiet moments, and stories that deserve to be remembered."
                 </p>
+
                 <p>
-                  My working philosophy doesn't rely on static, robot-like poses or forced smiles. Instead, we establish real conversations, gentle walks, and tailored interactions. We allow the authentic gravity of your kinship to surface.
+                  My journey began with street photography — observing people, light, movement, and the beauty hidden within ordinary moments. It taught me something that still defines the way I photograph today: the most meaningful images are often the ones that happen naturally.
                 </p>
+
                 <p>
-                  Whether blending digital medium format cameras for absolute sharpness or classic Kodak Super 8 reels to capture nostalgic, flickering motion, we preserve your legacy with absolute devotion. No distractions, just beauty.
+                  My greatest inspiration has always been my elder brother. As a photographer and my mentor, he introduced me to the craft and shaped the way I see the world through a camera.
                 </p>
+
+                <p>
+                  In 2017, I began photographing weddings alongside him as a second shooter. What started as an opportunity to learn soon became something much more. I fell in love with documenting the unscripted moments of a wedding day — the anticipation, the laughter, the nervous glances, the embraces, and all the little moments in between.
+                </p>
+
+                <p>
+                  In 2019, I joined FnF Photography as an associate photographer. Established in Chattogram, Bangladesh, in 2009, FnF has spent years documenting stories of love, family, and celebration. Over time, it became an important part of my own story too.
+                </p>
+
+                <p>
+                  In 2025, I moved to the United Kingdom and began a new chapter, bringing the spirit and storytelling of FnF Photography with me.
+                </p>
+
+                <p>
+                  Today, my approach is still influenced by where it all began — on the streets, watching real life unfold.
+                </p>
+
+                <p className="font-medium text-base sm:text-lg">
+                  I don’t want your wedding photographs to simply show how your day looked. I want them to remind you of how it felt.
+                </p>
+
+                <div className="pt-2 flex flex-wrap items-center gap-2 font-mono text-xs tracking-widest uppercase">
+                  {['Natural', 'Emotional', 'Timeless', 'Editorial'].map((trait) => (
+                    <span
+                      key={trait}
+                      className={`px-3.5 py-1.5 rounded-full border ${
+                        isDarkMode
+                          ? 'bg-white/5 border-amber-500/30 text-amber-300'
+                          : 'bg-zinc-100 border-[#C5A880]/50 text-zinc-800'
+                      }`}
+                    >
+                      {trait}
+                    </span>
+                  ))}
+                </div>
               </div>
             </FadeUpReveal>
 
             {/* Philosophy items cards list */}
-            <FadeUpReveal delay={0.3} className={`space-y-4 pt-4 border-t ${isDarkMode ? 'border-white/10' : 'border-zinc-200'}`}>
+            <FadeUpReveal delay={0.3} className={`space-y-4 pt-6 border-t ${isDarkMode ? 'border-white/10' : 'border-zinc-200'}`}>
               <span className="text-[0.65rem] font-mono tracking-widest text-[#C5A880] uppercase block mb-4">
                 CORE PHILOSOPHY METRICS
               </span>
@@ -126,53 +177,94 @@ export default function AboutPage({ config, onNavigate }: AboutPageProps) {
         </div>
 
         {/* Detailed Timeline representation */}
-        <div className="mb-28">
-          <FadeUpReveal className="text-center max-w-xl mx-auto space-y-4 mb-20">
-            <span className="text-[#C5A880] text-[0.62rem] tracking-[0.45em] uppercase font-sans font-semibold block">
-               STUDIO MILESTONES
+        <div className={`mb-28 rounded-[2.5rem] p-8 md:p-14 border relative overflow-hidden transition-all duration-500 ${
+          isDarkMode
+            ? 'bg-gradient-to-b from-zinc-900/90 via-zinc-950/80 to-zinc-900/90 border-amber-500/20 shadow-[0_30px_90px_rgba(0,0,0,0.5)]'
+            : 'bg-gradient-to-b from-white via-[#FAF9F5] to-[#F3F1E9] border-[#D2CFBE] shadow-xl'
+        }`}>
+          {/* Subtle Ambient Golden Glow in background */}
+          <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#C5A880]/10 rounded-full blur-3xl pointer-events-none" />
+
+          <FadeUpReveal className="text-center max-w-2xl mx-auto space-y-4 mb-16 relative z-10">
+            <span className="text-amber-500 text-[0.62rem] tracking-[0.45em] uppercase font-mono font-semibold inline-block px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/5">
+               CHRONICLE &amp; MILESTONES
             </span>
-            <h2 className={`text-3xl font-light tracking-tight ${
+            <h2 className={`text-3xl sm:text-4xl md:text-5xl font-light tracking-tight ${
               isDarkMode ? 'text-white' : 'text-zinc-900'
             } ${config.fontPreset === 'modern-mono' ? 'font-mono' : 'font-serif'}`}>
-               Our Creative Evolution
+               The Story <span className="italic font-serif text-[#C5A880]">Behind the Lens</span>
             </h2>
-            <p className={`text-xs font-semibold ${isDarkMode ? 'text-zinc-300' : 'text-zinc-600'}`}>
-               A decade-long historical trace of our photography philosophy, commissions, and technological maturity since inception.
+            <p className={`text-xs sm:text-sm font-normal leading-relaxed ${isDarkMode ? 'text-zinc-300' : 'text-zinc-600'}`}>
+               How observing honest emotions, mentorship from my elder brother, and the heritage of FnF Photography shaped our journey from Chattogram to the United Kingdom.
             </p>
           </FadeUpReveal>
  
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          {/* Milestone timeline grid */}
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
             {years.map((y, index) => (
               <StaggerItem key={index}>
                 <div
-                  className={`p-6 h-full border rounded-2xl hover:border-[#C5A880]/40 duration-300 transition-all space-y-4 ${
-                    isDarkMode ? 'border-white/10 bg-white/5' : 'border-[#D2CFBE] bg-[#F5F4F0]'
+                  className={`p-6 sm:p-7 h-full border rounded-2xl flex flex-col justify-between transition-all duration-500 group relative overflow-hidden ${
+                    isDarkMode 
+                      ? 'border-white/10 bg-zinc-950/60 hover:bg-zinc-900/90 hover:border-amber-500/40 hover:-translate-y-1.5 shadow-lg' 
+                      : 'border-[#D2CFBE] bg-white/80 hover:bg-white hover:border-[#C5A880] hover:-translate-y-1.5 shadow-md'
                   }`}
                 >
-                  <div className="flex justify-between items-baseline">
-                    <span className="text-4xl font-light text-[#C5A880] font-sans">{y.year}</span>
-                    <span className={`text-[0.55rem] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full font-semibold ${
-                      isDarkMode ? 'text-white bg-white/10' : 'text-zinc-700 bg-[#E8E6DC]'
-                    }`}>
-                      {y.tag}
-                    </span>
+                  <div className="space-y-4">
+                    {/* Header with year, tag, and subtle location */}
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <span className="text-4xl sm:text-5xl font-light text-[#C5A880] font-serif tracking-tight block">
+                          {y.year}
+                        </span>
+                        <span className="text-[0.62rem] font-mono tracking-wider uppercase text-amber-500/90 font-medium block mt-0.5">
+                          {y.location}
+                        </span>
+                      </div>
+                      <span className={`text-[0.55rem] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full font-semibold border ${
+                        isDarkMode 
+                          ? 'text-amber-200 bg-amber-500/10 border-amber-500/25' 
+                          : 'text-zinc-700 bg-[#E8E6DC] border-zinc-300'
+                      }`}>
+                        {y.tag}
+                      </span>
+                    </div>
+
+                    <div className="w-8 h-[1px] bg-amber-500/30 group-hover:w-16 transition-all duration-500" />
+
+                    <div className="space-y-2">
+                      <h4 className={`text-xs font-semibold uppercase font-mono tracking-wider ${
+                        isDarkMode ? 'text-zinc-100' : 'text-zinc-900'
+                      }`}>
+                        {y.title}
+                      </h4>
+                      <p className={`text-[0.74rem] sm:text-[0.76rem] font-sans font-normal leading-relaxed ${
+                        isDarkMode ? 'text-zinc-300' : 'text-zinc-600'
+                      }`}>
+                        {y.desc}
+                      </p>
+                    </div>
                   </div>
-                  <div className="space-y-1">
-                    <h4 className={`text-xs font-semibold uppercase font-mono tracking-wider ${
-                      isDarkMode ? 'text-zinc-100' : 'text-zinc-900'
-                    }`}>
-                      {y.title}
-                    </h4>
-                    <p className={`text-[0.68rem] font-medium leading-relaxed ${
-                      isDarkMode ? 'text-zinc-300' : 'text-zinc-600'
-                    }`}>
-                      {y.desc}
-                    </p>
+
+                  {/* Subtle lower accent mark */}
+                  <div className="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-[0.6rem] font-mono text-zinc-500">
+                    <span>CHAPTER 0{index + 1}</span>
+                    <span className="text-amber-500/80">&bull;</span>
                   </div>
                 </div>
               </StaggerItem>
             ))}
           </StaggerContainer>
+
+          {/* Bottom editorial quote footer inside the milestone section */}
+          <div className="mt-12 pt-8 border-t border-white/10 text-center relative z-10 max-w-xl mx-auto">
+            <p className="text-xs sm:text-sm font-serif italic text-[#C5A880] leading-relaxed">
+              "I don’t want your wedding photographs to simply show how your day looked. I want them to remind you of how it felt."
+            </p>
+            <div className="mt-3 flex items-center justify-center gap-2 text-[0.62rem] font-mono tracking-widest text-zinc-400 uppercase">
+              <span>Natural</span> &bull; <span>Emotional</span> &bull; <span>Timeless</span> &bull; <span>Editorial</span>
+            </div>
+          </div>
         </div>
 
         {/* Global Travel Map section or prompt */}

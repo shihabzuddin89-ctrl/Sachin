@@ -63,7 +63,7 @@ export default function FilmsSection({ config, films }: FilmsSectionProps) {
                   <img
                     src={film.thumbnail}
                     alt={film.title}
-                    className="w-full h-full object-cover object-center scale-[1.01] group-hover:scale-105 transition-transform duration-700 select-none grayscale group-hover:grayscale-0 opacity-60 group-hover:opacity-75"
+                    className="w-full h-full object-cover object-center scale-[1.01] group-hover:scale-105 transition-transform duration-700 select-none opacity-80 group-hover:opacity-100"
                     referrerPolicy="no-referrer"
                   />
                   {/* Dark shading ambient overlay */}
