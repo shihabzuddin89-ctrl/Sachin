@@ -1,13 +1,35 @@
+import { useRef } from 'react';
 import { ThemeConfig } from '../types';
 import LogoIcon from './LogoIcon';
 
 interface FooterProps {
   config: ThemeConfig;
   onNavigate: (pageId: string) => void;
+  onOpenAdmin?: () => void;
 }
 
-export default function Footer({ config, onNavigate }: FooterProps) {
+export default function Footer({ config, onNavigate, onOpenAdmin }: FooterProps) {
   const isDarkMode = config.themeMode === 'dark';
+  const clickCountRef = useRef(0);
+  const clickTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  const handleCopyrightClick = () => {
+    clickCountRef.current += 1;
+    if (clickTimerRef.current) {
+      clearTimeout(clickTimerRef.current);
+    }
+
+    if (clickCountRef.current >= 3) {
+      clickCountRef.current = 0;
+      if (onOpenAdmin) {
+        onOpenAdmin();
+      }
+    } else {
+      clickTimerRef.current = setTimeout(() => {
+        clickCountRef.current = 0;
+      }, 1200);
+    }
+  };
 
   const findYourWayLinks = [
     { label: 'HOME', id: 'home' },
@@ -19,11 +41,16 @@ export default function Footer({ config, onNavigate }: FooterProps) {
   ];
 
   const elsewhereLinks = [
-    { label: 'INSTAGRAM', url: 'https://instagram.com/souravguptafilm' },
-    { label: 'FACEBOOK', url: 'https://facebook.com/souravguptafilm' },
-    { label: 'PINTEREST', url: 'https://pinterest.com/souravguptafilm' },
-    { label: 'TIKTOK', url: 'https://tiktok.com/@souravguptafilm' },
-    { label: 'YOUTUBE', url: 'https://youtube.com/souravguptafilm' },
+    { 
+      label: 'INSTAGRAM', 
+      url: (config.instagramUrl && !config.instagramUrl.includes('souravguptafilm'))
+        ? config.instagramUrl
+        : 'https://www.instagram.com/theknotcollective.uk/' 
+    },
+    { label: 'FACEBOOK', url: 'https://facebook.com/theknotcollective' },
+    { label: 'PINTEREST', url: 'https://pinterest.com/theknotcollective' },
+    { label: 'TIKTOK', url: 'https://tiktok.com/@theknotcollective' },
+    { label: 'YOUTUBE', url: 'https://youtube.com/@theknotcollective' },
   ];
 
   return (
@@ -42,7 +69,7 @@ export default function Footer({ config, onNavigate }: FooterProps) {
                 <LogoIcon className="w-8 h-10 sm:w-9 sm:h-11" color="#000000" strokeWidth={14} />
                 <div className="flex flex-col">
                   <span className="block text-sm sm:text-base font-bold tracking-[0.3em] text-white uppercase font-sans">
-                    SOURAV GUPTA
+                    {config.studioName.toUpperCase()}
                   </span>
                   <span className="block text-[0.55rem] font-mono tracking-[0.45em] text-[#C5A880] uppercase mt-0.5 font-semibold">
                     PHOTO + FILM
@@ -116,8 +143,12 @@ export default function Footer({ config, onNavigate }: FooterProps) {
 
         {/* Divider and Legalese Footer Credits */}
         <div className="border-t border-zinc-200/50 dark:border-zinc-900 pt-8 mt-4 text-center space-y-4">
-          <p className="text-[0.55rem] sm:text-[0.62rem] font-mono tracking-[0.35em] text-zinc-400 dark:text-zinc-500 uppercase">
-            &copy; 2026 SOURAV GUPTA PHOTO + FILM &bull; ALL RIGHTS RESERVED
+          <p 
+            onClick={handleCopyrightClick}
+            className="text-[0.55rem] sm:text-[0.62rem] font-mono tracking-[0.35em] text-zinc-400 dark:text-zinc-500 uppercase select-none cursor-default"
+            title="&copy; The Knot Collective"
+          >
+            &copy; 2026 {config.studioName.toUpperCase()} PHOTO + FILM &bull; ALL RIGHTS RESERVED
           </p>
           
           <div className="flex items-center justify-center gap-4 text-[0.55rem] sm:text-[0.62rem] font-mono tracking-widest uppercase">

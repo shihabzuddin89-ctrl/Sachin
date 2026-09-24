@@ -6,9 +6,15 @@ import {
   DEFAULT_PHOTOS, 
   DEFAULT_FILMS, 
   DEFAULT_REVIEWS, 
-  DEFAULT_TIPS 
+  DEFAULT_TIPS,
+  DEFAULT_ALBUM_FOLDERS
 } from './data';
-import { ThemeConfig, PhotoItem, FilmItem, ReviewItem, TipItem } from './types';
+import { ThemeConfig, PhotoItem, FilmItem, ReviewItem, TipItem, AlbumFolder } from './types';
+import { 
+  loadStoredConfig, 
+  loadStoredFolders, 
+  loadStoredPhotos
+} from './utils/storage';
 
 // Importing Core Components
 import Header from './components/Header';
@@ -21,9 +27,11 @@ import TipsSection from './components/TipsSection';
 import Testimonials from './components/Testimonials';
 import ContactSection from './components/ContactSection';
 import FilmGlance from './components/FilmGlance';
+import CinematicVideoTrack from './components/CinematicVideoTrack';
 import DoublePhotoSplit from './components/DoublePhotoSplit';
 import Footer from './components/Footer';
 import SectionDivider from './components/SectionDivider';
+import ProcessSection from './components/ProcessSection';
 // Importing Brand New Individual Page Components
 import AboutPage from './components/AboutPage';
 import PortfolioPage from './components/PortfolioPage';
@@ -32,14 +40,114 @@ import ServicesPage from './components/ServicesPage';
 import JournalPage from './components/JournalPage';
 import FaqPage from './components/FaqPage';
 import ContactPage from './components/ContactPage';
+import AdminPanel from './components/AdminPanel';
+import AdminSecurityGate from './components/AdminSecurityGate';
+import { 
+  initSecurity, 
+  isSessionAuthenticated, 
+  setSessionAuthenticated, 
+  getStealthMode, 
+  setStealthMode 
+} from './utils/security';
 
 export default function App() {
   // Config states & assets linked to visual editor CMS
   const [config, setConfig] = useState<ThemeConfig>(DEFAULT_THEME_CONFIG);
+  const [folders, setFolders] = useState<AlbumFolder[]>(DEFAULT_ALBUM_FOLDERS);
   const [photos, setPhotos] = useState<PhotoItem[]>(DEFAULT_PHOTOS);
   const [films, setFilms] = useState<FilmItem[]>(DEFAULT_FILMS);
   const [reviews, setReviews] = useState<ReviewItem[]>(DEFAULT_REVIEWS);
   const [tips, setTips] = useState<TipItem[]>(DEFAULT_TIPS);
+  
+  // Admin & Security States
+  const [isAdminPanelOpen, setIsAdminPanelOpen] = useState(false);
+  const [isSecurityGateOpen, setIsSecurityGateOpen] = useState(false);
+  const [stealthMode, setStealthModeState] = useState<boolean>(false);
+
+  // Initialize security and stealth mode
+  useEffect(() => {
+    initSecurity();
+    setStealthModeState(getStealthMode());
+  }, []);
+
+  const handleToggleStealthMode = (enabled: boolean) => {
+    setStealthMode(enabled);
+    setStealthModeState(enabled);
+  };
+
+  const handleOpenAdminTrigger = () => {
+    if (isSessionAuthenticated()) {
+      setIsAdminPanelOpen(true);
+    } else {
+      setIsSecurityGateOpen(true);
+    }
+  };
+
+  const handleSecuritySuccess = () => {
+    setSessionAuthenticated(true);
+    setIsSecurityGateOpen(false);
+    setIsAdminPanelOpen(true);
+  };
+
+  const handleSignOut = () => {
+    setSessionAuthenticated(false);
+    setIsAdminPanelOpen(false);
+    setIsSecurityGateOpen(false);
+  };
+
+  // Keyboard shortcut listener (Cmd+Shift+A / Ctrl+Shift+A) & #admin hash
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.shiftKey && (e.key === 'a' || e.key === 'A')) {
+        e.preventDefault();
+        handleOpenAdminTrigger();
+      }
+    };
+
+    const handleHash = () => {
+      if (window.location.hash === '#admin' || window.location.hash === '#admin-portal') {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        handleOpenAdminTrigger();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('hashchange', handleHash);
+    handleHash();
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('hashchange', handleHash);
+    };
+  }, []);
+
+  // Load custom data saved in IndexedDB / localStorage on startup
+  useEffect(() => {
+    async function initStoredData() {
+      try {
+        const storedConfig = await loadStoredConfig();
+        if (storedConfig) {
+          if (!storedConfig.instagramUrl || storedConfig.instagramUrl.includes('souravguptafilm')) {
+            storedConfig.instagramUrl = 'https://www.instagram.com/theknotcollective.uk/';
+          }
+          setConfig(storedConfig);
+        }
+
+        const storedFolders = await loadStoredFolders();
+        if (storedFolders !== null) {
+          setFolders(storedFolders);
+        }
+
+        const storedPhotos = await loadStoredPhotos();
+        if (storedPhotos !== null) {
+          setPhotos(storedPhotos);
+        }
+      } catch (err) {
+        console.warn('Could not read from local database:', err);
+      }
+    }
+    initStoredData();
+  }, []);
 
   // Active page routing state helper
   const getPageFromHash = () => {
@@ -107,11 +215,20 @@ export default function App() {
     };
 
     window.addEventListener('hashchange', handleHashChange);
-    // Sync initial state if loaded with a hash
-    const initial = getPageFromHash();
-    if (initial.page !== 'home' || initial.folderId) {
-      setCurrentPage(initial.page);
-      setActiveFolderId(initial.folderId);
+
+    // Ensure site starts from home page on initial load/reload
+    if (window.location.hash.includes('contact') || window.location.hash === '' || window.location.hash === '#') {
+      if (window.location.hash) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      setCurrentPage('home');
+      setActiveFolderId(null);
+    } else {
+      const initial = getPageFromHash();
+      if (initial.page !== 'home' || initial.folderId) {
+        setCurrentPage(initial.page);
+        setActiveFolderId(initial.folderId);
+      }
     }
 
     return () => {
@@ -170,14 +287,12 @@ export default function App() {
 
   // Handle resetting Visual Studio configs
   const handleResetToDefault = () => {
-    if (window.confirm('Restore default Sourav Sachin photography firm preset details?')) {
-      setConfig(DEFAULT_THEME_CONFIG);
-      setPhotos(DEFAULT_PHOTOS);
-      setFilms(DEFAULT_FILMS);
-      setReviews(DEFAULT_REVIEWS);
-      setTips(DEFAULT_TIPS);
-      handleNavigate('home');
-    }
+    setConfig(DEFAULT_THEME_CONFIG);
+    setPhotos(DEFAULT_PHOTOS);
+    setFilms(DEFAULT_FILMS);
+    setReviews(DEFAULT_REVIEWS);
+    setTips(DEFAULT_TIPS);
+    handleNavigate('home');
   };
 
   const handleToggleTheme = () => {
@@ -200,6 +315,8 @@ export default function App() {
         currentPage={currentPage}
         onNavigate={handleNavigate}
         onThemeToggle={handleToggleTheme}
+        onOpenAdmin={handleOpenAdminTrigger}
+        adminVisible={!stealthMode}
       />
 
       {/* Main Pages Router with luxury slide-and-fade animations */}
@@ -235,17 +352,38 @@ export default function App() {
                   onNavigate={handleNavigate}
                 />
               </div>
+
+              {/* Curated Portfolio Folders Glance (Swapped into former video track position) */}
+              {config.showFilms && (
+                <div className="relative z-20">
+                  <FilmGlance 
+                    config={config} 
+                    folders={folders}
+                    onNavigate={handleNavigate} 
+                    onSelectFolder={handleSelectFolder}
+                  />
+                </div>
+              )}
               
               {/* Clean transition into Curated Portfolio Gallery */}
               <div className={`relative z-30 ${mainBgClass} space-y-0 mt-0`}>
-                {/* Premium Space Separator Chapter 1 */}
-                <SectionDivider 
-                  category="CURATED PORTFOLIO"
-                  title="RESONANCE OF LOVE"
-                  subtitle="Honest stories told through cinematic frames"
-                  config={config}
+                {/* Interactive Working Process Section */}
+                <ProcessSection 
+                  config={config} 
+                  onNavigate={handleNavigate}
                 />
+
+                {/* Cinematic Video Showcase Track */}
+                <CinematicVideoTrack config={config} />
                 
+                {/* 4. Optional Testimonial Carousel block */}
+                {config.showReviews && (
+                  <Testimonials 
+                    config={config} 
+                    reviews={reviews} 
+                  />
+                )}
+
                 {/* 3. Filterable Signature Gallery block (Curated for Home) */}
                 <GallerySection 
                   config={config} 
@@ -255,42 +393,10 @@ export default function App() {
                   onNavigate={handleNavigate}
                 />
 
-                {/* Curated Portfolio Folders Glance */}
-                {config.showFilms && (
-                  <>
-                    <SectionDivider 
-                      category="CURATED PORTFOLIO"
-                      title="FEATURED WEDDINGS"
-                      subtitle="Three signature editorial celebrations captured with timeless romance"
-                      config={config}
-                    />
-                    <FilmGlance 
-                      config={config} 
-                      onNavigate={handleNavigate} 
-                      onSelectFolder={handleSelectFolder}
-                    />
-                  </>
-                )}
-
-                {/* 4. Optional Testimonial Carousel block */}
-                {config.showReviews && (
-                  <>
-                    <SectionDivider 
-                      category="THE CREATOR & WORDS"
-                      title="BEHIND THE LENS"
-                      subtitle="Sourav Sachin — crafting fine-art memories for rare souls"
-                      config={config}
-                    />
-                    <Testimonials 
-                      config={config} 
-                      reviews={reviews} 
-                    />
-                  </>
-                )}
-
                 {/* 5. Minimalist Booking Form landing teaser block */}
                 <ContactSection 
                   config={config} 
+                  onNavigate={handleNavigate}
                 />
               </div>
             </div>
@@ -308,11 +414,13 @@ export default function App() {
             <PortfolioPage 
               config={config} 
               photos={photos} 
+              folders={folders}
               onSelectPhoto={handleOpenLightbox}
               initialFolderId={activeFolderId}
               onFolderChange={(folderId) => {
                 setActiveFolderId(folderId);
               }}
+              onNavigate={handleNavigate}
             />
           )}
 
@@ -349,6 +457,9 @@ export default function App() {
           {currentPage === 'contact' && (
             <ContactPage 
               config={config} 
+              onNavigate={handleNavigate}
+              folders={folders}
+              photos={photos}
             />
           )}
         </motion.main>
@@ -357,6 +468,7 @@ export default function App() {
       <Footer 
         config={config} 
         onNavigate={handleNavigate} 
+        onOpenAdmin={handleOpenAdminTrigger}
       />
 
       {/* 10. Lightbox Lighthouse Modal overlay */}
@@ -366,6 +478,28 @@ export default function App() {
         onClose={handleCloseLightbox}
         onPrev={handlePrevLightbox}
         onNext={handleNextLightbox}
+      />
+
+      {/* 11. Security Authentication Gate Screen */}
+      <AdminSecurityGate
+        isOpen={isSecurityGateOpen}
+        onSuccess={handleSecuritySuccess}
+        onClose={() => setIsSecurityGateOpen(false)}
+      />
+
+      {/* 12. Studio Admin Management Panel */}
+      <AdminPanel
+        isOpen={isAdminPanelOpen}
+        onClose={() => setIsAdminPanelOpen(false)}
+        config={config}
+        folders={folders}
+        photos={photos}
+        onUpdateConfig={setConfig}
+        onUpdateFolders={setFolders}
+        onUpdatePhotos={setPhotos}
+        onSignOut={handleSignOut}
+        stealthMode={stealthMode}
+        onToggleStealthMode={handleToggleStealthMode}
       />
     </div>
   );

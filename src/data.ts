@@ -2920,7 +2920,8 @@ export const DEFAULT_TIPS: TipItem[] = [
 ];
 
 export const DEFAULT_THEME_CONFIG: ThemeConfig = {
-  studioName: 'Sourav Gupta',
+  studioName: 'The Knot Collective',
+  artistName: 'Sourav das Gupta',
   tagline1: 'where EDITORIAL meets EMOTION',
   tagline2: 'Natural • Emotional • Timeless • Editorial',
   location: 'WEDDING & DESTINATION PHOTOGRAPHY',
@@ -2934,7 +2935,8 @@ export const DEFAULT_THEME_CONFIG: ThemeConfig = {
   showTips: true,
   showFilms: true,
   showReviews: true,
-  showCustomizerByDefault: true
+  showCustomizerByDefault: true,
+  instagramUrl: 'https://www.instagram.com/theknotcollective.uk/'
 };
 
 export const COLOR_PALETTES = {

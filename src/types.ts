@@ -53,6 +53,7 @@ export interface TipItem {
 
 export interface ThemeConfig {
   studioName: string;
+  artistName?: string;
   tagline1: string; // "where EDITORIAL meets EMOTION"
   tagline2: string; // "Photography effortlessly refined + timeless"
   location: string; // "TORONTO, ONTARIO"
@@ -67,4 +68,5 @@ export interface ThemeConfig {
   showFilms: boolean;
   showReviews: boolean;
   showCustomizerByDefault: boolean;
+  instagramUrl?: string;
 }

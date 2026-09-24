@@ -1,8 +1,75 @@
 import { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'motion/react';
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'motion/react';
 import { Sparkles } from 'lucide-react';
 import { ThemeConfig, PhotoItem } from '../types';
 import LogoIcon from './LogoIcon';
+
+// Curated high-fidelity portrait photographs from the portfolio for the left split
+export const LEFT_HERO_IMAGES: string[] = [
+  '/images/candice-jordan/SS203729.jpg',
+  '/images/candice-jordan/FNF-1.jpg',
+  '/images/candice-jordan/FNF-11.jpg',
+  '/images/candice-jordan/SS202549.jpg',
+  '/images/angelica-alexis/0005.jpg',
+  '/images/angelica-alexis/0038.jpg',
+  '/images/anisha-vidhush/SDG07085.jpg',
+  '/images/anisha-vidhush/SDG07238.jpg',
+  '/images/anisha-vidhush/SDG07642.jpg',
+  '/images/hazel-morgan/FNF_4.jpg',
+  '/images/hazel-morgan/FNF_24.jpg',
+  '/images/hazel-morgan/FNF_49.jpg',
+  '/images/hazel-morgan/FNF_96.jpg',
+  '/images/laura-andre/FNF_11.JPG',
+  '/images/laura-andre/FNF_28.JPG',
+  '/images/laura-andre/FNF_108.JPG',
+  '/images/chandi-john/SDG00704.jpg',
+  '/images/chandi-john/SDG00806.jpg',
+  '/images/chandi-john/SDG01400.jpg',
+  '/images/quinn-olivia/ss-1.jpg',
+  '/images/quinn-olivia/ss-37.jpg',
+  '/images/quinn-olivia/ss-82.jpg',
+  '/images/jessica-jamahl/3-3.jpg',
+  '/images/jessica-jamahl/15-2.jpg',
+  '/images/naomi-kevin/002.jpg',
+  '/images/naomi-kevin/017.jpg',
+  '/images/ria-renell/009.jpg',
+  '/images/ashton-roman/3-2.jpg',
+  '/images/ashton-roman/14.jpg',
+];
+
+// Curated high-fidelity portrait photographs from the portfolio for the right split
+export const RIGHT_HERO_IMAGES: string[] = [
+  '/images/candice-jordan/SS203781.jpg',
+  '/images/candice-jordan/FNF-8.jpg',
+  '/images/candice-jordan/FNF-22.jpg',
+  '/images/candice-jordan/SS203185.jpg',
+  '/images/angelica-alexis/0007.jpg',
+  '/images/anisha-vidhush/SDG07074.jpg',
+  '/images/anisha-vidhush/SDG07127.jpg',
+  '/images/anisha-vidhush/SDG07786.jpg',
+  '/images/anisha-vidhush/SDG07840.jpg',
+  '/images/hazel-morgan/FNF_14.jpg',
+  '/images/hazel-morgan/FNF_102.jpg',
+  '/images/hazel-morgan/FNF_110.jpg',
+  '/images/laura-andre/FNF_21.JPG',
+  '/images/laura-andre/FNF_101.JPG',
+  '/images/laura-andre/FNF_145.JPG',
+  '/images/laura-andre/FNF_187.JPG',
+  '/images/chandi-john/SDG00794.jpg',
+  '/images/chandi-john/SDG01113.jpg',
+  '/images/chandi-john/SDG00811.jpg',
+  '/images/quinn-olivia/ss-2.jpg',
+  '/images/quinn-olivia/ss-60.jpg',
+  '/images/quinn-olivia/ss-105.jpg',
+  '/images/jessica-jamahl/7-2.jpg',
+  '/images/jessica-jamahl/66.jpg',
+  '/images/naomi-kevin/015.jpg',
+  '/images/naomi-kevin/020.jpg',
+  '/images/ria-renell/013.jpg',
+  '/images/ria-renell/032.jpg',
+  '/images/ashton-roman/8.jpg',
+  '/images/ashton-roman/21.jpg',
+];
 
 interface DoublePhotoSplitProps {
   config: ThemeConfig;
@@ -12,53 +79,30 @@ interface DoublePhotoSplitProps {
 
 export default function DoublePhotoSplit({ config, photos, onPhotoClick }: DoublePhotoSplitProps) {
   const isDarkMode = config.themeMode === 'dark';
-  
-  // Exact photo pairing from reference: Candice & Jordan's atmospheric night portraits
-  const defaultLeftUrl = '/images/candice-jordan/SS203729.jpg';
-  const defaultRightUrl = '/images/candice-jordan/SS203781.jpg';
+  const [leftIndex, setLeftIndex] = useState<number>(0);
+  const [rightIndex, setRightIndex] = useState<number>(0);
+  const [isPaused, setIsPaused] = useState<boolean>(false);
 
-  const suitableLeft = photos.find(p => p.url.includes('SS203729.jpg'))
-    || photos.find(p => p.url.includes('SS203731.jpg'))
-    || {
-      id: 'cj-rain',
-      url: defaultLeftUrl,
-      title: 'Candice & Jordan // Midnight Light Vows',
-      category: 'editorial' as const,
-      location: 'Toronto, ON',
-      year: '2025',
-      cameraSpec: 'Leica SL2 // 50mm Summilux'
-    };
-
-  const suitableRight = photos.find(p => p.url.includes('SS203781.jpg'))
-    || photos.find(p => p.url.includes('SS203872.jpg'))
-    || {
-      id: 'cj-dance',
-      url: defaultRightUrl,
-      title: 'Candice & Jordan // First Dance Ballroom Movement',
-      category: 'film' as const,
-      location: 'Toronto, ON',
-      year: '2025',
-      cameraSpec: 'Pentax 67 // 105mm f/2.4 // Kodak Tri-X 400'
-    };
-
-  const [leftImgSrc, setLeftImgSrc] = useState<string>(suitableLeft.url || defaultLeftUrl);
-
+  // Preload curated portfolio photographs for instantaneous transitions
   useEffect(() => {
-    // Check if uploaded asset exists in images directory or root
-    const testImg = new Image();
-    testImg.src = defaultLeftUrl;
-    testImg.onload = () => setLeftImgSrc(defaultLeftUrl);
-    testImg.onerror = () => {
-      setLeftImgSrc(suitableLeft.url || defaultLeftUrl);
-    };
-  }, [suitableLeft.url]);
+    [...LEFT_HERO_IMAGES, ...RIGHT_HERO_IMAGES].forEach((url) => {
+      const img = new Image();
+      img.src = url;
+    });
+  }, []);
 
-  const photoLeft = {
-    ...suitableLeft,
-    url: leftImgSrc,
-    title: suitableLeft.title || 'Candice & Jordan // Midnight Light Vows',
-  };
-  const photoRight = suitableRight;
+  // Shuffle every 5 seconds from multiple images on both sides
+  useEffect(() => {
+    if (isPaused) return;
+    const interval = setInterval(() => {
+      setLeftIndex((prev) => (prev + 1) % LEFT_HERO_IMAGES.length);
+      setRightIndex((prev) => (prev + 1) % RIGHT_HERO_IMAGES.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, [isPaused]);
+
+  const leftPhotoUrl = LEFT_HERO_IMAGES[leftIndex] || LEFT_HERO_IMAGES[0];
+  const rightPhotoUrl = RIGHT_HERO_IMAGES[rightIndex] || RIGHT_HERO_IMAGES[0];
 
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -92,32 +136,51 @@ export default function DoublePhotoSplit({ config, photos, onPhotoClick }: Doubl
       {/* =========================================================================
           MOBILE VIEW (< md): Proportional split banner matching the reference screenshot
           ========================================================================= */}
-      <div className="block md:hidden w-full pt-[52px] bg-[#FAF9F6] dark:bg-[#060709] transition-colors duration-500">
+      <div 
+        className="block md:hidden w-full pt-[52px] bg-[#FAF9F6] dark:bg-[#060709] transition-colors duration-500"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onTouchStart={() => setIsPaused(true)}
+        onTouchEnd={() => setIsPaused(false)}
+      >
         {/* Compact Proportional Side-by-Side Split Banner */}
         <div className="relative w-full aspect-[4/3] max-h-[380px] min-h-[260px] overflow-hidden bg-black select-none">
           <div className="grid grid-cols-2 gap-0 w-full h-full relative">
             
-            {/* Left Photo: Sparklers Night Close-up */}
+            {/* Left Photo */}
             <div className="relative w-full h-full overflow-hidden bg-black select-none pointer-events-none">
               <div className="absolute inset-0 bg-black/20 z-10" />
-              <img
-                src={photoLeft.url}
-                alt={photoLeft.title}
-                onError={() => setLeftImgSrc(defaultLeftUrl)}
-                className="w-full h-full object-cover object-[center_54%]"
-                referrerPolicy="no-referrer"
-              />
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={leftPhotoUrl}
+                  initial={{ opacity: 0, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+                  src={leftPhotoUrl}
+                  alt="Photography Portfolio"
+                  className="w-full h-full object-cover object-[center_54%]"
+                  referrerPolicy="no-referrer"
+                />
+              </AnimatePresence>
             </div>
 
-            {/* Right Photo: Ballroom First Dance */}
+            {/* Right Photo */}
             <div className="relative w-full h-full overflow-hidden bg-black border-l border-zinc-900/40 select-none pointer-events-none">
               <div className="absolute inset-0 bg-black/20 z-10" />
-              <img
-                src={photoRight.url}
-                alt={photoRight.title}
-                className="w-full h-full object-cover object-[center_46%]"
-                referrerPolicy="no-referrer"
-              />
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={rightPhotoUrl}
+                  initial={{ opacity: 0, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+                  src={rightPhotoUrl}
+                  alt="Cinematography Portfolio"
+                  className="w-full h-full object-cover object-[center_46%]"
+                  referrerPolicy="no-referrer"
+                />
+              </AnimatePresence>
             </div>
 
             {/* Floating Center Brand Lockup */}
@@ -131,7 +194,7 @@ export default function DoublePhotoSplit({ config, photos, onPhotoClick }: Doubl
                   />
                 </div>
                 <h1 className="text-sm sm:text-base font-light uppercase text-white tracking-[0.22em] leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] whitespace-nowrap">
-                  Sourav Gupta
+                  {config.studioName}
                 </h1>
                 <div className="mt-1 text-[0.44rem] tracking-[0.38em] font-medium text-white/90 uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] whitespace-nowrap leading-none">
                   photo + Film
@@ -173,7 +236,12 @@ export default function DoublePhotoSplit({ config, photos, onPhotoClick }: Doubl
       {/* =========================================================================
           DESKTOP VIEW (>= md): Full cinematic sticky parallax split with header clearance
           ========================================================================= */}
-      <div ref={containerRef} className="hidden md:block relative w-full h-[200vh]">
+      <div 
+        ref={containerRef} 
+        className="hidden md:block relative w-full h-[200vh]"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
         <div className="sticky top-0 h-screen min-h-[100dvh] w-full z-10 pt-[68px]">
           <motion.section 
             id="photo-film-split-hero"
@@ -183,7 +251,7 @@ export default function DoublePhotoSplit({ config, photos, onPhotoClick }: Doubl
             {/* Classic Side-by-Side 2-Column Split: Zero gap, edge-to-edge */}
             <div className="grid grid-cols-2 gap-0 w-full h-full relative overflow-hidden shadow-sm">
               
-              {/* Left Side: Close-up Night Sparkler Portrait */}
+              {/* Left Side Photo Container */}
               <motion.div
                 initial={{ clipPath: 'inset(0 100% 0 0)' }}
                 animate={{ clipPath: 'inset(0 0% 0 0)' }}
@@ -193,21 +261,28 @@ export default function DoublePhotoSplit({ config, photos, onPhotoClick }: Doubl
                 {/* Subtle Contrast Vignette Overlay */}
                 <div className="absolute inset-0 bg-black/20 z-10 pointer-events-none" />
                 
-                {/* Left Photo: High contrast Black & White, framed for desktop */}
-                <motion.img
+                {/* Left Photo with Smooth 5s Crossfade */}
+                <motion.div
                   style={{ y: smoothYLeft }}
-                  initial={{ scale: 1.08 }}
-                  animate={{ scale: 1 }}
-                  transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1] }}
-                  src={photoLeft.url}
-                  alt={photoLeft.title}
-                  onError={() => setLeftImgSrc(defaultLeftUrl)}
-                  className="absolute inset-0 w-full h-full object-cover object-[center_52%] scale-[1.02] md:-inset-y-16 md:h-[calc(100%+8rem)] md:scale-[1.01] transition-all duration-[1800ms] ease-out z-10"
-                  referrerPolicy="no-referrer"
-                />
+                  className="absolute inset-0 w-full h-full md:-inset-y-16 md:h-[calc(100%+8rem)]"
+                >
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={leftPhotoUrl}
+                      initial={{ opacity: 0, scale: 1.05 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+                      src={leftPhotoUrl}
+                      alt="Editorial Wedding Photography"
+                      className="w-full h-full object-cover object-[center_52%] scale-[1.02] md:scale-[1.01]"
+                      referrerPolicy="no-referrer"
+                    />
+                  </AnimatePresence>
+                </motion.div>
               </motion.div>
 
-              {/* Right Side: Dancing Reception Photo */}
+              {/* Right Side Photo Container */}
               <motion.div
                 initial={{ clipPath: 'inset(0 0 0 100%)' }}
                 animate={{ clipPath: 'inset(0 0 0 0%)' }}
@@ -217,17 +292,25 @@ export default function DoublePhotoSplit({ config, photos, onPhotoClick }: Doubl
                 {/* Subtle Contrast Vignette Overlay */}
                 <div className="absolute inset-0 bg-black/20 z-10 pointer-events-none" />
 
-                {/* Right Photo: Full natural color, framed for desktop */}
-                <motion.img
+                {/* Right Photo with Smooth 5s Crossfade */}
+                <motion.div
                   style={{ y: smoothYRight }}
-                  initial={{ scale: 1.08 }}
-                  animate={{ scale: 1 }}
-                  transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1] }}
-                  src={photoRight.url}
-                  alt={photoRight.title}
-                  className="absolute inset-0 w-full h-full object-cover object-[center_46%] scale-[1.02] md:-inset-y-16 md:h-[calc(100%+8rem)] md:scale-[1.01] transition-all duration-[1800ms] ease-out z-10"
-                  referrerPolicy="no-referrer"
-                />
+                  className="absolute inset-0 w-full h-full md:-inset-y-16 md:h-[calc(100%+8rem)]"
+                >
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={rightPhotoUrl}
+                      initial={{ opacity: 0, scale: 1.05 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+                      src={rightPhotoUrl}
+                      alt="Cinematic Wedding Film"
+                      className="w-full h-full object-cover object-[center_46%] scale-[1.02] md:scale-[1.01]"
+                      referrerPolicy="no-referrer"
+                    />
+                  </AnimatePresence>
+                </motion.div>
               </motion.div>
 
               {/* The Overlaid Middle Typography: Floating Logo lockup bridging the seam */}
@@ -251,15 +334,10 @@ export default function DoublePhotoSplit({ config, photos, onPhotoClick }: Doubl
                       />
                     </div>
                     
-                    {/* Sourav Gupta */}
+                    {/* The Knot Collective */}
                     <h1 className="text-2xl sm:text-3xl md:text-4xl font-light uppercase text-white tracking-[0.22em] sm:tracking-[0.26em] leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] whitespace-nowrap">
-                      Sourav Gupta
+                      {config.studioName}
                     </h1>
-                    
-                    {/* photo + Film */}
-                    <div className="mt-1.5 sm:mt-2 text-[0.6rem] sm:text-[0.68rem] md:text-[0.74rem] tracking-[0.38em] sm:tracking-[0.44em] font-medium text-white/90 uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] whitespace-nowrap leading-none">
-                      photo + Film
-                    </div>
                   </motion.div>
                 </motion.div>
               </div>

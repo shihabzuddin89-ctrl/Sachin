@@ -1,445 +1,484 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ThemeConfig } from '../types';
-import { Calendar as CalendarIcon, Clock, MapPin, Send, CheckCircle2, Award, Heart, MessageSquare } from 'lucide-react';
+import { ThemeConfig, AlbumFolder, PhotoItem } from '../types';
+import { Calendar as CalendarIcon, CheckCircle2, ArrowRight, ChevronDown } from 'lucide-react';
+import { DEFAULT_ALBUM_FOLDERS } from '../data';
 
 interface ContactPageProps {
   config: ThemeConfig;
+  onNavigate?: (page: string) => void;
+  folders?: AlbumFolder[];
+  photos?: PhotoItem[];
 }
 
-export default function ContactPage({ config }: ContactPageProps) {
+export default function ContactPage({ config, onNavigate, folders }: ContactPageProps) {
   const isDarkMode = config.themeMode === 'dark';
 
-  const formBgClass = isDarkMode 
-    ? 'bg-[#0E0F12] border-white/10 text-white shadow-[0_20px_50px_rgba(0,0,0,0.5)]' 
-    : 'bg-[#F5F4F0] border-[#D2CFBE]/60 text-zinc-900 shadow-[0_20px_50px_rgba(0,0,0,0.08)]';
-    
-  const inputClass = `w-full text-xs font-sans tracking-wide p-3.5 border rounded-xl focus:outline-hidden focus:border-[#C5A880] focus:ring-1 focus:ring-[#C5A880]/50 transition-all duration-300 ${
-    isDarkMode 
-      ? 'border-white/10 bg-[#141519] text-white placeholder-zinc-500' 
-      : 'border-[#D2CFBE] bg-[#FFFFFF] text-zinc-900 placeholder-zinc-400'
-  }`;
+  // Portfolio image selection: take the first featured album cover image
+  const portfolioImage = folders?.[0]?.coverImage || DEFAULT_ALBUM_FOLDERS[0]?.coverImage || '/images/angelica-alexis/0002.jpg';
+  const portfolioTitle = folders?.[0]?.name || DEFAULT_ALBUM_FOLDERS[0]?.name || 'Angelica and Alexis';
+  const portfolioSubtitle = folders?.[0]?.subtitle || DEFAULT_ALBUM_FOLDERS[0]?.subtitle || 'Casa Loma & The Glass Solarium';
 
-  const selectClass = `w-full text-xs font-sans p-4 border rounded-xl focus:outline-hidden focus:border-[#C5A880] transition-all duration-300 cursor-pointer ${
-    isDarkMode 
-      ? 'border-white/10 bg-[#141519] text-white' 
-      : 'border-[#D2CFBE] bg-[#FFFFFF] text-zinc-900'
-  }`;
-
-  const textTitleClass = isDarkMode ? 'text-white' : 'text-zinc-900';
-  const textSubClass = isDarkMode ? 'text-zinc-300' : 'text-zinc-600';
-  const borderClass = isDarkMode ? 'border-white/10' : 'border-[#D2CFBE]';
-
-  // Form states
-  const [formStep, setFormStep] = useState<number>(1);
+  // Form State
   const [formData, setFormData] = useState({
-    name1: '',
-    name2: '',
+    partnerOneFirst: '',
+    partnerOneLast: '',
+    partnerTwoFirst: '',
     email: '',
     phone: '',
-    date: '',
-    location: '',
-    budget: '$6,000 - $8,000',
-    serviceType: 'photo-film',
-    vibe: 'editorial',
-    story: '',
+    weddingDate: '',
+    weddingLocation: '',
+    serviceInterest: '',
+    referralSource: '',
+    weddingDetails: '',
   });
 
   const [formSubmitted, setFormSubmitted] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
-  // Mini Calendar scheduler state
-  const [selectedCalendarDay, setSelectedCalendarDay] = useState<number>(25);
-  const [selectedTimeSlot, setSelectedTimeSlot] = useState<string>('02:00 PM EST');
-  const [consultationBooked, setConsultationBooked] = useState<boolean>(false);
-
-  const budgetOptions = [
-    'Below $5,000',
-    '$5,000 - $8,000',
-    '$8,000 - $12,000',
-    'Above $12,000',
-  ];
-
-  const calendarDays = [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 1, 2];
-  const timeSlots = ['10:00 AM EST', '11:30 AM EST', '02:00 PM EST', '04:00 PM EST', '05:30 PM EST'];
-
-  const handleChangeInput = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleNextStep = () => {
-    setFormStep((prev) => Math.min(prev + 1, 3));
-  };
-
-  const handlePrevStep = () => {
-    setFormStep((prev) => Math.max(prev - 1, 1));
-  };
-
-  const handleSubmitInquireForm = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setFormSubmitted(true);
+    setIsSubmitting(true);
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setFormSubmitted(true);
+    }, 600);
   };
 
-  const handleBookConsultation = () => {
-    setConsultationBooked(true);
-    setTimeout(() => {
-      setConsultationBooked(false);
-    }, 4500);
+  const handleResetForm = () => {
+    setFormSubmitted(false);
+    setFormData({
+      partnerOneFirst: '',
+      partnerOneLast: '',
+      partnerTwoFirst: '',
+      email: '',
+      phone: '',
+      weddingDate: '',
+      weddingLocation: '',
+      serviceInterest: '',
+      referralSource: '',
+      weddingDetails: '',
+    });
   };
+
+  const studioName = config.studioName || 'The Knot Collective';
+
+  // Styles adhering to requested theme support
+  const pageBgClass = isDarkMode ? 'bg-[#000000] text-white' : 'bg-[#F7F6F2] text-zinc-900';
+  const labelClass = `block text-xs sm:text-sm font-semibold tracking-wide mb-1.5 ${
+    isDarkMode ? 'text-zinc-100' : 'text-zinc-800'
+  }`;
+  const inputClass = `w-full px-3.5 py-3 rounded-md text-sm font-sans transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#C5A880] focus:border-transparent ${
+    isDarkMode
+      ? 'bg-white text-zinc-950 placeholder-zinc-400 border border-zinc-200'
+      : 'bg-white text-zinc-900 placeholder-zinc-400 border border-zinc-300 shadow-sm'
+  }`;
 
   return (
-    <div className="pt-28 pb-20 px-6 md:px-12">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-          
-          {/* Main Booking Form Column (Left/8 columns) */}
-          <div className="lg:col-span-8">
-            <div className="space-y-4 mb-12">
-              <span className="text-[#C5A880] text-[0.62rem] tracking-[0.45em] uppercase font-sans font-semibold block">
-                COMMISSION APPLICATION
+    <div className={`min-h-screen pt-28 sm:pt-32 pb-24 transition-colors duration-500 ${pageBgClass}`}>
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        
+        {/* Top Editorial Breadcrumb / Header with Portfolio Hero Showcase */}
+        <div className="mb-12 md:mb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-10 border-b border-white/10">
+            <div className="lg:col-span-7 space-y-3">
+              <span className="text-[0.65rem] font-mono tracking-[0.35em] text-[#C5A880] uppercase font-semibold block">
+                COMMISSIONS & INQUIRIES
               </span>
-              <h1 className={`text-4xl md:text-5xl font-light tracking-tight ${textTitleClass} ${
-                config.fontPreset === 'modern-mono' ? 'font-mono' : 'font-serif'
-              }`}>
-                Tell me <span className="italic font-serif text-[#C5A880]">everything</span>.
+              <h1 className="text-3xl sm:text-5xl md:text-6xl font-serif font-light tracking-tight uppercase leading-tight">
+                LET&apos;S CREATE <span className="italic font-serif text-[#C5A880]">MAGIC</span>
               </h1>
-              <p className={`text-xs uppercase tracking-widest max-w-xl leading-relaxed font-bold ${textSubClass}`}>
-                By maintaining a highly strict commission cap of 20 celebrations annually, we commit entirely to styling your heritage story. Complete this application to get a personalized quote.
+              <p className={`text-xs sm:text-sm font-sans tracking-wide max-w-xl ${isDarkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                We accept a limited number of commissions each season to ensure unparalleled personal attention and bespoke editorial storytelling for each celebration.
               </p>
             </div>
 
-            <AnimatePresence mode="wait">
-               {formSubmitted ? (
-                /* Success screen */
-                <motion.div
-                  key="form-success"
-                  initial={{ scale: 0.95, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className={`p-10 border text-center space-y-6 rounded-3xl ${formBgClass}`}
-                >
-                  <span className="inline-flex p-4 bg-[#C5A880]/10 text-[#C5A880] rounded-full">
-                    <CheckCircle2 className="w-10 h-10" />
-                  </span>
-                  <div className="space-y-2">
-                    <h3 className={`text-2xl font-light font-serif ${textTitleClass}`}>Inquiry Registered</h3>
-                    <p className={`text-xs max-w-md mx-auto leading-relaxed ${textSubClass}`}>
-                      Thank you for trusting our studio. Clara, our lead administrative coordinator is already cataloging your venue plans. Expect a handcrafted wedding proposal in your inbox within 12 hours.
+            {/* Featured Portfolio Image Banner */}
+            <div className="lg:col-span-5">
+              <div 
+                onClick={() => onNavigate && onNavigate('portfolio')}
+                className="group relative h-48 sm:h-56 rounded-2xl overflow-hidden cursor-pointer border border-white/10 shadow-2xl transition-transform duration-500 hover:scale-[1.01]"
+              >
+                <img
+                  src={portfolioImage}
+                  alt={portfolioTitle}
+                  className="w-full h-full object-cover object-center scale-100 group-hover:scale-105 transition-transform duration-700 ease-out"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
+                <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between">
+                  <div>
+                    <span className="text-[0.6rem] font-mono tracking-widest text-[#C5A880] uppercase block">
+                      FEATURED FROM PORTFOLIO
+                    </span>
+                    <h4 className="text-base sm:text-lg font-serif font-light text-white tracking-wide">
+                      {portfolioTitle}
+                    </h4>
+                    <p className="text-[0.7rem] text-zinc-300 font-sans tracking-wide">
+                      {portfolioSubtitle}
                     </p>
                   </div>
-                  <div className={`w-full h-[1px] ${isDarkMode ? 'bg-white/10' : 'bg-zinc-300'} my-6`} />
-                  <button
-                    id="submit-reset-btn"
-                    onClick={() => {
-                      setFormSubmitted(false);
-                      setFormStep(1);
-                      setFormData({
-                        name1: '',
-                        name2: '',
-                        email: '',
-                        phone: '',
-                        date: '',
-                        location: '',
-                        budget: '$6,000 - $8,000',
-                        serviceType: 'photo-film',
-                        vibe: 'editorial',
-                        story: '',
-                      });
-                    }}
-                    className="text-xs font-mono text-[#C5A880] hover:text-[#D4B48F] uppercase tracking-widest hover:underline cursor-pointer"
-                  >
-                    SUBMIT ANOTHER INQUIRY
-                  </button>
-                </motion.div>
-              ) : (
-                /* Steps form element */
-                <motion.form
-                  key="inquire-steps"
-                  onSubmit={handleSubmitInquireForm}
-                  className={`p-8 md:p-10 border rounded-3xl space-y-8 ${formBgClass}`}
+                  <span className="inline-flex items-center gap-1 text-[0.62rem] font-mono uppercase tracking-wider text-[#C5A880] group-hover:underline">
+                    <span>View</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Main Content: Exact 2-Column Split Matching the Reference Image */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          
+          {/* LEFT COLUMN: Stackable Discounts & Why Book Studio */}
+          <div className="lg:col-span-5 space-y-12 lg:pr-4">
+            
+            {/* 1. STACKABLE DISCOUNTS */}
+            <div className="space-y-6">
+              <h2 className={`text-2xl sm:text-3xl font-sans font-bold tracking-tight uppercase ${isDarkMode ? 'text-white' : 'text-zinc-900'}`}>
+                STACKABLE<br />DISCOUNTS
+              </h2>
+
+              <ul className={`space-y-3.5 text-sm sm:text-base font-sans tracking-wide ${isDarkMode ? 'text-zinc-200' : 'text-zinc-800'}`}>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
+                  <span>
+                    Save £1000 when you book a <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>photo & cinema bundle</strong>
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
+                  <span>Discount for payment in full</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
+                  <span>
+                    <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>Winter</strong> wedding discount
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
+                  <span>
+                    <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>Weekday</strong> wedding discount
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
+                  <span>
+                    <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>Blue light</strong> discount
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            {/* 2. WHY BOOK STUDIO */}
+            <div className="space-y-6">
+              <h2 className={`text-2xl sm:text-3xl font-sans font-bold tracking-tight uppercase ${isDarkMode ? 'text-white' : 'text-zinc-900'}`}>
+                WHY BOOK<br />{studioName.toUpperCase()}?
+              </h2>
+
+              <ul className={`space-y-3.5 text-sm sm:text-base font-sans tracking-wide ${isDarkMode ? 'text-zinc-200' : 'text-zinc-800'}`}>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
+                  <span>
+                    <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>Full coverage</strong> – no time limit on your wedding
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
+                  <span>
+                    Hybrid co-working <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>photo & cinema team</strong>
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
+                  <span>
+                    <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>Drone</strong> included (weather permitted)
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
+                  <span>
+                    Experience in <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>multi-cultural</strong> weddings
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
+                  <span>
+                    <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>Netflix style</strong> film delivery
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
+                  <span>HR digital photo gallery delivery</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
+                  <span>
+                    We offer cinematic <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>engagement sessions</strong>
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
+                  <span>
+                    Luxury A La Carte menu for <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>albums & prints</strong>
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+
+          {/* RIGHT COLUMN: The High-Conversion Form Matching Reference Exactly */}
+          <div className="lg:col-span-7">
+            <AnimatePresence mode="wait">
+              {formSubmitted ? (
+                /* Success Message */
+                <motion.div
+                  key="contact-success"
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  className={`p-10 sm:p-14 rounded-2xl border text-center space-y-6 ${
+                    isDarkMode ? 'bg-[#0D0E12] border-white/10' : 'bg-white border-zinc-200 shadow-xl'
+                  }`}
                 >
-                  {/* Step Indicators */}
-                  <div className={`flex justify-between items-center text-[0.6rem] font-mono tracking-widest ${isDarkMode ? 'text-zinc-400' : 'text-zinc-500'}`}>
-                    <span className={formStep === 1 ? 'text-[#C5A880] font-bold' : ''}>1. CORE DATA</span>
-                    <span className={`w-8 h-[1px] ${isDarkMode ? 'bg-white/10' : 'bg-zinc-300'}`} />
-                    <span className={formStep === 2 ? 'text-[#C5A880] font-bold' : ''}>2. ATMOSPHERE</span>
-                    <span className={`w-8 h-[1px] ${isDarkMode ? 'bg-white/10' : 'bg-zinc-300'}`} />
-                    <span className={formStep === 3 ? 'text-[#C5A880] font-bold' : ''}>3. YOUR TALE</span>
+                  <div className="w-16 h-16 mx-auto rounded-full bg-[#C5A880]/20 text-[#C5A880] flex items-center justify-center">
+                    <CheckCircle2 className="w-9 h-9" />
                   </div>
 
-                  {/* Form step screens */}
-                  {formStep === 1 && (
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      className="space-y-6"
-                    >
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="space-y-2">
-                          <label className="text-[0.62rem] font-mono tracking-widest text-[#C5A880] uppercase block">
-                            Your Full Name *
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            name="name1"
-                            value={formData.name1}
-                            onChange={handleChangeInput}
-                            placeholder="Clara Bennett"
-                            className={inputClass}
-                          />
-                        </div>
+                  <div className="space-y-2">
+                    <h3 className="text-2xl sm:text-3xl font-serif font-light uppercase tracking-wide">
+                      Inquiry Received
+                    </h3>
+                    <p className={`text-xs sm:text-sm max-w-md mx-auto leading-relaxed ${isDarkMode ? 'text-zinc-300' : 'text-zinc-600'}`}>
+                      Thank you for sharing your date with us, {formData.partnerOneFirst || 'friend'}! We check availability immediately and will respond within 24 hours with custom pricing and brochure details.
+                    </p>
+                  </div>
 
-                        <div className="space-y-2">
-                          <label className={`text-[0.62rem] font-mono tracking-widest font-bold uppercase block ${isDarkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>
-                            Partner's Name (Optional)
-                          </label>
-                          <input
-                            type="text"
-                            name="name2"
-                            value={formData.name2}
-                            onChange={handleChangeInput}
-                            placeholder="Julian Mercer"
-                            className={inputClass}
-                          />
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="space-y-2">
-                          <label className="text-[0.62rem] font-mono tracking-widest text-[#C5A880] uppercase block">
-                            Email Inbox Address *
-                          </label>
-                          <input
-                            type="email"
-                            required
-                            name="email"
-                            value={formData.email}
-                            onChange={handleChangeInput}
-                            placeholder="clara@example.com"
-                            className={inputClass}
-                          />
-                        </div>
-
-                        <div className="space-y-2">
-                          <label className="text-[0.62rem] font-mono tracking-widest text-[#C5A880] uppercase block">
-                            Mobile Contact Number *
-                          </label>
-                          <input
-                            type="tel"
-                            required
-                            name="phone"
-                            value={formData.phone}
-                            onChange={handleChangeInput}
-                            placeholder="+1 (416) 555-1200"
-                            className={inputClass}
-                          />
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="space-y-2">
-                          <label className="text-[0.62rem] font-mono tracking-widest text-[#C5A880] uppercase block">
-                            Celebration Date *
-                          </label>
-                          <input
-                            type="date"
-                            required
-                            name="date"
-                            value={formData.date}
-                            onChange={handleChangeInput}
-                            className={inputClass}
-                          />
-                        </div>
-
-                        <div className="space-y-2">
-                          <label className="text-[0.62rem] font-mono tracking-widest text-[#C5A880] uppercase block">
-                            Venue / City Location *
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            name="location"
-                            value={formData.location}
-                            onChange={handleChangeInput}
-                            placeholder="Casa Loma, Toronto OR Destination..."
-                            className={inputClass}
-                          />
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {formStep === 2 && (
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      className="space-y-6"
-                    >
-                      <div className="space-y-2">
-                        <label className="text-[0.62rem] font-mono tracking-widest text-[#C5A880] uppercase block">
-                          Desired Service Commission Category
-                        </label>
-                        <select
-                          name="serviceType"
-                          value={formData.serviceType}
-                          onChange={handleChangeInput}
-                          className={selectClass}
-                        >
-                          <option value="photo-film" className={isDarkMode ? 'bg-[#141519] text-white' : 'bg-white text-zinc-900'}>Intimate Cohesive Union (Photo + Film Coverage)</option>
-                          <option value="photo-only" className={isDarkMode ? 'bg-[#141519] text-white' : 'bg-white text-zinc-900'}>Fine Art Photography Only Archive</option>
-                          <option value="film-only" className={isDarkMode ? 'bg-[#141519] text-white' : 'bg-white text-zinc-900'}>Cinematic Wedding Filmmaking Only Archive</option>
-                        </select>
-                      </div>
-
-                      <div className="space-y-2">
-                        <label className="text-[0.62rem] font-mono tracking-widest text-[#C5A880] uppercase block">
-                          Visual Atmosphere & Styling Preference
-                        </label>
-                        <select
-                          name="vibe"
-                          value={formData.vibe}
-                          onChange={handleChangeInput}
-                          className={selectClass}
-                        >
-                          <option value="editorial" className={isDarkMode ? 'bg-[#141519] text-white' : 'bg-white text-zinc-900'}>Curated Fine-Art Editorial (Bespoke Posing, High Contrast)</option>
-                          <option value="documentary" className={isDarkMode ? 'bg-[#141519] text-white' : 'bg-white text-zinc-900'}>True candid documentary journal (Sincere, Pure, Raw Light)</option>
-                          <option value="dynamic-mix" className={isDarkMode ? 'bg-[#141519] text-white' : 'bg-white text-zinc-900'}>A balanced custom mix (50/50 candid spontaneity and formal direction)</option>
-                        </select>
-                      </div>
-
-                      <div className="space-y-2">
-                        <label className="text-[0.62rem] font-mono tracking-widest text-[#C5A880] uppercase block">
-                          Anticipated Investment Budget Bracket
-                        </label>
-                        <div className="grid grid-cols-2 gap-4">
-                          {budgetOptions.map((opt) => (
-                            <button
-                              key={opt}
-                              type="button"
-                              onClick={() => setFormData((p) => ({ ...p, budget: opt }))}
-                              className={`p-4 rounded-xl text-xs font-sans border text-left transition-colors duration-300 ${
-                                formData.budget === opt
-                                  ? 'border-[#C5A880] bg-[#C5A880]/10 text-[#C5A880] font-semibold'
-                                  : isDarkMode
-                                    ? 'border-white/10 bg-[#141519] text-zinc-300 hover:border-[#C5A880]/30'
-                                    : 'border-[#D2CFBE] bg-[#FFFFFF] text-zinc-700 hover:border-[#C5A880]/40'
-                              }`}
-                            >
-                              {opt}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {formStep === 3 && (
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      className="space-y-6"
-                    >
-                      <div className="space-y-2">
-                        <label className="text-[0.62rem] font-mono tracking-widest text-[#C5A880] uppercase block">
-                          Tell me your unique story, vibes & expectations *
-                        </label>
-                        <textarea
-                          required
-                          name="story"
-                          rows={6}
-                          value={formData.story}
-                          onChange={handleChangeInput}
-                          placeholder="How did you cross paths? What parts of your celebration are you most passionate about capturing? Let us feel your vision..."
-                          className={inputClass + " resize-none leading-relaxed"}
-                        />
-                      </div>
-
-                      <div className={`p-4 rounded-xl space-y-1.5 flex items-start gap-3 border ${
-                        isDarkMode 
-                          ? 'bg-[#C5A880]/5 border-[#C5A880]/10' 
-                          : 'bg-[#C5A880]/10 border-[#C5A880]/20'
-                      }`}>
-                        <Award className="w-5 h-5 text-[#C5A880] mt-0.5 shrink-0" />
-                        <div className="space-y-0.5">
-                          <span className={`text-[0.65rem] font-mono block uppercase ${isDarkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                            AUTHENTIC ARCHIVES GUARANTEE
-                          </span>
-                          <span className={`text-[0.6rem] block leading-relaxed uppercase font-semibold ${isDarkMode ? 'text-zinc-300' : 'text-zinc-800'}`}>
-                            Your reservation respects strict, custom visual direction. We ensure secure delivery of metadata frames.
-                          </span>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {/* Operational Flow Buttons */}
-                  <div className={`flex justify-between pt-6 border-t ${borderClass}`}>
+                  <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
                     <button
-                      id="step-prev"
                       type="button"
-                      onClick={handlePrevStep}
-                      disabled={formStep === 1}
-                      className={`px-5 py-2.5 text-[0.62rem] select-none tracking-widest uppercase rounded-lg border font-mono font-medium ${
-                        formStep === 1
-                          ? 'opacity-30 pointer-events-none'
-                          : isDarkMode 
-                            ? 'border-white/10 text-zinc-400 hover:text-[#C5A880]'
-                            : 'border-zinc-300 text-zinc-600 hover:text-[#C5A880]'
-                      }`}
+                      onClick={handleResetForm}
+                      className="px-6 py-3 rounded-lg border border-[#C5A880] text-[#C5A880] hover:bg-[#C5A880]/10 text-xs font-mono uppercase tracking-widest transition-colors cursor-pointer"
                     >
-                      &larr; BACK
+                      Send Another Message
                     </button>
-
-                    {formStep < 3 ? (
+                    {onNavigate && (
                       <button
-                        id="step-next"
                         type="button"
-                        onClick={handleNextStep}
-                        className="px-6 py-2.5 text-[0.62rem] cursor-pointer tracking-widest uppercase rounded-lg bg-[#C5A880] hover:bg-[#D4B48F] font-mono font-semibold text-[#060709]"
+                        onClick={() => onNavigate('portfolio')}
+                        className="px-6 py-3 rounded-lg bg-[#C5A880] hover:bg-[#B3966E] text-zinc-950 text-xs font-mono uppercase tracking-widest font-semibold transition-colors cursor-pointer"
                       >
-                        CONTINUE &rarr;
-                      </button>
-                    ) : (
-                      <button
-                        id="form-submit"
-                        type="submit"
-                        className="px-6 py-2.5 text-[0.62rem] cursor-pointer tracking-widest uppercase rounded-lg bg-[#C5A880] hover:bg-[#D4B48F] text-[#060709] font-mono font-semibold flex items-center gap-2"
-                      >
-                         SUBMIT COMMISSION
-                        <Send className="w-3 h-3" />
+                        Explore Full Portfolio
                       </button>
                     )}
+                  </div>
+                </motion.div>
+              ) : (
+                /* The Contact Form */
+                <motion.form
+                  key="contact-form"
+                  onSubmit={handleSubmit}
+                  className="space-y-5"
+                >
+                  {/* Partner One First Name */}
+                  <div>
+                    <label className={labelClass}>
+                      Partner One first name:<span className="text-red-500 font-bold ml-0.5">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      name="partnerOneFirst"
+                      required
+                      value={formData.partnerOneFirst}
+                      onChange={handleChange}
+                      className={inputClass}
+                    />
+                  </div>
+
+                  {/* Partner One Last Name */}
+                  <div>
+                    <label className={labelClass}>
+                      Partner One last name:<span className="text-red-500 font-bold ml-0.5">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      name="partnerOneLast"
+                      required
+                      value={formData.partnerOneLast}
+                      onChange={handleChange}
+                      className={inputClass}
+                    />
+                  </div>
+
+                  {/* Partner Two First Name */}
+                  <div>
+                    <label className={labelClass}>
+                      Partner Two first name:
+                    </label>
+                    <input
+                      type="text"
+                      name="partnerTwoFirst"
+                      value={formData.partnerTwoFirst}
+                      onChange={handleChange}
+                      className={inputClass}
+                    />
+                  </div>
+
+                  {/* Email Address */}
+                  <div>
+                    <label className={labelClass}>
+                      Email address<span className="text-red-500 font-bold ml-0.5">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      required
+                      value={formData.email}
+                      onChange={handleChange}
+                      className={inputClass}
+                    />
+                  </div>
+
+                  {/* Phone Number */}
+                  <div>
+                    <label className={labelClass}>
+                      Phone number:<span className="text-red-500 font-bold ml-0.5">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      required
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="We will only text you if you incorrectly input your email"
+                      className={inputClass}
+                    />
+                  </div>
+
+                  {/* When is your wedding? */}
+                  <div>
+                    <label className={labelClass}>
+                      When is your wedding?<span className="text-red-500 font-bold ml-0.5">*</span>
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="date"
+                        name="weddingDate"
+                        required
+                        value={formData.weddingDate}
+                        onChange={handleChange}
+                        className={`${inputClass} pr-10 appearance-none`}
+                        placeholder="Select date"
+                      />
+                      <CalendarIcon className="w-4 h-4 text-zinc-600 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    </div>
+                  </div>
+
+                  {/* Where are you getting married? */}
+                  <div>
+                    <label className={labelClass}>
+                      Where are you getting married?
+                    </label>
+                    <input
+                      type="text"
+                      name="weddingLocation"
+                      value={formData.weddingLocation}
+                      onChange={handleChange}
+                      placeholder="Country & venue"
+                      className={inputClass}
+                    />
+                  </div>
+
+                  {/* What service are you interested in? */}
+                  <div>
+                    <label className={labelClass}>
+                      What service are you interested in?
+                    </label>
+                    <div className="relative">
+                      <select
+                        name="serviceInterest"
+                        value={formData.serviceInterest}
+                        onChange={handleChange}
+                        className={`${inputClass} pr-10 appearance-none cursor-pointer`}
+                      >
+                        <option value="">Select</option>
+                        <option value="photo-cinema-bundle">Photo & Cinema Bundle (Save £1000)</option>
+                        <option value="photography-only">Photography Only</option>
+                        <option value="cinema-only">Cinema Only</option>
+                        <option value="elopement">Elopement & Intimate Union</option>
+                        <option value="engagement">Engagement Session</option>
+                      </select>
+                      <ChevronDown className="w-4 h-4 text-zinc-600 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    </div>
+                  </div>
+
+                  {/* How did you find us? */}
+                  <div>
+                    <label className={labelClass}>
+                      How did you find us?<span className="text-red-500 font-bold ml-0.5">*</span>
+                    </label>
+                    <div className="relative">
+                      <select
+                        name="referralSource"
+                        required
+                        value={formData.referralSource}
+                        onChange={handleChange}
+                        className={`${inputClass} pr-10 appearance-none cursor-pointer`}
+                      >
+                        <option value="">Select</option>
+                        <option value="instagram">Instagram (@theknotcollective.uk)</option>
+                        <option value="google">Google Search</option>
+                        <option value="friend">Word of Mouth / Friend Referral</option>
+                        <option value="venue">Wedding Venue / Vendor Recommendation</option>
+                        <option value="tiktok">TikTok / Social Media</option>
+                        <option value="other">Other</option>
+                      </select>
+                      <ChevronDown className="w-4 h-4 text-zinc-600 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    </div>
+                  </div>
+
+                  {/* Tell us all about you and your wedding plans! */}
+                  <div>
+                    <label className={labelClass}>
+                      Tell us all about you and your wedding plans!
+                    </label>
+                    <textarea
+                      name="weddingDetails"
+                      rows={5}
+                      value={formData.weddingDetails}
+                      onChange={handleChange}
+                      placeholder="Share your story, your venue vision, and what moments matter most to you..."
+                      className={`${inputClass} resize-none leading-relaxed`}
+                    />
+                  </div>
+
+                  {/* Submit Button (Aligned to the bottom right matching image) */}
+                  <div className="pt-2 flex justify-end">
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="px-8 py-3 bg-[#71717A] hover:bg-[#C5A880] text-white font-medium text-sm rounded-lg transition-colors duration-300 shadow-md cursor-pointer disabled:opacity-50"
+                    >
+                      {isSubmitting ? 'Sending...' : 'Submit'}
+                    </button>
                   </div>
                 </motion.form>
               )}
             </AnimatePresence>
           </div>
 
-          {/* Studio Info / Office Coordinates (Right/4 columns) */}
-          <div className="lg:col-span-4 space-y-8 lg:sticky lg:top-28">
-            <div className="space-y-4 pl-4 border-l border-[#C5A880]/20 text-xs">
-              <div className="space-y-1">
-                <span className="font-mono text-[#C5A880] text-[0.55rem] tracking-[0.35em] uppercase block">
-                  OFFICE COORDINATES
-                </span>
-                <p className={`${textSubClass} font-sans tracking-wide`}>
-                  Toronto Waterfront Studios, Queens Quay West, Suite 412, Toronto, Ontario
-                </p>
-              </div>
-
-              <div className="space-y-1">
-                <span className="font-mono text-[#C5A880] text-[0.55rem] tracking-[0.35em] uppercase block">
-                  REPRESENTATIVE EMAIL
-                </span>
-                <p className={`${textSubClass} font-mono tracking-wider`}>
-                  example@gmail.com
-                </p>
-              </div>
-            </div>
-          </div>
-
         </div>
+
       </div>
     </div>
   );

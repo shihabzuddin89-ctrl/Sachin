@@ -9,7 +9,7 @@ interface PortraitCardProps {
 }
 
 export default function PortraitCard({
-  studioName = 'Sourav Gupta',
+  studioName = 'The Knot Collective',
   isDarkMode = true,
   aspectRatio = '4/5',
   className = '',

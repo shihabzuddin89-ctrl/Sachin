@@ -138,7 +138,7 @@ export default function FilmsSection({ config, films }: FilmsSectionProps) {
                 {/* Video framework Iframe */}
                 <div className="w-full h-full bg-zinc-950 border border-zinc-800 shadow-2xl overflow-hidden rounded-xs">
                   <iframe
-                    title="Sourav Sachin Cinematic Wedding Video Player"
+                    title="The Knot Collective Cinematic Wedding Video Player"
                     width="100%"
                     height="100%"
                     src={`https://www.youtube.com/embed/${activeVideoCode}?autoplay=1&rel=0`}

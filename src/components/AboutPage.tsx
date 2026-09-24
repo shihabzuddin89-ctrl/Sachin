@@ -1,9 +1,10 @@
 import { motion } from 'motion/react';
-import { Camera, Film, Award, Heart, ShieldAlert, Sparkles, Compass } from 'lucide-react';
+import { Camera, Film, Award, Heart, ShieldAlert, Sparkles } from 'lucide-react';
 import { ThemeConfig } from '../types';
 import { FadeUpReveal, StaggerContainer, StaggerItem } from './ScrollReveal';
 import PortraitCard from './PortraitCard';
 import LogoIcon from './LogoIcon';
+import ContactSection from './ContactSection';
 
 interface AboutPageProps {
   config: ThemeConfig;
@@ -103,35 +104,43 @@ export default function AboutPage({ config, onNavigate }: AboutPageProps) {
                 <p className={`text-lg sm:text-xl font-serif italic leading-relaxed ${
                   isDarkMode ? 'text-[#F5F2EB]' : 'text-zinc-900'
                 }`}>
-                  "I’m <strong className="font-semibold text-[#C5A880]">Sourav Das Gupta</strong>, a photographer drawn to honest emotions, quiet moments, and stories that deserve to be remembered."
+                  "{config.aboutText1 || "I’m a photographer drawn to honest emotions, quiet moments, and stories that deserve to be remembered."}"
                 </p>
 
-                <p>
-                  My journey began with street photography — observing people, light, movement, and the beauty hidden within ordinary moments. It taught me something that still defines the way I photograph today: the most meaningful images are often the ones that happen naturally.
-                </p>
+                {config.aboutText2 ? (
+                  <p className="whitespace-pre-line leading-relaxed">
+                    {config.aboutText2}
+                  </p>
+                ) : (
+                  <>
+                    <p>
+                      My journey began with street photography — observing people, light, movement, and the beauty hidden within ordinary moments. It taught me something that still defines the way I photograph today: the most meaningful images are often the ones that happen naturally.
+                    </p>
 
-                <p>
-                  My greatest inspiration has always been my elder brother. As a photographer and my mentor, he introduced me to the craft and shaped the way I see the world through a camera.
-                </p>
+                    <p>
+                      My greatest inspiration has always been my elder brother. As a photographer and my mentor, he introduced me to the craft and shaped the way I see the world through a camera.
+                    </p>
 
-                <p>
-                  In 2017, I began photographing weddings alongside him as a second shooter. What started as an opportunity to learn soon became something much more. I fell in love with documenting the unscripted moments of a wedding day — the anticipation, the laughter, the nervous glances, the embraces, and all the little moments in between.
-                </p>
+                    <p>
+                      In 2017, I began photographing weddings alongside him as a second shooter. What started as an opportunity to learn soon became something much more. I fell in love with documenting the unscripted moments of a wedding day — the anticipation, the laughter, the nervous glances, the embraces, and all the little moments in between.
+                    </p>
 
-                <p>
-                  In 2019, I joined FnF Photography as an associate photographer. Established in Chattogram, Bangladesh, in 2009, FnF has spent years documenting stories of love, family, and celebration. Over time, it became an important part of my own story too.
-                </p>
+                    <p>
+                      In 2019, I joined FnF Photography as an associate photographer. Established in Chattogram, Bangladesh, in 2009, FnF has spent years documenting stories of love, family, and celebration. Over time, it became an important part of my own story too.
+                    </p>
 
-                <p>
-                  In 2025, I moved to the United Kingdom and began a new chapter, bringing the spirit and storytelling of FnF Photography with me.
-                </p>
+                    <p>
+                      In 2025, I moved to the United Kingdom and began a new chapter, bringing the spirit and storytelling of FnF Photography with me.
+                    </p>
 
-                <p>
-                  Today, my approach is still influenced by where it all began — on the streets, watching real life unfold.
-                </p>
+                    <p>
+                      Today, my approach is still influenced by where it all began — on the streets, watching real life unfold.
+                    </p>
+                  </>
+                )}
 
                 <p className="font-medium text-base sm:text-lg">
-                  I don’t want your wedding photographs to simply show how your day looked. I want them to remind you of how it felt.
+                  {config.aboutQuote || "I don’t want your wedding photographs to simply show how your day looked. I want them to remind you of how it felt."}
                 </p>
 
                 <div className="pt-2 flex flex-wrap items-center gap-2 font-mono text-xs tracking-widest uppercase">
@@ -267,41 +276,11 @@ export default function AboutPage({ config, onNavigate }: AboutPageProps) {
           </div>
         </div>
 
-        {/* Global Travel Map section or prompt */}
-        <FadeUpReveal>
-          <div className={`p-8 md:p-12 border rounded-3xl text-center relative overflow-hidden flex flex-col items-center justify-center space-y-6 ${
-            isDarkMode ? 'bg-zinc-900 border-zinc-800 text-white' : 'bg-[#F5F4F0] border-[#D2CFBE]/60 text-zinc-900'
-          }`}>
-            {/* Subtle decoration map graphics layout */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom,rgba(197,168,128,0.06),transparent_75%)] pointer-events-none" />
-            <Compass className="w-8 h-8 text-[#C5A880] animate-spin-slow" />
-            
-            <div className="space-y-2 max-w-lg relative z-5">
-              <span className="text-[0.62rem] font-mono text-[#C5A880] tracking-[0.3em] uppercase block">
-                WORLDWIDE WEDDINGS COMMISSIONED
-              </span>
-              <h3 className={`text-2xl font-light font-serif tracking-tight ${
-                isDarkMode ? 'text-white' : 'text-zinc-900'
-              }`}>
-                Currently Booking international dates for 2026 / 2027
-              </h3>
-              <p className={`text-xs leading-relaxed font-sans font-medium mt-2 ${
-                isDarkMode ? 'text-zinc-200' : 'text-zinc-600'
-              }`}>
-                From historic French villas, raw coastlines of Big Sur California, to luxury Tuscan elopements, we travel for your kinematics. Let's coordinate your bespoke travel package.
-              </p>
-            </div>
+      </div>
 
-            <button
-              id="about-travel-cta"
-              onClick={() => onNavigate('contact')}
-              className="px-6 py-3 cursor-pointer bg-[#C5A880] hover:bg-[#D4B48F] text-[#060709] font-sans font-semibold text-xs tracking-widest uppercase rounded-xl transition-all hover:scale-101"
-            >
-               BOOK TOUR RATES
-            </button>
-          </div>
-        </FadeUpReveal>
-
+      {/* Stackable Discounts, Perks & Contact Inquire Section */}
+      <div className="mt-20">
+        <ContactSection config={config} onNavigate={onNavigate} hideInstagram={true} />
       </div>
     </div>
   );

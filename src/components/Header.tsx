@@ -10,9 +10,18 @@ interface HeaderProps {
   currentPage: string;
   onNavigate: (page: string) => void;
   onThemeToggle?: () => void;
+  onOpenAdmin?: () => void;
+  adminVisible?: boolean;
 }
 
-export default function Header({ config, currentPage, onNavigate, onThemeToggle }: HeaderProps) {
+export default function Header({ 
+  config, 
+  currentPage, 
+  onNavigate, 
+  onThemeToggle, 
+  onOpenAdmin,
+  adminVisible = true 
+}: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -80,12 +89,7 @@ export default function Header({ config, currentPage, onNavigate, onThemeToggle 
               <LogoIcon className="w-9 h-11 lg:w-11 lg:h-13" color={isDarkMode ? '#FFFFFF' : '#000000'} strokeWidth={14} />
               <div className="flex flex-col items-start">
                 <span className={`text-[1.12rem] lg:text-[1.28rem] font-light tracking-[0.22em] ${logoFontClass} text-[#C5A880]`}>
-                  SOURAV GUPTA
-                </span>
-                <span className={`text-[0.52rem] tracking-[0.45em] -mt-0.5 font-sans pl-0.5 font-semibold ${
-                  isDarkMode ? 'text-zinc-300' : 'text-zinc-700'
-                }`}>
-                  PHOTO + FILM
+                  {config.studioName.toUpperCase()}
                 </span>
               </div>
             </a>
@@ -119,7 +123,7 @@ export default function Header({ config, currentPage, onNavigate, onThemeToggle 
           </nav>
 
           {/* Right Column: Inquire CTA Button */}
-          <div className="flex justify-end items-center gap-4 shrink-0">
+          <div className="flex justify-end items-center gap-3 sm:gap-4 shrink-0">
             {onThemeToggle && (
               <button
                 onClick={onThemeToggle}
@@ -163,17 +167,12 @@ export default function Header({ config, currentPage, onNavigate, onThemeToggle 
             <LogoIcon className="w-8 h-10 sm:w-9 sm:h-11" color={isDarkMode ? '#FFFFFF' : '#000000'} strokeWidth={14} />
             <div className="flex flex-col items-start">
               <span className={`text-[1.05rem] sm:text-[1.15rem] font-light tracking-[0.22em] ${logoFontClass} text-[#C5A880]`}>
-                SOURAV GUPTA
-              </span>
-              <span className={`text-[0.48rem] tracking-[0.45em] -mt-0.5 font-sans pl-0.5 font-semibold ${
-                isDarkMode ? 'text-zinc-300' : 'text-zinc-700'
-              }`}>
-                PHOTO + FILM
+                {config.studioName.toUpperCase()}
               </span>
             </div>
           </a>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             {onThemeToggle && (
               <button
                 onClick={onThemeToggle}
@@ -309,7 +308,7 @@ export default function Header({ config, currentPage, onNavigate, onThemeToggle 
                 isDarkMode ? 'text-zinc-400' : 'text-zinc-600'
               }`}>
                 <span>{config.location.toUpperCase()}</span>
-                <span>SOURAV GUPTA &copy; 2026</span>
+                <span>{config.studioName.toUpperCase()} &copy; 2026</span>
               </div>
             </div>
           </motion.div>

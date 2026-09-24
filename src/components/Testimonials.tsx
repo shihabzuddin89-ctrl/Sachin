@@ -57,14 +57,14 @@ export default function Testimonials({ config }: TestimonialsProps) {
                 <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif font-light tracking-tight text-white leading-tight flex items-center flex-wrap gap-2.5">
                   <span>Hi, I'm</span>
                   <span className="font-serif italic font-normal text-[#C5A880]">
-                    Sourav Das Gupta
+                    {config.artistName || 'Sourav das Gupta'}
                   </span>
                 </h2>
               </div>
 
               <div className="space-y-5 text-zinc-300 font-sans tracking-wide leading-relaxed text-sm sm:text-base">
                 <p className="text-white font-serif text-lg sm:text-xl italic leading-relaxed text-[#F5F2EB]">
-                  "I’m Sourav Das Gupta, a photographer drawn to honest emotions, quiet moments, and stories that deserve to be remembered."
+                  "{config.aboutText1 || "I’m a photographer drawn to honest emotions, quiet moments, and stories that deserve to be remembered."}"
                 </p>
 
                 <p>
@@ -80,7 +80,7 @@ export default function Testimonials({ config }: TestimonialsProps) {
                 </p>
 
                 <p className="pt-1 text-zinc-100 font-medium">
-                  I don’t want your wedding photographs to simply show how your day looked. I want them to remind you of how it felt.
+                  {config.aboutQuote || "I don’t want your wedding photographs to simply show how your day looked. I want them to remind you of how it felt."}
                 </p>
               </div>
 

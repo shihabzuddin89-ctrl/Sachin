@@ -15,7 +15,7 @@ export default function LogoIcon({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={`inline-block shrink-0 transition-transform duration-300 ${className}`}
-      aria-label="Sourav Sachin Wedding Rings Logo"
+      aria-label="The Knot Collective Wedding Rings Logo"
     >
       {/* Top Ring: Center (100, 75), R=48, with interlace pass on bottom right */}
       <path

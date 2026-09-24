@@ -43,46 +43,46 @@ const PRESET_CLIENT_REVIEWS: ClientReview[] = [
   {
     id: 'cr-2',
     quote: "The visual storytelling of our wedding highlights was breathtaking. He captures micro-moments that you don't even remember happening. Truly timeless investment.",
-    author: "Victoria & Robert",
-    location: "Casa Loma Suite",
+    author: "Chandi & John",
+    location: "Niagara-on-the-Lake, ON",
     date: "July 2025",
-    imageUrl: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=800",
+    imageUrl: "/images/chandi-john/SDG00785.jpg",
     rating: 5
   },
   {
     id: 'cr-3',
     quote: "We are both camera-shy, but Sourav made us feel so secure, unposed, and perfectly authentic. The resulting images feel like gorgeous frames of a romantic film.",
-    author: "Isabella & Lucas",
-    location: "The Distillery District",
+    author: "Candice & Jordan",
+    location: "Toronto, ON",
     date: "October 2025",
-    imageUrl: "https://images.unsplash.com/photo-1520854221256-17451cc35953?q=80&w=800",
+    imageUrl: "/images/candice-jordan/SS203481.jpg",
     rating: 5
   },
   {
     id: 'cr-4',
     quote: "The composition, editorial eye, and play of natural light are spectacular. Every photo feels like a grand romantic magazine spread. Absolute master of craft.",
-    author: "Charlotte & Oliver",
-    location: "Niagara-on-the-Lake",
+    author: "Hazel & Morgan",
+    location: "Ontario, Canada",
     date: "August 2025",
-    imageUrl: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=800",
+    imageUrl: "/images/hazel-morgan/FNF_100.jpg",
     rating: 5
   },
   {
     id: 'cr-5',
     quote: "Capturing genuine emotion is hard, but he makes it look effortless. Our albums feel high-contrast, deeply cozy, and exceptionally luxurious. Recommended 1000x!",
-    author: "Sophia & Mason",
-    location: "High Park, Toronto",
+    author: "Laura & Andre",
+    location: "Toronto, ON",
     date: "June 2025",
-    imageUrl: "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?q=80&w=800",
+    imageUrl: "/images/laura-andre/FNF_103.JPG",
     rating: 5
   },
   {
     id: 'cr-6',
     quote: "Beyond the breathtaking photos, his warmth and energy made our day flow beautifully. A phenomenal curator who treated our session like pure poetry.",
-    author: "Aria & Alexander",
-    location: "Evergreen Brick Works",
+    author: "Quinn & Olivia",
+    location: "Toronto, ON",
     date: "November 2025",
-    imageUrl: "https://images.unsplash.com/photo-1549417229-aa67d3263c09?q=80&w=800",
+    imageUrl: "/images/quinn-olivia/ss-103.jpg",
     rating: 5
   }
 ];
