@@ -3,12 +3,14 @@ import { motion, AnimatePresence } from 'motion/react';
 import Lenis from 'lenis';
 import { 
   DEFAULT_THEME_CONFIG, 
-  DEFAULT_PHOTOS, 
   DEFAULT_FILMS, 
   DEFAULT_REVIEWS, 
-  DEFAULT_TIPS,
-  DEFAULT_ALBUM_FOLDERS
+  DEFAULT_TIPS
 } from './data';
+import {
+  INITIAL_PORTFOLIO_FOLDERS,
+  INITIAL_PORTFOLIO_PHOTOS
+} from './portfolioData';
 import { ThemeConfig, PhotoItem, FilmItem, ReviewItem, TipItem, AlbumFolder } from './types';
 import { 
   loadStoredConfig, 
@@ -53,8 +55,8 @@ import {
 export default function App() {
   // Config states & assets linked to visual editor CMS
   const [config, setConfig] = useState<ThemeConfig>(DEFAULT_THEME_CONFIG);
-  const [folders, setFolders] = useState<AlbumFolder[]>(DEFAULT_ALBUM_FOLDERS);
-  const [photos, setPhotos] = useState<PhotoItem[]>(DEFAULT_PHOTOS);
+  const [folders, setFolders] = useState<AlbumFolder[]>(INITIAL_PORTFOLIO_FOLDERS);
+  const [photos, setPhotos] = useState<PhotoItem[]>(INITIAL_PORTFOLIO_PHOTOS);
   const [films, setFilms] = useState<FilmItem[]>(DEFAULT_FILMS);
   const [reviews, setReviews] = useState<ReviewItem[]>(DEFAULT_REVIEWS);
   const [tips, setTips] = useState<TipItem[]>(DEFAULT_TIPS);
@@ -288,7 +290,8 @@ export default function App() {
   // Handle resetting Visual Studio configs
   const handleResetToDefault = () => {
     setConfig(DEFAULT_THEME_CONFIG);
-    setPhotos(DEFAULT_PHOTOS);
+    setFolders(INITIAL_PORTFOLIO_FOLDERS);
+    setPhotos(INITIAL_PORTFOLIO_PHOTOS);
     setFilms(DEFAULT_FILMS);
     setReviews(DEFAULT_REVIEWS);
     setTips(DEFAULT_TIPS);
@@ -336,11 +339,17 @@ export default function App() {
                 config={config} 
                 photos={photos} 
                 onPhotoClick={(photo, index) => {
-                  if (typeof index === 'number') {
-                    setSelectedPhotoIndex(index);
+                  if (photos.length === 0) {
+                    handleOpenLightbox(0, [photo]);
+                  } else if (typeof index === 'number' && index < photos.length) {
+                    handleOpenLightbox(index, photos);
                   } else {
                     const idx = photos.findIndex(p => p.id === photo.id || p.url === photo.url);
-                    setSelectedPhotoIndex(idx !== -1 ? idx : 0);
+                    if (idx !== -1) {
+                      handleOpenLightbox(idx, photos);
+                    } else {
+                      handleOpenLightbox(0, [photo]);
+                    }
                   }
                 }}
               />

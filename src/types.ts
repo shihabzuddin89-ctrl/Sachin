@@ -1,8 +1,18 @@
+export type PortfolioCategory =
+  | 'english-wedding'
+  | 'asian-wedding'
+  | 'civil-wedding'
+  | 'elopement'
+  | 'wedding'
+  | 'editorial'
+  | 'film'
+  | 'lifestyle';
+
 export interface PhotoItem {
   id: string;
   url: string;
   title: string;
-  category: 'wedding' | 'editorial' | 'film' | 'lifestyle';
+  category: PortfolioCategory;
   location: string;
   year: string;
   folderId?: string;
@@ -16,7 +26,7 @@ export interface AlbumFolder {
   name: string;
   slug: string;
   subtitle: string;
-  category: 'wedding' | 'editorial' | 'film' | 'lifestyle';
+  category: PortfolioCategory;
   location: string;
   date: string;
   year: string;

@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence, PanInfo } from 'motion/react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PhotoItem } from '../types';
+import { getOptimizedImageUrl } from '../utils/cloudinary';
 
 interface ImageModalProps {
   photos: PhotoItem[];
@@ -57,6 +58,19 @@ export default function ImageModal({ photos, selectedIndex, onClose, onPrev, onN
       document.body.style.overflow = '';
     };
   }, [selectedIndex, onPrev, onNext, onClose]);
+
+  // Preload adjacent previous & next lightbox images so transitions feel instantaneous
+  useEffect(() => {
+    if (selectedIndex === null || photos.length <= 1) return;
+    const nextPhoto = photos[(selectedIndex + 1) % photos.length];
+    const prevPhoto = photos[(selectedIndex - 1 + photos.length) % photos.length];
+    [nextPhoto, prevPhoto].forEach((p) => {
+      if (p?.url) {
+        const img = new Image();
+        img.src = getOptimizedImageUrl(p.url, 1800);
+      }
+    });
+  }, [selectedIndex, photos]);
 
   if (selectedIndex === null) return null;
 
@@ -233,8 +247,9 @@ export default function ImageModal({ photos, selectedIndex, onClose, onPrev, onN
               className="relative max-w-full max-h-full flex items-center justify-center touch-pan-y"
             >
               <img
-                src={currentPhoto.url}
+                src={getOptimizedImageUrl(currentPhoto.url, 1800)}
                 alt={currentPhoto.title}
+                decoding="async"
                 className="max-w-[95vw] max-h-[82vh] sm:max-h-[88vh] object-contain rounded-xl shadow-2xl pointer-events-none"
                 referrerPolicy="no-referrer"
               />

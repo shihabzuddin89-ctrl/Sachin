@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { ThemeConfig, AlbumFolder } from '../types';
 import { DEFAULT_ALBUM_FOLDERS } from '../data';
 import { StaggerContainer, StaggerItem } from './ScrollReveal';
+import { getOptimizedImageUrl } from '../utils/cloudinary';
 
 interface FilmGlanceProps {
   config: ThemeConfig;
@@ -17,7 +18,7 @@ export default function FilmGlance({ config, folders, onNavigate, onSelectFolder
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Show 6 featured album folders from the portfolio (more albums, styled smaller and balanced)
-  const portfolioFolders = (folders && folders.length > 0)
+  const portfolioFolders = (folders && folders.length >= 3)
     ? folders.slice(0, 6)
     : DEFAULT_ALBUM_FOLDERS.slice(0, 6);
 
@@ -82,10 +83,11 @@ export default function FilmGlance({ config, folders, onNavigate, onSelectFolder
                   {/* Underlay portfolio photograph */}
                   <div className="absolute inset-0 w-full h-full overflow-hidden">
                     <img
-                      src={folder.coverImage}
+                      src={getOptimizedImageUrl(folder.coverImage, 800)}
                       alt={folder.name}
                       className="w-full h-full object-cover object-center scale-100 group-hover:scale-106 transition-transform duration-700 ease-out opacity-85 group-hover:opacity-100"
                       referrerPolicy="no-referrer"
+                      decoding="async"
                       loading="lazy"
                     />
                     {/* Dark gradient overlay for text legibility */}

@@ -89,18 +89,18 @@ export async function saveStoredConfig(config: ThemeConfig): Promise<void> {
 
 // Albums / Folders Storage
 export async function loadStoredFolders(): Promise<AlbumFolder[] | null> {
-  return getFromStore<AlbumFolder[]>('folders');
+  return getFromStore<AlbumFolder[]>('portfolio_folders_v6');
 }
 
 export async function saveStoredFolders(folders: AlbumFolder[]): Promise<void> {
-  return setToStore('folders', folders);
+  return setToStore('portfolio_folders_v6', folders);
 }
 
 // Photos Storage
 export async function loadStoredPhotos(): Promise<PhotoItem[] | null> {
-  return getFromStore<PhotoItem[]>('photos');
+  return getFromStore<PhotoItem[]>('portfolio_photos_v6');
 }
 
 export async function saveStoredPhotos(photos: PhotoItem[]): Promise<void> {
-  return setToStore('photos', photos);
+  return setToStore('portfolio_photos_v6', photos);
 }

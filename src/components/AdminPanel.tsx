@@ -79,7 +79,7 @@ export default function AdminPanel({
   const [newAlbumForm, setNewAlbumForm] = useState({
     name: '',
     subtitle: '',
-    category: 'wedding' as AlbumFolder['category'],
+    category: 'english-wedding' as AlbumFolder['category'],
     location: '',
     date: '',
     year: new Date().getFullYear().toString(),
@@ -90,7 +90,7 @@ export default function AdminPanel({
   // Photo Upload & Compression State
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [selectedUploadAlbumId, setSelectedUploadAlbumId] = useState<string>('');
-  const [uploadCategory, setUploadCategory] = useState<PhotoItem['category']>('wedding');
+  const [uploadCategory, setUploadCategory] = useState<PhotoItem['category']>('english-wedding');
   const [isCompressing, setIsCompressing] = useState(false);
   const [compressionProgress, setCompressionProgress] = useState(0);
   const [compressedQueue, setCompressedQueue] = useState<CompressedImageResult[]>([]);
@@ -193,7 +193,7 @@ export default function AdminPanel({
     setNewAlbumForm({
       name: '',
       subtitle: '',
-      category: 'wedding',
+      category: 'english-wedding',
       location: '',
       date: '',
       year: new Date().getFullYear().toString(),
@@ -812,10 +812,10 @@ export default function AdminPanel({
                           }
                           className="w-full px-3 py-2 rounded-lg bg-[#0b0d11] border border-white/10 text-xs focus:border-[#C5A880] focus:outline-none text-zinc-200"
                         >
-                          <option value="wedding">Weddings</option>
-                          <option value="editorial">Editorial Kinship</option>
-                          <option value="film">Cinematic Film</option>
-                          <option value="lifestyle">Lifestyle</option>
+                          <option value="english-wedding">English Wedding</option>
+                          <option value="asian-wedding">Asian Wedding</option>
+                          <option value="civil-wedding">Civil Wedding</option>
+                          <option value="elopement">Elopement</option>
                         </select>
                       </div>
 
@@ -1002,10 +1002,10 @@ export default function AdminPanel({
                         onChange={(e) => setUploadCategory(e.target.value as PhotoItem['category'])}
                         className="w-full px-3 py-2 rounded-lg bg-[#0b0d11] border border-white/10 text-xs focus:border-[#C5A880] focus:outline-none text-zinc-200"
                       >
-                        <option value="wedding">Weddings</option>
-                        <option value="editorial">Editorial Kinship</option>
-                        <option value="film">Cinematic Film</option>
-                        <option value="lifestyle">Lifestyle</option>
+                        <option value="english-wedding">English Wedding</option>
+                        <option value="asian-wedding">Asian Wedding</option>
+                        <option value="civil-wedding">Civil Wedding</option>
+                        <option value="elopement">Elopement</option>
                       </select>
                     </div>
                   </div>
