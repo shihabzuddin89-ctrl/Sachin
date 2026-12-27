@@ -25,23 +25,42 @@ interface PortfolioPageProps {
   folders?: AlbumFolder[];
   onSelectPhoto: (index: number, subsetPhotos?: PhotoItem[]) => void;
   initialFolderId?: string | null;
+  initialCategory?: string | null;
   onFolderChange?: (folderId: string | null) => void;
+  onCategoryChange?: (category: string | null) => void;
   onNavigate?: (page: string) => void;
 }
+
+const PORTFOLIO_CATEGORIES = [
+  { id: 'english-wedding', label: 'English Wedding' },
+  { id: 'asian-wedding', label: 'Asian Wedding' },
+  { id: 'civil-wedding', label: 'Civil Wedding' },
+  { id: 'elopement', label: 'Elopement' },
+];
+
+const VALID_CATEGORY_IDS = new Set(PORTFOLIO_CATEGORIES.map(c => c.id));
 
 export default function PortfolioPage({ 
   config, 
   photos, 
   folders = [],
   onSelectPhoto, 
-  initialFolderId, 
+  initialFolderId,
+  initialCategory,
   onFolderChange,
+  onCategoryChange,
   onNavigate
 }: PortfolioPageProps) {
   const isDarkMode = config.themeMode === 'dark';
   const allFolders = folders ?? [];
-  const [viewMode, setViewMode] = useState<'folders' | 'all'>('folders');
+  const resolvedInitialCategory =
+    initialCategory && VALID_CATEGORY_IDS.has(initialCategory) ? initialCategory : 'all';
+
   const [selectedFolderId, setSelectedFolderId] = useState<string | null>(initialFolderId || null);
+  const [activeCategory, setActiveCategory] = useState<string>(resolvedInitialCategory);
+  const [viewMode, setViewMode] = useState<'folders' | 'all'>(() =>
+    resolvedInitialCategory !== 'all' ? 'all' : 'folders'
+  );
 
   // Sync state when initialFolderId changes (e.g. from browser back/forward buttons)
   useEffect(() => {
@@ -56,7 +75,6 @@ export default function PortfolioPage({
     }
   }, [allFolders, selectedFolderId, onFolderChange]);
 
-  const [activeCategory, setActiveCategory] = useState<string>('all');
   const [hoveredPhotoId, setHoveredPhotoId] = useState<string | null>(null);
 
   // Likes tracking
@@ -72,14 +90,8 @@ export default function PortfolioPage({
     });
   };
 
-  const categories = [
-    { id: 'english-wedding', label: 'English Wedding' },
-    { id: 'asian-wedding', label: 'Asian Wedding' },
-    { id: 'civil-wedding', label: 'Civil Wedding' },
-    { id: 'elopement', label: 'Elopement' },
-  ];
-
-  const validCategoryIds = new Set(categories.map(c => c.id));
+  const categories = PORTFOLIO_CATEGORIES;
+  const validCategoryIds = VALID_CATEGORY_IDS;
 
   const getFolderCategory = (folder: AlbumFolder): string => {
     if (validCategoryIds.has(folder.category)) {
@@ -91,6 +103,25 @@ export default function PortfolioPage({
     }
     return 'english-wedding';
   };
+
+  // Sync category & view mode when navigating via browser Back/Forward
+  useEffect(() => {
+    if (initialCategory && validCategoryIds.has(initialCategory)) {
+      setActiveCategory(initialCategory);
+      const catFolders = allFolders.filter(f => getFolderCategory(f) === initialCategory);
+      const catHasPhotos = photos.some(p =>
+        validCategoryIds.has(p.category)
+          ? p.category === initialCategory
+          : p.folderId
+          ? catFolders.some(f => f.id === p.folderId)
+          : false
+      );
+      setViewMode(catHasPhotos && catFolders.length <= 1 ? 'all' : 'folders');
+    } else if (!initialFolderId) {
+      setActiveCategory('all');
+      setViewMode('folders');
+    }
+  }, [initialCategory, initialFolderId]);
 
   const getCategoryLabel = (categoryId: string): string => {
     const match = categories.find(c => c.id === categoryId);
@@ -193,12 +224,11 @@ export default function PortfolioPage({
   // Go back one step to all folders in portfolio, NOT to the home page
   const handleBackToFolders = () => {
     setSelectedFolderId(null);
+    setActiveCategory('all');
+    setViewMode('folders');
     onFolderChange?.(null);
-    if (window.location.hash.startsWith('#portfolio/')) {
-      window.history.back();
-    } else {
-      window.location.hash = '#portfolio';
-    }
+    onCategoryChange?.(null);
+    window.location.hash = '#portfolio';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -213,7 +243,7 @@ export default function PortfolioPage({
       <div className="mx-auto max-w-[1440px] transition-all duration-300">
         {/* Top Header details */}
         <div className="mb-12">
-          <FadeUpReveal className="space-y-4 max-w-3xl">
+          <FadeUpReveal className={selectedFolder ? 'space-y-4 max-w-3xl' : 'space-y-4 w-full text-center'}>
             {selectedFolder ? (
               <div className="space-y-4">
                 {/* Back button that steps back to folders within portfolio */}
@@ -268,20 +298,13 @@ export default function PortfolioPage({
                 </div>
               </div>
             ) : (
-              <div>
-                <h1 className={`text-4xl md:text-6xl font-light tracking-tight ${
-                  isDarkMode ? 'text-white' : 'text-zinc-900'
-                } ${
-                  config.fontPreset === 'modern-mono' ? 'font-mono' : 'font-serif'
-                }`}>
-                  Our signature <span className="italic font-serif text-[#C5A880]">imagery</span>.
-                </h1>
-                <p className={`text-xs md:text-sm leading-relaxed font-sans mt-3 ${
-                  isDarkMode ? 'text-zinc-300' : 'text-zinc-700'
-                }`}>
-                  Explore curated couple folders, editorial stories, and timeless moments captured in natural light and authentic emotion.
-                </p>
-              </div>
+              <h1 className={`text-4xl md:text-6xl font-light tracking-tight ${
+                isDarkMode ? 'text-white' : 'text-zinc-900'
+              } ${
+                config.fontPreset === 'modern-mono' ? 'font-mono' : 'font-serif'
+              }`}>
+                Portfolio
+              </h1>
             )}
           </FadeUpReveal>
         </div>
@@ -298,6 +321,7 @@ export default function PortfolioPage({
                     if (activeCategory === cat.id) {
                       setActiveCategory('all');
                       setViewMode('folders');
+                      onCategoryChange?.(null);
                     } else {
                       setActiveCategory(cat.id);
                       const catFolders = allFolders.filter(f => getFolderCategory(f) === cat.id);
@@ -311,6 +335,7 @@ export default function PortfolioPage({
                       if (catHasPhotos && catFolders.length <= 1) {
                         setViewMode('all');
                       }
+                      onCategoryChange?.(cat.id);
                     }
                   }}
                   className={`px-4 py-2 rounded-full text-xs font-mono tracking-widest whitespace-nowrap transition-all duration-300 cursor-pointer ${
@@ -324,39 +349,6 @@ export default function PortfolioPage({
                   {cat.label}
                 </button>
               ))}
-            </div>
-
-            <div className="flex items-center gap-4 shrink-0">
-              {/* View Switcher: Folders vs All Grid */}
-              <div className={`flex items-center p-1 rounded-xl border ${
-                isDarkMode ? 'bg-zinc-900/80 border-white/10' : 'bg-zinc-100 border-zinc-200'
-              }`}>
-                <button
-                  id="tab-folders-view"
-                  onClick={() => setViewMode('folders')}
-                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-mono tracking-wider transition-colors cursor-pointer ${
-                    viewMode === 'folders'
-                      ? 'bg-[#C5A880] text-[#060709] font-semibold'
-                      : isDarkMode ? 'text-zinc-400 hover:text-white' : 'text-zinc-600 hover:text-zinc-900'
-                  }`}
-                >
-                  <Folder className="w-3.5 h-3.5" />
-                  <span>Stories & Folders ({filteredFolders.length})</span>
-                </button>
-
-                <button
-                  id="tab-all-photos-view"
-                  onClick={() => setViewMode('all')}
-                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-mono tracking-wider transition-colors cursor-pointer ${
-                    viewMode === 'all'
-                      ? 'bg-[#C5A880] text-[#060709] font-semibold'
-                      : isDarkMode ? 'text-zinc-400 hover:text-white' : 'text-zinc-600 hover:text-zinc-900'
-                  }`}
-                >
-                  <Images className="w-3.5 h-3.5" />
-                  <span>All Frames ({currentPhotoList.length})</span>
-                </button>
-              </div>
             </div>
           </div>
         )}
@@ -389,6 +381,7 @@ export default function PortfolioPage({
                         if (catPhotos.length > 0 && catFolders.length <= 1) {
                           setViewMode('all');
                         }
+                        onCategoryChange?.(cat.id);
                       }}
                       className={`group relative overflow-hidden text-left flex flex-col justify-between min-h-[320px] border transition-all duration-500 cursor-pointer ${
                         coverUrl
@@ -477,7 +470,11 @@ export default function PortfolioPage({
                   {activeCategory !== 'all' && (
                     <button
                       type="button"
-                      onClick={() => setActiveCategory('all')}
+                      onClick={() => {
+                        setActiveCategory('all');
+                        setViewMode('folders');
+                        onCategoryChange?.(null);
+                      }}
                       className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer ${
                         isDarkMode
                           ? 'border-white/15 text-zinc-300 hover:border-[#C5A880] hover:text-[#C5A880]'

@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { ThemeConfig } from '../types';
 
 interface ProcessSectionProps {
@@ -10,7 +9,7 @@ interface ProcessSectionProps {
 
 interface ProcessStep {
   id: string;
-  tabLabel: string;
+  label: string;
   stepNumber: string;
   description: string;
 }
@@ -18,146 +17,136 @@ interface ProcessStep {
 const PROCESS_STEPS: ProcessStep[] = [
   {
     id: 'enquire',
-    tabLabel: 'ENQUIRE',
+    label: 'Enquire',
     stepNumber: '01',
-    description: "Reach out through our inquiry form with your wedding date, venue, and vision. We'll check our calendar availability and schedule a complimentary discovery call to get to know your story.",
+    description:
+      "Reach out with your wedding date, venue, and vision. We'll check our availability and schedule a relaxed call to hear your story.",
   },
   {
     id: 'book',
-    tabLabel: 'BOOK',
+    label: 'Book',
     stepNumber: '02',
-    description: "Once you choose your custom coverage collection, we secure your date with a seamless digital contract and deposit. Your celebration is officially locked in exclusively for you.",
+    description:
+      'Once you choose your coverage collection, we secure your date with a simple digital agreement and deposit.',
   },
   {
     id: 'plan',
-    tabLabel: 'PLAN',
+    label: 'Plan',
     stepNumber: '03',
-    description: "Together we curate your timeline, shot list, and lighting schedule. We review venue logistics, family portraits, and editorial inspirations so your wedding day runs effortlessly.",
+    description:
+      'Together we shape your timeline, lighting windows, and portrait list so your wedding day feels completely unhurried.',
   },
   {
     id: 'shoot',
-    tabLabel: 'SHOOT',
+    label: 'Shoot',
     stepNumber: '04',
-    description: "We'll arrive with plenty of time to capture your day from start to finish, pulling out all the stops to document every moment, from laughter to tears, vows to dance moves.",
+    description:
+      "We'll arrive early to document your day from start to finish — offering gentle guidance when you want it, and letting real moments unfold naturally.",
   },
   {
     id: 'deliver',
-    tabLabel: 'DELIVER',
+    label: 'Deliver',
     stepNumber: '05',
-    description: "Within 48 hours you receive an editorial sneak peek gallery. Your full hand-edited, high-resolution digital collection and cinema film trailer follow in an archival private showcase.",
+    description:
+      'Within 48 hours you receive an editorial sneak peek, followed by your full hand-edited high-resolution gallery to share and treasure.',
   },
 ];
 
-export default function ProcessSection({ config }: ProcessSectionProps) {
-  const [activeStep, setActiveStep] = useState(3); // default to step 4 ("SHOOT") matching the reference image
+const SLIDE_DURATION_MS = 4500;
 
-  const handlePrev = () => {
-    setActiveStep((prev) => (prev > 0 ? prev - 1 : PROCESS_STEPS.length - 1));
-  };
+export default function ProcessSection(_props: ProcessSectionProps) {
+  const [activeStep, setActiveStep] = useState(0);
 
-  const handleNext = () => {
-    setActiveStep((prev) => (prev < PROCESS_STEPS.length - 1 ? prev + 1 : 0));
-  };
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % PROCESS_STEPS.length);
+    }, SLIDE_DURATION_MS);
+    return () => clearInterval(interval);
+  }, []);
 
   const current = PROCESS_STEPS[activeStep];
   const totalSteps = PROCESS_STEPS.length;
 
   return (
-    <section 
+    <section
       id="our-process"
-      className="w-full bg-black text-white py-16 sm:py-20 md:py-24 px-6 sm:px-10 lg:px-16 border-y border-white/10 relative overflow-hidden select-none transition-colors duration-500"
+      className="w-full bg-[#0B0C10] text-white py-20 sm:py-24 md:py-28 px-6 sm:px-10 lg:px-16 border-y border-white/[0.08] relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          
-          {/* Left Column: Bold Typography Title */}
-          <div className="lg:col-span-4 flex flex-col justify-center">
-            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-sans font-black tracking-tight uppercase leading-[0.92] text-white">
-              OUR <br />
-              <span className="text-white">PROCESS</span>
-            </h2>
-          </div>
+      <div className="max-w-5xl mx-auto">
+        {/* Quiet Section Heading */}
+        <div className="text-center mb-12 sm:mb-14 space-y-2.5">
+          <p className="text-[0.65rem] font-mono tracking-[0.3em] uppercase text-[#C5A880]">
+            Work Process
+          </p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-light tracking-tight text-[#F5F2EB] leading-tight">
+            How we <span className="italic text-[#C5A880]">work</span>
+          </h2>
+        </div>
 
-          {/* Right Column: Interactive Process Step Experience */}
-          <div className="lg:col-span-8 flex flex-col justify-between space-y-7 sm:space-y-9">
-            
-            {/* Step Tab Headers */}
-            <div className="flex items-center justify-between sm:justify-start sm:gap-10 md:gap-14 border-b border-transparent pb-1 overflow-x-auto no-scrollbar">
-              {PROCESS_STEPS.map((step, index) => {
-                const isActive = index === activeStep;
-                return (
-                  <button
-                    key={step.id}
-                    onClick={() => setActiveStep(index)}
-                    className={`relative pb-2 text-xs sm:text-sm md:text-base font-sans font-bold tracking-[0.16em] transition-colors cursor-pointer shrink-0 uppercase ${
-                      isActive ? 'text-white' : 'text-white/70 hover:text-white'
-                    }`}
-                  >
-                    {step.tabLabel}
-                    {isActive && (
-                      <motion.div
-                        layoutId="activeProcessUnderline"
-                        className="absolute -bottom-[2px] left-0 right-0 h-[2.5px] bg-[#C5A880]"
-                        transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Active Step Content Description */}
-            <div className="min-h-[85px] sm:min-h-[75px] flex flex-col justify-center">
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={current.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.3, ease: 'easeOut' }}
-                  className="text-sm sm:text-base md:text-[1.05rem] text-white/90 font-sans font-normal leading-relaxed max-w-2xl"
-                >
-                  {current.description}
-                </motion.p>
-              </AnimatePresence>
-            </div>
-
-            {/* Bottom Controls: Prev Arrow, Progress Bar, Next Arrow */}
-            <div className="pt-2 flex items-center gap-5 sm:gap-7">
-              {/* Previous Button */}
-              <button
-                onClick={handlePrev}
-                aria-label="Previous Step"
-                className="text-white hover:text-[#C5A880] active:scale-95 transition-transform duration-200 cursor-pointer p-1"
-              >
-                <ChevronLeft className="w-7 h-7 sm:w-8 sm:h-8 stroke-[2.4]" />
-              </button>
-
-              {/* Progress Line with Active Highlight Segment */}
-              <div className="relative flex-1 max-w-xl h-[3px] bg-white/25 rounded-full overflow-hidden">
-                {/* Active Indicator Segment */}
-                <motion.div
-                  className="absolute top-0 bottom-0 bg-[#C5A880] rounded-full shadow-[0_0_8px_rgba(197,168,128,0.8)]"
-                  initial={false}
-                  animate={{
-                    left: `${(activeStep / totalSteps) * 100}%`,
-                    width: `${(1 / totalSteps) * 100}%`,
-                  }}
-                  transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                />
+        {/* Minimal Auto-Sliding Step Display */}
+        <div className="min-h-[155px] sm:min-h-[135px] flex items-center justify-center">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current.id}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -14 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-col items-center text-center max-w-2xl mx-auto space-y-4"
+            >
+              <div className="flex items-baseline justify-center gap-3.5">
+                <span className="text-4xl sm:text-5xl md:text-6xl font-serif font-light italic text-[#C5A880] leading-none tabular-nums">
+                  {current.stepNumber}
+                </span>
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-serif font-light text-[#F5F2EB] tracking-wide">
+                  {current.label}
+                </h3>
               </div>
 
-              {/* Next Button */}
-              <button
-                onClick={handleNext}
-                aria-label="Next Step"
-                className="text-white hover:text-[#C5A880] active:scale-95 transition-transform duration-200 cursor-pointer p-1"
-              >
-                <ChevronRight className="w-7 h-7 sm:w-8 sm:h-8 stroke-[2.4]" />
-              </button>
-            </div>
+              <p className="text-sm sm:text-base md:text-[1.05rem] text-zinc-300 font-sans font-light leading-[1.8]">
+                {current.description}
+              </p>
+            </motion.div>
+          </AnimatePresence>
+        </div>
 
+        {/* Subtle Non-Interactive Auto-Advancing Progress Track */}
+        <div className="mt-12 sm:mt-14 max-w-md mx-auto">
+          <div className="grid grid-cols-5 gap-2">
+            {PROCESS_STEPS.map((step, index) => {
+              const isPast = index < activeStep;
+              const isActive = index === activeStep;
+              return (
+                <div
+                  key={step.id}
+                  className="flex flex-col items-center gap-2.5"
+                >
+                  <div className="relative w-full h-[1.5px] bg-white/15 overflow-hidden">
+                    {isPast && <div className="absolute inset-0 bg-[#C5A880]/70" />}
+                    {isActive && (
+                      <motion.div
+                        key={`bar-${activeStep}`}
+                        className="absolute inset-0 bg-[#C5A880] origin-left"
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: SLIDE_DURATION_MS / 1000, ease: 'linear' }}
+                      />
+                    )}
+                  </div>
+                  <span
+                    className={`text-[0.6rem] font-mono tracking-[0.16em] uppercase transition-colors duration-300 ${
+                      isActive ? 'text-[#C5A880]' : 'text-zinc-600'
+                    }`}
+                  >
+                    {step.label}
+                  </span>
+                </div>
+              );
+            })}
           </div>
+          <p className="sr-only">
+            Step {activeStep + 1} of {totalSteps}: {current.label}
+          </p>
         </div>
       </div>
     </section>

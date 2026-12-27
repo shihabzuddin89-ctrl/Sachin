@@ -45,11 +45,6 @@ export default function AboutPage({ config, onNavigate }: AboutPageProps) {
     }
   ];
 
-  const corePhilosophy = [
-    { title: 'Natural Spontaneity', desc: 'Observing people, light, movement, and the beauty hidden within ordinary moments. The most meaningful images happen naturally.' },
-    { title: 'Emotional & Unscripted', desc: 'The anticipation, the laughter, the nervous glances, the embraces, and all the little moments in between.' },
-    { title: 'Timeless & Editorial', desc: 'Photographs that do not merely show how your day looked, but remind you forever of how it truly felt.' }
-  ];
 
   return (
     <div className="pt-28 pb-20 px-6 md:px-12">
@@ -65,120 +60,85 @@ export default function AboutPage({ config, onNavigate }: AboutPageProps) {
               aspectRatio="3/4"
               showMetadata={false}
             />
-
-            <div className="mt-8 space-y-4">
-              <span className="text-[0.62rem] font-mono tracking-[0.3em] text-[#C5A880] uppercase block">
-                MAIN CREATIVE KIT
-              </span>
-              <div className="grid grid-cols-2 gap-4 text-xs">
-                <div className={`p-4 border rounded-xl ${isDarkMode ? 'border-white/10 bg-white/5' : 'border-[#D2CFBE] bg-[#F5F4F0]'}`}>
-                  <span className={`font-bold block ${isDarkMode ? 'text-white' : 'text-zinc-900'}`}>Leica SL2 Duo</span>
-                  <span className={`text-[0.65rem] font-mono font-medium ${isDarkMode ? 'text-zinc-300' : 'text-zinc-600'}`}>50mm f/1.4 &middot; 35mm f/2.0</span>
-                </div>
-                <div className={`p-4 border rounded-xl ${isDarkMode ? 'border-white/10 bg-white/5' : 'border-[#D2CFBE] bg-[#F5F4F0]'}`}>
-                  <span className={`font-bold block ${isDarkMode ? 'text-white' : 'text-zinc-900'}`}>Pentax 67 Film</span>
-                  <span className={`text-[0.65rem] font-mono font-medium ${isDarkMode ? 'text-zinc-300' : 'text-zinc-600'}`}>105mm f/2.4 &middot; Portra 400</span>
-                </div>
-              </div>
-            </div>
           </FadeUpReveal>
 
-          {/* Philosophy Narrative (7 columns) */}
-          <div className="lg:col-span-7 space-y-8">
+          {/* Philosophy Narrative (7 columns) — synced with Home page About */}
+          <div className="lg:col-span-7 space-y-7 text-left lg:pt-6">
             <FadeUpReveal className="space-y-4">
-              <span className="text-[#C5A880] text-[0.62rem] tracking-[0.45em] uppercase font-sans font-semibold block">
-                 THE STORY BEHIND THE LENS
+              <span className="text-amber-500 text-[0.7rem] tracking-[0.38em] uppercase font-sans font-semibold flex items-center gap-2">
+                <Camera className="w-4 h-4 text-amber-500" />
+                THE STORY BEHIND THE LENS
               </span>
-              <h1 className={`text-4xl md:text-5xl font-light tracking-tight ${
+
+              <h1 className={`text-4xl sm:text-5xl md:text-6xl font-serif font-light tracking-tight leading-[1.15] flex items-baseline flex-wrap gap-x-3 gap-y-1 ${
                 isDarkMode ? 'text-white' : 'text-zinc-900'
-              } ${config.fontPreset === 'modern-mono' ? 'font-mono' : 'font-serif'}`}>
-                The Story <span className="italic font-serif text-[#C5A880]">Behind the Lens</span>
+              }`}>
+                <span>Hi, I'm</span>
+                <span className={`font-signature font-normal text-5xl sm:text-6xl md:text-7xl leading-[1.15] tracking-normal pr-1 ${
+                  isDarkMode ? 'text-white' : 'text-zinc-900'
+                }`}>
+                  {config.artistName || 'Sourav das Gupta'}
+                </span>
               </h1>
-              <div className="w-16 h-[1.5px] bg-[#C5A880]/80 my-4" />
             </FadeUpReveal>
 
             <FadeUpReveal delay={0.15}>
-              <div className={`prose text-base leading-relaxed font-normal space-y-6 ${
-                isDarkMode ? 'text-zinc-200' : 'text-zinc-700'
+              <div className={`space-y-5 font-sans tracking-wide leading-relaxed text-sm sm:text-base ${
+                isDarkMode ? 'text-zinc-300' : 'text-zinc-700'
               }`}>
-                <p className={`text-lg sm:text-xl font-serif italic leading-relaxed ${
-                  isDarkMode ? 'text-[#F5F2EB]' : 'text-zinc-900'
-                }`}>
-                  "{config.aboutText1 || "I’m a photographer drawn to honest emotions, quiet moments, and stories that deserve to be remembered."}"
-                </p>
-
-                {config.aboutText2 ? (
-                  <p className="whitespace-pre-line leading-relaxed">
-                    {config.aboutText2}
+                <div className="space-y-3">
+                  <p className={`font-serif text-xl sm:text-2xl italic leading-relaxed ${
+                    isDarkMode ? 'text-[#F5F2EB]' : 'text-zinc-900'
+                  }`}>
+                    Fearlessly real. Quietly glamorous.
                   </p>
-                ) : (
-                  <>
-                    <p>
-                      My journey began with street photography — observing people, light, movement, and the beauty hidden within ordinary moments. It taught me something that still defines the way I photograph today: the most meaningful images are often the ones that happen naturally.
-                    </p>
-
-                    <p>
-                      My greatest inspiration has always been my elder brother. As a photographer and my mentor, he introduced me to the craft and shaped the way I see the world through a camera.
-                    </p>
-
-                    <p>
-                      In 2017, I began photographing weddings alongside him as a second shooter. What started as an opportunity to learn soon became something much more. I fell in love with documenting the unscripted moments of a wedding day — the anticipation, the laughter, the nervous glances, the embraces, and all the little moments in between.
-                    </p>
-
-                    <p>
-                      In 2019, I joined FnF Photography as an associate photographer. Established in Chattogram, Bangladesh, in 2009, FnF has spent years documenting stories of love, family, and celebration. Over time, it became an important part of my own story too.
-                    </p>
-
-                    <p>
-                      In 2025, I moved to the United Kingdom and began a new chapter, bringing the spirit and storytelling of FnF Photography with me.
-                    </p>
-
-                    <p>
-                      Today, my approach is still influenced by where it all began — on the streets, watching real life unfold.
-                    </p>
-                  </>
-                )}
-
-                <p className="font-medium text-base sm:text-lg">
-                  {config.aboutQuote || "I don’t want your wedding photographs to simply show how your day looked. I want them to remind you of how it felt."}
-                </p>
-
-                <div className="pt-2 flex flex-wrap items-center gap-2 font-mono text-xs tracking-widest uppercase">
-                  {['Natural', 'Emotional', 'Timeless', 'Editorial'].map((trait) => (
-                    <span
-                      key={trait}
-                      className={`px-3.5 py-1.5 rounded-full border ${
-                        isDarkMode
-                          ? 'bg-white/5 border-amber-500/30 text-amber-300'
-                          : 'bg-zinc-100 border-[#C5A880]/50 text-zinc-800'
-                      }`}
-                    >
-                      {trait}
-                    </span>
-                  ))}
+                  <p>
+                    For couples who want to feel their wedding day again, not just look at it. I'm Sourav, founder and core photographer of The Knot Collective UK. I mix honest documentary photography with bold editorial style, and add glamour portraits that make you look like the cover story.
+                  </p>
                 </div>
-              </div>
-            </FadeUpReveal>
 
-            {/* Philosophy items cards list */}
-            <FadeUpReveal delay={0.3} className={`space-y-4 pt-6 border-t ${isDarkMode ? 'border-white/10' : 'border-zinc-200'}`}>
-              <span className="text-[0.65rem] font-mono tracking-widest text-[#C5A880] uppercase block mb-4">
-                CORE PHILOSOPHY METRICS
-              </span>
-              
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {corePhilosophy.map((phil, idx) => (
-                  <div key={idx} className="space-y-2">
-                    <span className="text-[#C5A880] text-xs font-bold font-sans block">
-                      0{idx + 1} &middot; {phil.title}
-                    </span>
-                    <p className={`text-[0.68rem] leading-relaxed font-sans font-medium ${
-                      isDarkMode ? 'text-zinc-300' : 'text-zinc-600'
+                <div className="w-10 h-px bg-[#C5A880]/40" aria-hidden="true" />
+
+                <div className="space-y-3">
+                  <p className={`font-serif text-lg sm:text-xl italic leading-relaxed ${
+                    isDarkMode ? 'text-[#F5F2EB]' : 'text-zinc-900'
+                  }`}>
+                    Unscripted is my favourite word.
+                  </p>
+                  <p>
+                    I'm from Bangladesh, South Asia, where weddings are big, colourful and full of feeling. Now based in the UK, I bring that same heart to every celebration. When you want guidance, I'll give it. When the moment is happening by itself, I'll leave it alone and keep shooting. You just enjoy the day.
+                  </p>
+                </div>
+
+                <div className={`pt-5 border-t grid grid-cols-1 sm:grid-cols-2 gap-5 ${
+                  isDarkMode ? 'border-white/10' : 'border-zinc-900/10'
+                }`}>
+                  <div className="space-y-1">
+                    <p className={`text-[0.65rem] font-mono tracking-[0.28em] uppercase ${
+                      isDarkMode ? 'text-zinc-400' : 'text-zinc-500'
                     }`}>
-                      {phil.desc}
+                      Published on
+                    </p>
+                    <p className={`text-sm sm:text-base tracking-wide font-light ${
+                      isDarkMode ? 'text-zinc-100' : 'text-zinc-900'
+                    }`}>
+                      MyWed <span className={`mx-2 ${isDarkMode ? 'text-zinc-600' : 'text-zinc-400'}`}>|</span> 35AWARDS
                     </p>
                   </div>
-                ))}
+
+                  <div className="space-y-1">
+                    <p className={`text-[0.65rem] font-mono tracking-[0.28em] uppercase ${
+                      isDarkMode ? 'text-zinc-400' : 'text-zinc-500'
+                    }`}>
+                      Find me on
+                    </p>
+                    <p className={`text-sm sm:text-base tracking-wide font-light ${
+                      isDarkMode ? 'text-zinc-100' : 'text-zinc-900'
+                    }`}>
+                      Hitched <span className={`mx-2 ${isDarkMode ? 'text-zinc-600' : 'text-zinc-400'}`}>|</span> Rock My Wedding <span className={`mx-2 ${isDarkMode ? 'text-zinc-600' : 'text-zinc-400'}`}>|</span> Unscripted
+                    </p>
+                  </div>
+                </div>
               </div>
             </FadeUpReveal>
           </div>

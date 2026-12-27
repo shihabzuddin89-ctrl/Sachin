@@ -29,7 +29,7 @@ import TipsSection from './components/TipsSection';
 import Testimonials from './components/Testimonials';
 import ContactSection from './components/ContactSection';
 import FilmGlance from './components/FilmGlance';
-import CinematicVideoTrack from './components/CinematicVideoTrack';
+// import CinematicVideoTrack from './components/CinematicVideoTrack'; // Hidden temporarily for future use
 import DoublePhotoSplit from './components/DoublePhotoSplit';
 import Footer from './components/Footer';
 import SectionDivider from './components/SectionDivider';
@@ -154,30 +154,35 @@ export default function App() {
   // Active page routing state helper
   const getPageFromHash = () => {
     const raw = window.location.hash.replace('#', '');
-    if (!raw) return { page: 'home', folderId: null as string | null };
+    if (!raw) return { page: 'home', folderId: null as string | null, category: null as string | null };
 
     const clean = raw.startsWith('/') ? raw.slice(1) : raw;
-    const parts = clean.split('/');
-    const page = parts[0].split('?')[0];
+    const [pathPart, queryPart] = clean.split('?');
+    const parts = pathPart.split('/');
+    const page = parts[0] || 'home';
+    const params = new URLSearchParams(queryPart || '');
 
     let folderId: string | null = null;
     if (parts.length > 1 && parts[1]) {
-      folderId = decodeURIComponent(parts[1].split('?')[0]);
-    } else if (clean.includes('folder=')) {
-      const match = clean.match(/folder=([^&]+)/);
-      if (match) folderId = decodeURIComponent(match[1]);
+      folderId = decodeURIComponent(parts[1]);
+    } else if (params.get('folder')) {
+      folderId = params.get('folder');
     }
+
+    const category = params.get('category');
 
     const validPages = ['home', 'about', 'portfolio', 'services', 'faq', 'contact'];
     return {
       page: validPages.includes(page) ? page : 'home',
-      folderId: folderId,
+      folderId,
+      category,
     };
   };
 
   // Active page routing state
   const [currentPage, setCurrentPage] = useState<string>('home');
   const [activeFolderId, setActiveFolderId] = useState<string | null>(null);
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
 
   useEffect(() => {
@@ -206,9 +211,10 @@ export default function App() {
   // Listen to hash change for browser back/forward buttons and deep linking
   useEffect(() => {
     const handleHashChange = () => {
-      const { page, folderId } = getPageFromHash();
+      const { page, folderId, category } = getPageFromHash();
       setCurrentPage(page);
       setActiveFolderId(folderId);
+      setActiveCategory(category);
       if (lenisInstance) {
         lenisInstance.scrollTo(0, { immediate: true });
       } else {
@@ -225,11 +231,13 @@ export default function App() {
       }
       setCurrentPage('home');
       setActiveFolderId(null);
+      setActiveCategory(null);
     } else {
       const initial = getPageFromHash();
-      if (initial.page !== 'home' || initial.folderId) {
+      if (initial.page !== 'home' || initial.folderId || initial.category) {
         setCurrentPage(initial.page);
         setActiveFolderId(initial.folderId);
+        setActiveCategory(initial.category);
       }
     }
 
@@ -242,16 +250,34 @@ export default function App() {
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
   const [modalPhotos, setModalPhotos] = useState<PhotoItem[]>(photos);
 
+  // Close lightbox on browser Back button instead of leaving the current page/category
+  useEffect(() => {
+    const handlePopState = (e: PopStateEvent) => {
+      if (!e.state?.lightbox) {
+        setSelectedPhotoIndex(null);
+      }
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   // Scroll to top on page switches and sync with browser hash
-  const handleNavigate = (pageId: string, folderId?: string | null) => {
+  const handleNavigate = (pageId: string, folderId?: string | null, category?: string | null) => {
     let targetHash = '';
     if (pageId !== 'home') {
-      targetHash = folderId ? `#${pageId}/${folderId}` : `#${pageId}`;
+      if (folderId) {
+        targetHash = `#${pageId}/${folderId}`;
+      } else if (category) {
+        targetHash = `#${pageId}?category=${encodeURIComponent(category)}`;
+      } else {
+        targetHash = `#${pageId}`;
+      }
     }
     
     if (window.location.hash === targetHash || (window.location.hash === '' && targetHash === '')) {
       setCurrentPage(pageId);
       setActiveFolderId(folderId || null);
+      setActiveCategory(category || null);
       if (lenisInstance) {
         lenisInstance.scrollTo(0, { immediate: true });
       } else {
@@ -267,14 +293,30 @@ export default function App() {
     handleNavigate('portfolio', folderId);
   };
 
+  const handlePortfolioCategoryChange = (category: string | null) => {
+    const targetHash = category ? `#portfolio?category=${encodeURIComponent(category)}` : '#portfolio';
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    } else {
+      setActiveCategory(category);
+    }
+  };
+
   // Keyboard and modal helpers with subset photos support
   const handleOpenLightbox = (index: number, subsetPhotos?: PhotoItem[]) => {
     setModalPhotos(subsetPhotos && subsetPhotos.length > 0 ? subsetPhotos : photos);
     setSelectedPhotoIndex(index);
+    if (!window.history.state?.lightbox) {
+      window.history.pushState({ ...window.history.state, lightbox: true }, '', window.location.href);
+    }
   };
 
   const handleCloseLightbox = () => {
-    setSelectedPhotoIndex(null);
+    if (window.history.state?.lightbox) {
+      window.history.back();
+    } else {
+      setSelectedPhotoIndex(null);
+    }
   };
 
   const handlePrevLightbox = () => {
@@ -382,8 +424,8 @@ export default function App() {
                   onNavigate={handleNavigate}
                 />
 
-                {/* Cinematic Video Showcase Track */}
-                <CinematicVideoTrack config={config} />
+                {/* Cinematic Video Showcase Track (Hidden temporarily — re-enable when ready) */}
+                {/* <CinematicVideoTrack config={config} /> */}
                 
                 {/* 4. Optional Testimonial Carousel block */}
                 {config.showReviews && (
@@ -426,9 +468,11 @@ export default function App() {
               folders={folders}
               onSelectPhoto={handleOpenLightbox}
               initialFolderId={activeFolderId}
+              initialCategory={activeCategory}
               onFolderChange={(folderId) => {
                 setActiveFolderId(folderId);
               }}
+              onCategoryChange={handlePortfolioCategoryChange}
               onNavigate={handleNavigate}
             />
           )}

@@ -1,4 +1,4 @@
-import { Instagram, ArrowRight } from 'lucide-react';
+import { Instagram, ArrowRight, Check } from 'lucide-react';
 import { ThemeConfig } from '../types';
 
 interface ContactSectionProps {
@@ -121,124 +121,165 @@ export default function ContactSection({ config, onNavigate, hideInstagram = fal
         </div>
       )}
 
-      {/* 2. DIV UNDER THAT: Discounts, Studio Highlights, and Contact Page Button */}
+      {/* 2. DIV UNDER THAT: Why Book, Package Inclusions, Offers, and Contact Page Button */}
       <div 
         id="home-contact-form-section" 
         className={`w-full py-16 sm:py-24 px-6 md:px-12 transition-colors duration-500 border-t ${
-          isDarkMode ? 'bg-[#000000] text-white border-white/10' : 'bg-[#F7F6F2] text-zinc-900 border-zinc-200'
+          isDarkMode ? 'bg-[#000000] text-white border-white/10' : 'bg-[#F7F6F2] text-zinc-900 border-zinc-900/10'
         }`}
       >
         <div className="max-w-6xl mx-auto">
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-start pb-14 sm:pb-16 border-b border-white/10">
-            
-            {/* 1. STACKABLE DISCOUNTS */}
-            <div className="space-y-6">
-              <h2 className={`text-2xl sm:text-3xl font-sans font-bold tracking-tight uppercase ${isDarkMode ? 'text-white' : 'text-zinc-900'}`}>
-                STACKABLE<br />DISCOUNTS
-              </h2>
 
-              <ul className={`space-y-3.5 text-sm sm:text-base font-sans tracking-wide ${isDarkMode ? 'text-zinc-200' : 'text-zinc-800'}`}>
-                <li className="flex items-start gap-2.5">
-                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
-                  <span>
-                    Save £1000 when you book a <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>photo & cinema bundle</strong>
-                  </span>
+          {/* Balanced 3-Column Scannable Layout */}
+          <div className={`grid grid-cols-1 lg:grid-cols-3 border-b ${
+            isDarkMode ? 'border-white/10' : 'border-zinc-900/10'
+          }`}>
+
+            {/* 1. WHY BOOK */}
+            <div className="flex flex-col pb-12 lg:pb-14 lg:pr-10">
+              <h2 className={`text-2xl sm:text-[1.7rem] font-serif font-light tracking-wide leading-tight uppercase ${
+                isDarkMode ? 'text-white' : 'text-zinc-900'
+              }`}>
+                WHY BOOK {studioName.toUpperCase()}?
+              </h2>
+              <p className={`mt-3 text-base font-serif italic tracking-wide ${
+                isDarkMode ? 'text-[#F5F2EB]/85' : 'text-zinc-600'
+              }`}>
+                You only do this once. Let's make it unforgettable.
+              </p>
+
+              <ul className={`mt-7 space-y-3.5 text-sm leading-relaxed font-sans tracking-wide ${
+                isDarkMode ? 'text-zinc-300' : 'text-zinc-700'
+              }`}>
+                <li className="flex items-start gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C5A880] shrink-0 mt-2" />
+                  <span>One team for your photos and film</span>
                 </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
-                  <span>Discount for payment in full</span>
+                <li className="flex items-start gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C5A880] shrink-0 mt-2" />
+                  <span>Personalised invitation website for your wedding</span>
                 </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
-                  <span>
-                    <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>Winter</strong> wedding discount
-                  </span>
+                <li className="flex items-start gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C5A880] shrink-0 mt-2" />
+                  <span>Experienced in multicultural weddings</span>
                 </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
-                  <span>
-                    <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>Weekday</strong> wedding discount
-                  </span>
+                <li className="flex items-start gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C5A880] shrink-0 mt-2" />
+                  <span>2 photographers &amp; 2 videographers with Deluxe</span>
                 </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
-                  <span>
-                    <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>Blue light</strong> discount
-                  </span>
+                <li className="flex items-start gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C5A880] shrink-0 mt-2" />
+                  <span>12 hours coverage with Deluxe, so we stay till the last dance</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C5A880] shrink-0 mt-2" />
+                  <span>Personalised video book with Deluxe</span>
                 </li>
               </ul>
             </div>
 
-            {/* 2. WHY BOOK STUDIO */}
-            <div className="space-y-6">
-              <h2 className={`text-2xl sm:text-3xl font-sans font-bold tracking-tight uppercase ${isDarkMode ? 'text-white' : 'text-zinc-900'}`}>
-                WHY BOOK<br />{studioName.toUpperCase()}?
-              </h2>
+            {/* 2. EVERY PACKAGE INCLUDES */}
+            <div className={`flex flex-col py-12 lg:py-0 lg:pb-14 lg:px-10 border-t lg:border-t-0 lg:border-l ${
+              isDarkMode ? 'border-white/10' : 'border-zinc-900/10'
+            }`}>
+              <h3 className={`text-2xl sm:text-[1.7rem] font-serif font-light tracking-wide leading-tight ${
+                isDarkMode ? 'text-white' : 'text-zinc-900'
+              }`}>
+                Every package includes:
+              </h3>
+              <p className={`mt-3 text-base font-serif italic tracking-wide ${
+                isDarkMode ? 'text-[#F5F2EB]/85' : 'text-zinc-600'
+              }`}>
+                Thoughtful keepsakes crafted for every couple.
+              </p>
 
-              <ul className={`space-y-3.5 text-sm sm:text-base font-sans tracking-wide ${isDarkMode ? 'text-zinc-200' : 'text-zinc-800'}`}>
-                <li className="flex items-start gap-2.5">
-                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
-                  <span>
-                    <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>Full coverage</strong> – no time limit on your wedding
-                  </span>
+              <ul className={`mt-7 space-y-4 text-sm leading-relaxed font-sans tracking-wide ${
+                isDarkMode ? 'text-zinc-300' : 'text-zinc-700'
+              }`}>
+                <li className="flex items-start gap-3">
+                  <Check className="w-4 h-4 text-[#C5A880] shrink-0 mt-0.5 stroke-[1.75]" />
+                  <span>Personalised invitation website</span>
                 </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
-                  <span>
-                    Hybrid co-working <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>photo & cinema team</strong>
-                  </span>
+                <li className="flex items-start gap-3">
+                  <Check className="w-4 h-4 text-[#C5A880] shrink-0 mt-0.5 stroke-[1.75]" />
+                  <span>16GB USB drive engraved with your names</span>
                 </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
-                  <span>
-                    <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>Drone</strong> included (weather permitted)
-                  </span>
+                <li className="flex items-start gap-3">
+                  <Check className="w-4 h-4 text-[#C5A880] shrink-0 mt-0.5 stroke-[1.75]" />
+                  <span>Netflix-style film</span>
                 </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
-                  <span>
-                    Experience in <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>multi-cultural</strong> weddings
-                  </span>
+                <li className="flex items-start gap-3">
+                  <Check className="w-4 h-4 text-[#C5A880] shrink-0 mt-0.5 stroke-[1.75]" />
+                  <span>High-resolution digital photo gallery</span>
                 </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
-                  <span>
-                    <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>Netflix style</strong> film delivery
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
-                  <span>HR digital photo gallery delivery</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
-                  <span>
-                    We offer cinematic <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>engagement sessions</strong>
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="text-[#C5A880] text-lg leading-none mt-0.5">•</span>
-                  <span>
-                    Luxury A La Carte menu for <strong className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>albums & prints</strong>
-                  </span>
+                <li className="flex items-start gap-3">
+                  <Check className="w-4 h-4 text-[#C5A880] shrink-0 mt-0.5 stroke-[1.75]" />
+                  <span>Drone footage (weather permitting)</span>
                 </li>
               </ul>
+            </div>
+
+            {/* 3. MORE LOVE, LESS SPEND */}
+            <div className={`flex flex-col pt-12 pb-12 lg:py-0 lg:pb-14 lg:pl-10 border-t lg:border-t-0 lg:border-l ${
+              isDarkMode ? 'border-white/10' : 'border-zinc-900/10'
+            }`}>
+              <h2 className={`text-2xl sm:text-[1.7rem] font-serif font-light tracking-wide leading-tight uppercase ${
+                isDarkMode ? 'text-white' : 'text-zinc-900'
+              }`}>
+                MORE LOVE, LESS SPEND
+              </h2>
+
+              <ul className={`mt-7 divide-y text-sm leading-relaxed font-sans tracking-wide ${
+                isDarkMode ? 'divide-white/10 text-zinc-300' : 'divide-zinc-900/10 text-zinc-700'
+              }`}>
+                <li className="pb-4 flex items-baseline gap-4">
+                  <span className="w-11 shrink-0 font-serif text-xl sm:text-2xl font-light text-[#C5A880] tabular-nums">
+                    10%
+                  </span>
+                  <span>off our first 10 Deluxe bookings of 2027</span>
+                </li>
+                <li className="py-4 flex items-baseline gap-4">
+                  <span className="w-11 shrink-0 font-serif text-xl sm:text-2xl font-light text-[#C5A880] tabular-nums">
+                    5%
+                  </span>
+                  <span>off when you pay in full</span>
+                </li>
+                <li className="py-4 flex items-baseline gap-4">
+                  <span className="w-11 shrink-0 font-serif text-xl sm:text-2xl font-light text-[#C5A880] tabular-nums">
+                    5%
+                  </span>
+                  <span>off for Blue Light workers</span>
+                </li>
+                <li className="pt-4 flex items-baseline gap-4">
+                  <span className="w-11 shrink-0 font-serif text-xl text-[#C5A880] leading-none" aria-hidden="true">
+                    &mdash;
+                  </span>
+                  <span>Special rates for winter and weekday weddings</span>
+                </li>
+              </ul>
+
+              <p className={`mt-auto pt-7 text-xs sm:text-sm font-sans font-bold tracking-wide ${
+                isDarkMode ? 'text-white' : 'text-zinc-900'
+              }`}>
+                *Only one discount can be used per booking.
+              </p>
             </div>
 
           </div>
 
           {/* Centered Action Button linking to Contact page */}
-          <div className="pt-10 sm:pt-14 flex flex-col items-center text-center space-y-4">
+          <div className="pt-12 sm:pt-14 flex flex-col items-center text-center gap-4">
             <button
               type="button"
               onClick={handleContactClick}
               className="cursor-pointer group inline-flex items-center gap-3 px-10 py-4 sm:px-12 sm:py-5 rounded-full bg-[#C5A880] hover:bg-[#D4B48F] text-[#060709] font-mono text-xs sm:text-sm uppercase tracking-[0.25em] font-semibold shadow-[0_15px_35px_rgba(197,168,128,0.25)] transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]"
             >
-              <span>CONTACT US & INQUIRE</span>
+              <span>CONTACT US &amp; INQUIRE</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </button>
-            <p className={`text-xs sm:text-sm font-sans tracking-wide ${isDarkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
+            <p className={`max-w-md text-xs sm:text-sm font-sans leading-relaxed tracking-wide ${
+              isDarkMode ? 'text-zinc-400' : 'text-zinc-600'
+            }`}>
               Check your wedding date availability and receive our bespoke commission investment guide.
             </p>
           </div>

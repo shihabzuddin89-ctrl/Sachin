@@ -54,46 +54,54 @@ export default function Testimonials({ config }: TestimonialsProps) {
                   THE STORY BEHIND THE LENS
                 </span>
                 
-                <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif font-light tracking-tight text-white leading-tight flex items-center flex-wrap gap-2.5">
+                <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif font-light tracking-tight text-white leading-[1.15] flex items-baseline flex-wrap gap-x-3 gap-y-1">
                   <span>Hi, I'm</span>
-                  <span className="font-serif italic font-normal text-[#C5A880]">
+                  <span className="font-signature font-normal text-white text-5xl sm:text-6xl md:text-7xl leading-[1.15] tracking-normal pr-1">
                     {config.artistName || 'Sourav das Gupta'}
                   </span>
                 </h2>
               </div>
 
               <div className="space-y-5 text-zinc-300 font-sans tracking-wide leading-relaxed text-sm sm:text-base">
-                <p className="text-white font-serif text-lg sm:text-xl italic leading-relaxed text-[#F5F2EB]">
-                  "{config.aboutText1 || "I’m a photographer drawn to honest emotions, quiet moments, and stories that deserve to be remembered."}"
-                </p>
+                <div className="space-y-3">
+                  <p className="text-[#F5F2EB] font-serif text-xl sm:text-2xl italic leading-relaxed">
+                    Fearlessly real. Quietly glamorous.
+                  </p>
+                  <p>
+                    For couples who want to feel their wedding day again, not just look at it. I'm Sourav, founder and core photographer of The Knot Collective UK. I mix honest documentary photography with bold editorial style, and add glamour portraits that make you look like the cover story.
+                  </p>
+                </div>
 
-                <p>
-                  My journey began with street photography — observing people, light, movement, and the beauty hidden within ordinary moments. It taught me something that still defines the way I photograph today: the most meaningful images are often the ones that happen naturally.
-                </p>
+                <div className="w-10 h-px bg-[#C5A880]/40" aria-hidden="true" />
 
-                <p>
-                  My greatest inspiration has always been my elder brother. As a photographer and my mentor, he introduced me to the craft and shaped the way I see the world through a camera. In 2017, I began photographing weddings alongside him as a second shooter, falling in love with documenting unscripted moments — the anticipation, the laughter, the nervous glances, the embraces, and all the little moments in between.
-                </p>
+                <div className="space-y-3">
+                  <p className="text-[#F5F2EB] font-serif text-lg sm:text-xl italic leading-relaxed">
+                    Unscripted is my favourite word.
+                  </p>
+                  <p>
+                    I'm from Bangladesh, South Asia, where weddings are big, colourful and full of feeling. Now based in the UK, I bring that same heart to every celebration. When you want guidance, I'll give it. When the moment is happening by itself, I'll leave it alone and keep shooting. You just enjoy the day.
+                  </p>
+                </div>
 
-                <p>
-                  In 2019, I joined FnF Photography as an associate photographer. Established in Chattogram, Bangladesh, in 2009, FnF has spent years documenting stories of love, family, and celebration. In 2025, I moved to the United Kingdom and began a new chapter, bringing the spirit and storytelling of FnF Photography with me.
-                </p>
+                <div className="pt-5 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="space-y-1">
+                    <p className="text-[0.65rem] font-mono tracking-[0.28em] uppercase text-zinc-400">
+                      Published on
+                    </p>
+                    <p className="text-zinc-100 text-sm sm:text-base tracking-wide font-light">
+                      MyWed <span className="text-zinc-600 mx-2">|</span> 35AWARDS
+                    </p>
+                  </div>
 
-                <p className="pt-1 text-zinc-100 font-medium">
-                  {config.aboutQuote || "I don’t want your wedding photographs to simply show how your day looked. I want them to remind you of how it felt."}
-                </p>
-              </div>
-
-              {/* Signature Tagline Pills */}
-              <div className="pt-2 flex flex-wrap items-center gap-2">
-                {['Natural', 'Emotional', 'Timeless', 'Editorial'].map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-3.5 py-1 rounded-full text-xs font-mono tracking-widest uppercase bg-zinc-900/90 border border-amber-500/30 text-amber-300"
-                  >
-                    {tag}
-                  </span>
-                ))}
+                  <div className="space-y-1">
+                    <p className="text-[0.65rem] font-mono tracking-[0.28em] uppercase text-zinc-400">
+                      Find me on
+                    </p>
+                    <p className="text-zinc-100 text-sm sm:text-base tracking-wide font-light">
+                      Hitched <span className="text-zinc-600 mx-2">|</span> Rock My Wedding <span className="text-zinc-600 mx-2">|</span> Unscripted
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </FadeUpReveal>
